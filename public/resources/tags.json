@@ -1,6 +1,6 @@
 {
-	"version": 9,
-	"updatedAt": "2026-11-20T23:31:02.459Z",
+	"version": 10,
+	"updatedAt": "2026-12-01T02:31:20.556Z",
 	"data": [
 		{
 			"id": 4,
@@ -2719,6 +2719,139 @@
 			"color": "#fa8d5c",
 			"mixcloud_key": "/genres/sax/",
 			"mixcloud_url": "https://www.mixcloud.com/genres/sax/"
+		},
+		{
+			"id": 417,
+			"title": "Avant-prog",
+			"color": "#f6f585",
+			"mixcloud_key": "/genres/avant-prog/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/avant-prog/"
+		},
+		{
+			"id": 418,
+			"title": "BoxoPROJECTS",
+			"color": "#f26579",
+			"mixcloud_key": "/genres/boxoprojects/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/boxoprojects/"
+		},
+		{
+			"id": 419,
+			"title": "Joshua Tree",
+			"color": "#f767f8",
+			"mixcloud_key": "/genres/joshua-tree/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/joshua-tree/"
+		},
+		{
+			"id": 420,
+			"title": "Mines",
+			"color": "#b3f46e",
+			"mixcloud_key": "/genres/mines/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/mines/"
+		},
+		{
+			"id": 421,
+			"title": "Tape Loops",
+			"color": "#bef551",
+			"mixcloud_key": "/genres/tape-loops/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/tape-loops/"
+		},
+		{
+			"id": 422,
+			"title": "Lara wilson",
+			"color": "#fa4bb1",
+			"mixcloud_key": "/genres/lara-wilson/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/lara-wilson/"
+		},
+		{
+			"id": 423,
+			"title": "Field Recordings",
+			"color": "#f25898",
+			"mixcloud_key": "/genres/field-recordings/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/field-recordings/"
+		},
+		{
+			"id": 424,
+			"title": "Japanese rock",
+			"color": "#f84ce0",
+			"mixcloud_key": "/genres/japanese-rock/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/japanese-rock/"
+		},
+		{
+			"id": 425,
+			"title": "Gyumri",
+			"color": "#baf888",
+			"mixcloud_key": "/genres/gyumri/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/gyumri/"
+		},
+		{
+			"id": 426,
+			"title": "Storytelling",
+			"color": "#b3f158",
+			"mixcloud_key": "/genres/storytelling/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/storytelling/"
+		},
+		{
+			"id": 427,
+			"title": "Armenian",
+			"color": "#a25cfa",
+			"mixcloud_key": "/genres/armenian/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/armenian/"
+		},
+		{
+			"id": 428,
+			"title": "Expermental",
+			"color": "#c37df9",
+			"mixcloud_key": "/genres/expermental/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/expermental/"
+		},
+		{
+			"id": 429,
+			"title": "Yerevan",
+			"color": "#5ee1f5",
+			"mixcloud_key": "/genres/yerevan/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/yerevan/"
+		},
+		{
+			"id": 430,
+			"title": "Tumo",
+			"color": "#72fc80",
+			"mixcloud_key": "/genres/tumo/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/tumo/"
+		},
+		{
+			"id": 431,
+			"title": "Galecstasy",
+			"color": "#f3966a",
+			"mixcloud_key": "/genres/galecstasy/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/galecstasy/"
+		},
+		{
+			"id": 432,
+			"title": "Alien",
+			"color": "#a283f4",
+			"mixcloud_key": "/genres/alien/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/alien/"
+		},
+		{
+			"id": 433,
+			"title": "Extraterrestrial",
+			"color": "#f59171",
+			"mixcloud_key": "/genres/extraterrestrial/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/extraterrestrial/"
+		},
+		{
+			"id": 434,
+			"title": "Sylvia kastel",
+			"color": "#f9ae77",
+			"mixcloud_key": "/genres/sylvia-kastel/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/sylvia-kastel/"
+		},
+		{
+			"id": 435,
+			"title": "Ursula k le guin",
+			"color": "#ebfa80",
+			"mixcloud_key": "/genres/ursula-k-le-guin/",
+			"mixcloud_url": "https://www.mixcloud.com/genres/ursula-k-le-guin/"
 		}
 	]
 }
