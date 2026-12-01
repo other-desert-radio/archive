@@ -1,6 +1,6 @@
 {
-	"version": 11,
-	"updatedAt": "2026-11-20T23:31:02.459Z",
+	"version": 13,
+	"updatedAt": "2026-12-01T02:33:22.013Z",
 	"data": [
 		{
 			"id": 42,
@@ -70,6 +70,7 @@
 		{
 			"id": 30,
 			"title": "DJ PUBLIC ROAD",
+			"alt_title": "NATIONWIDEONYRSIDE",
 			"image_small": "assets/djs/30_small.webp",
 			"image_large": "assets/djs/30_large.webp",
 			"tagIds": [330, 335, 337, 373, 374, 375, 376]
