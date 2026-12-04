@@ -87,6 +87,7 @@ test("components without an override use the application stores", () => {
 
 test("injected playback does not change the idle server hydration snapshot", () => {
 	const injected = createStores();
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {});
 	injected.audioStore.select({
 		show: { ...show, title: "Selected show" },
 		source: { kind: "mixcloud", cloudcastKey: "/dj/selected/" },
@@ -103,6 +104,7 @@ test("injected playback does not change the idle server hydration snapshot", () 
 
 test("server rendering never initializes browser storage", () => {
 	const injected = createStores();
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {});
 	const initialize = spyOn(injected, "initialize").mockImplementation(
 		async () => {
 			throw new Error("Must not initialize during SSR");
@@ -132,6 +134,7 @@ test("server rendering never initializes browser storage", () => {
 
 test("catalog readiness does not start or await details; direct consumers can start them independently", async () => {
 	const injected = createStores();
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {});
 	const catalog = Promise.withResolvers<void>();
 	const details = Promise.withResolvers<void>();
 	spyOn(injected.versionsStore, "initialize").mockImplementation(
@@ -156,6 +159,9 @@ test("catalog readiness does not start or await details; direct consumers can st
 
 test("initialization loads shared versions before initializing ShowStore and TagStore", async () => {
 	const injected = createStores(createIndexedDB());
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {
+		order.push("specials");
+	});
 	const order: string[] = [];
 	const versions = spyOn(
 		injected.versionsStore,
@@ -177,7 +183,7 @@ test("initialization loads shared versions before initializing ShowStore and Tag
 	assert.equal(first, injected.initialize());
 	await first;
 	await injected.initialize();
-	assert.deepEqual(order, ["versions", "shows", "tags"]);
+	assert.deepEqual(order, ["versions", "shows", "tags", "specials"]);
 	assert.equal(versions.mock.calls.length, 1);
 	assert.equal(shows.mock.calls.length, 1);
 	assert.equal(tags.mock.calls.length, 1);
@@ -185,6 +191,7 @@ test("initialization loads shared versions before initializing ShowStore and Tag
 
 test("failed initialization rejects and permits retry", async () => {
 	const injected = createStores();
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {});
 	let attempts = 0;
 	spyOn(injected.versionsStore, "initialize").mockImplementation(async () => {
 		if (++attempts === 1) {
@@ -207,6 +214,7 @@ test("retry refreshes the manifest after a deployment revision mismatch", async 
 		async () => {},
 	);
 	const injected = createStores(database);
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {});
 	const initializeVersions = injected.versionsStore.initialize.bind(
 		injected.versionsStore,
 	);
@@ -233,6 +241,7 @@ test("retry refreshes the manifest after a deployment revision mismatch", async 
 					const version = { id: revision, updatedAt: fixtureShows.updatedAt };
 					return Response.json({
 						shows: version,
+						specials: version,
 						show_details: version,
 						djs: version,
 						tags: version,
@@ -265,6 +274,7 @@ test("retry refreshes the manifest after a deployment revision mismatch", async 
 
 test("shared initialization awaits ShowStore completion and propagates its errors", async () => {
 	const injected = createStores();
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {});
 	spyOn(injected.versionsStore, "initialize").mockImplementation(
 		async () => {},
 	);
@@ -291,6 +301,7 @@ test("shared initialization awaits ShowStore completion and propagates its error
 
 test("shared initialization awaits tag completion and permits retry after tag failure", async () => {
 	const injected = createStores();
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {});
 	spyOn(injected.versionsStore, "initialize").mockImplementation(
 		async () => {},
 	);
@@ -330,6 +341,7 @@ test("playlist initialization remains independent of a failed catalog refresh an
 		name === "playlists" ? objectStore : getObjectStore(name),
 	);
 	const injected = createStores(database);
+	spyOn(injected.specialStore, "initialize").mockImplementation(async () => {});
 	spyOn(injected.versionsStore, "initialize").mockImplementation(async () => {
 		throw new Error("Catalog offline");
 	});

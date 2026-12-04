@@ -1,834 +1,292 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-04T00:46:35.061Z",
-  "data": [
-    {
-      "id": 42,
-      "title": "Andrew Storrs",
-      "tagIds": [
-        38,
-        326,
-        327,
-        328,
-        329,
-        330,
-        331,
-        332,
-        333,
-        335,
-        336,
-        337
-      ]
-    },
-    {
-      "id": 46,
-      "title": "Babyleg",
-      "tagIds": [
-        36,
-        37,
-        47,
-        132,
-        174
-      ]
-    },
-    {
-      "id": 44,
-      "title": "Brad Ash",
-      "tagIds": [
-        33,
-        35,
-        48
-      ]
-    },
-    {
-      "id": 47,
-      "title": "Bryzon Bizant",
-      "tagIds": []
-    },
-    {
-      "id": 37,
-      "title": "Caroline Partamian",
-      "tagIds": [
-        6,
-        22,
-        33,
-        35,
-        37,
-        38,
-        40,
-        41,
-        42,
-        52,
-        61,
-        84,
-        87,
-        114,
-        175,
-        204,
-        207,
-        216,
-        217,
-        218,
-        225,
-        226,
-        227,
-        228,
-        229,
-        230,
-        234,
-        235,
-        236,
-        237,
-        238,
-        239,
-        240,
-        241,
-        242,
-        243,
-        244,
-        245,
-        246,
-        247,
-        256,
-        257,
-        258,
-        260,
-        261,
-        262,
-        263,
-        267,
-        268,
-        269,
-        273,
-        274,
-        275,
-        276,
-        277,
-        278,
-        279,
-        280,
-        281,
-        282,
-        283,
-        284,
-        285,
-        293,
-        294,
-        371,
-        372,
-        377,
-        378,
-        379,
-        382,
-        383,
-        384,
-        385,
-        386
-      ]
-    },
-    {
-      "id": 57,
-      "title": "Colly Holiday",
-      "tagIds": [
-        40,
-        264,
-        415
-      ]
-    },
-    {
-      "id": 26,
-      "title": "DEV01D",
-      "image_small": "assets/djs/26_small.webp",
-      "image_large": "assets/djs/26_large.webp",
-      "tagIds": [
-        33,
-        61,
-        64,
-        95,
-        104,
-        221,
-        222,
-        223,
-        224,
-        231,
-        232,
-        233
-      ]
-    },
-    {
-      "id": 11,
-      "title": "DJ AKĀSHA",
-      "image_small": "assets/djs/11_small.webp",
-      "image_large": "assets/djs/11_large.webp",
-      "tagIds": [
-        4,
-        6,
-        21,
-        22
-      ]
-    },
-    {
-      "id": 16,
-      "title": "DJ Emocean",
-      "image_small": "assets/djs/16_small.webp",
-      "image_large": "assets/djs/16_large.webp",
-      "tagIds": [
-        4,
-        6,
-        21,
-        22,
-        47,
-        64,
-        160,
-        161
-      ]
-    },
-    {
-      "id": 18,
-      "title": "DJ Nasty Nate",
-      "image_small": "assets/djs/18_small.webp",
-      "image_large": "assets/djs/18_large.webp",
-      "tagIds": [
-        33,
-        36,
-        50,
-        61,
-        64,
-        98,
-        102,
-        103,
-        104,
-        298
-      ]
-    },
-    {
-      "id": 30,
-      "title": "DJ PUBLIC ROAD",
-      "alt_title": "NATIONWIDEONYRSIDE",
-      "image_small": "assets/djs/30_small.webp",
-      "image_large": "assets/djs/30_large.webp",
-      "tagIds": [
-        330,
-        335,
-        337,
-        373,
-        374,
-        375,
-        376
-      ]
-    },
-    {
-      "id": 40,
-      "title": "Dana",
-      "tagIds": [
-        22,
-        37,
-        42,
-        46,
-        187,
-        234,
-        295,
-        316,
-        317,
-        318,
-        319
-      ]
-    },
-    {
-      "id": 38,
-      "title": "Danielle",
-      "tagIds": [
-        21,
-        22,
-        264,
-        309,
-        310,
-        311,
-        312,
-        313,
-        314,
-        315,
-        324,
-        325
-      ]
-    },
-    {
-      "id": 12,
-      "title": "Derek Monypeny",
-      "image_small": "assets/djs/12_small.webp",
-      "image_large": "assets/djs/12_large.webp",
-      "tagIds": [
-        22,
-        30,
-        31,
-        33,
-        36,
-        37,
-        40,
-        41,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63,
-        66,
-        67,
-        68,
-        69,
-        70,
-        71,
-        72,
-        73,
-        74,
-        75,
-        76,
-        77,
-        78,
-        79,
-        80,
-        81,
-        82,
-        83,
-        84,
-        85,
-        87,
-        88,
-        89,
-        91,
-        92,
-        93,
-        94,
-        111,
-        112,
-        113,
-        114,
-        115,
-        116,
-        117,
-        118,
-        119,
-        120,
-        121,
-        125,
-        126,
-        127,
-        128,
-        132,
-        133,
-        137,
-        138,
-        139,
-        145,
-        156,
-        183,
-        286,
-        287,
-        288
-      ]
-    },
-    {
-      "id": 24,
-      "title": "Desert Dove Radio",
-      "image_small": "assets/djs/24_small.webp",
-      "image_large": "assets/djs/24_large.webp",
-      "tagIds": [
-        12,
-        22,
-        33,
-        37,
-        42,
-        47,
-        61,
-        159,
-        175,
-        213,
-        214,
-        220,
-        248,
-        249,
-        250,
-        289,
-        290,
-        291,
-        292,
-        354
-      ]
-    },
-    {
-      "id": 32,
-      "title": "Dj Sensi",
-      "image_small": "assets/djs/32_small.webp",
-      "image_large": "assets/djs/32_large.webp",
-      "tagIds": [
-        61,
-        161
-      ]
-    },
-    {
-      "id": 43,
-      "title": "Escucha",
-      "tagIds": [
-        343,
-        344,
-        345,
-        346,
-        347,
-        348,
-        349
-      ]
-    },
-    {
-      "id": 45,
-      "title": "Ethan Primason",
-      "tagIds": [
-        22,
-        35,
-        40,
-        41,
-        61,
-        84,
-        104,
-        114,
-        271,
-        293,
-        338,
-        339,
-        340,
-        341,
-        342,
-        351,
-        352,
-        353,
-        368,
-        371,
-        372,
-        380,
-        381
-      ]
-    },
-    {
-      "id": 23,
-      "title": "Gabriel Valenzuela",
-      "image_small": "assets/djs/23_small.webp",
-      "image_large": "assets/djs/23_large.webp",
-      "tagIds": [
-        33,
-        61,
-        64
-      ]
-    },
-    {
-      "id": 48,
-      "title": "Galecstasy",
-      "tagIds": [
-        33,
-        61,
-        364,
-        365
-      ]
-    },
-    {
-      "id": 49,
-      "title": "Genevieve D",
-      "tagIds": [
-        4,
-        6,
-        33,
-        61,
-        64,
-        224
-      ]
-    },
-    {
-      "id": 17,
-      "title": "Hans F. Wagner",
-      "image_small": "assets/djs/17_small.webp",
-      "image_large": "assets/djs/17_large.webp",
-      "tagIds": [
-        97,
-        98,
-        99,
-        100,
-        101
-      ]
-    },
-    {
-      "id": 13,
-      "title": "Justin Paszul",
-      "image_small": "assets/djs/13_small.webp",
-      "image_large": "assets/djs/13_large.webp",
-      "tagIds": [
-        12,
-        21,
-        22,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        50,
-        56,
-        61,
-        64,
-        74,
-        78,
-        95,
-        98,
-        132,
-        157,
-        158,
-        159,
-        162,
-        163,
-        164,
-        165,
-        166,
-        167,
-        168,
-        169,
-        170,
-        171,
-        172,
-        173,
-        174,
-        175,
-        176,
-        177,
-        178,
-        304,
-        436,
-        437
-      ]
-    },
-    {
-      "id": 19,
-      "title": "K Sera Sarah",
-      "image_small": "assets/djs/19_small.webp",
-      "image_large": "assets/djs/19_large.webp",
-      "tagIds": [
-        21,
-        22,
-        36,
-        37,
-        38,
-        106,
-        107,
-        108,
-        109,
-        110,
-        122,
-        123,
-        124,
-        129,
-        130,
-        131,
-        134,
-        135,
-        136,
-        140,
-        141,
-        142,
-        143,
-        144,
-        146,
-        147,
-        148,
-        149,
-        150,
-        151,
-        152,
-        153,
-        154,
-        155,
-        161,
-        184,
-        299,
-        300,
-        301,
-        302,
-        303,
-        366,
-        367,
-        368
-      ]
-    },
-    {
-      "id": 25,
-      "title": "Kayla",
-      "image_small": "assets/djs/25_small.webp",
-      "image_large": "assets/djs/25_large.webp",
-      "tagIds": [
-        369,
-        370
-      ]
-    },
-    {
-      "id": 29,
-      "title": "LUVWAVE",
-      "image_small": "assets/djs/29_small.webp",
-      "image_large": "assets/djs/29_large.webp",
-      "tagIds": [
-        214,
-        387
-      ]
-    },
-    {
-      "id": 27,
-      "title": "Lindsey Cooper Andersen",
-      "image_small": "assets/djs/27_small.webp",
-      "image_large": "assets/djs/27_large.webp",
-      "tagIds": [
-        65
-      ]
-    },
-    {
-      "id": 22,
-      "title": "Lodi Dottie",
-      "image_small": "assets/djs/22_small.webp",
-      "image_large": "assets/djs/22_large.webp",
-      "tagIds": [
-        33,
-        35,
-        64,
-        96,
-        98,
-        112,
-        158,
-        179,
-        180,
-        181,
-        182,
-        185,
-        191,
-        234,
-        235,
-        307,
-        308
-      ]
-    },
-    {
-      "id": 51,
-      "title": "Mellow and Normal",
-      "tagIds": []
-    },
-    {
-      "id": 31,
-      "title": "Milk Thistle",
-      "image_small": "assets/djs/31_small.webp",
-      "image_large": "assets/djs/31_large.webp",
-      "tagIds": []
-    },
-    {
-      "id": 52,
-      "title": "Milk Thistle Dispatches",
-      "tagIds": [
-        193,
-        355,
-        356,
-        357
-      ]
-    },
-    {
-      "id": 28,
-      "title": "No Translation",
-      "image_small": "assets/djs/28_small.webp",
-      "image_large": "assets/djs/28_large.webp",
-      "tagIds": [
-        35,
-        61,
-        350
-      ]
-    },
-    {
-      "id": 41,
-      "title": "Paul Quattrone",
-      "tagIds": [
-        296,
-        297,
-        320,
-        321,
-        322,
-        323,
-        334
-      ]
-    },
-    {
-      "id": 36,
-      "title": "Peacetime Product",
-      "tagIds": [
-        4,
-        21,
-        22,
-        33,
-        35,
-        37,
-        38,
-        47,
-        48,
-        64,
-        159,
-        184,
-        188,
-        191,
-        201,
-        202
-      ]
-    },
-    {
-      "id": 21,
-      "title": "Pequeña Cretina",
-      "image_small": "assets/djs/21_small.webp",
-      "image_large": "assets/djs/21_large.webp",
-      "tagIds": [
-        21,
-        22,
-        32,
-        33,
-        36,
-        37,
-        38,
-        40,
-        42,
-        47,
-        50,
-        64,
-        104,
-        112,
-        158,
-        159,
-        173,
-        186,
-        187,
-        188,
-        191,
-        192,
-        193,
-        194,
-        195,
-        196,
-        197,
-        198,
-        199,
-        200,
-        203,
-        204,
-        205,
-        206,
-        208,
-        209,
-        210,
-        211,
-        212,
-        215,
-        219,
-        304,
-        305,
-        306
-      ]
-    },
-    {
-      "id": 54,
-      "title": "Sunny",
-      "tagIds": []
-    },
-    {
-      "id": 53,
-      "title": "Syd Abady",
-      "tagIds": [
-        22,
-        87,
-        221,
-        278,
-        358,
-        359,
-        360,
-        361,
-        362,
-        363
-      ]
-    },
-    {
-      "id": 20,
-      "title": "Tara Jane O'Neil",
-      "image_small": "assets/djs/20_small.webp",
-      "image_large": "assets/djs/20_large.webp",
-      "tagIds": [
-        22,
-        37,
-        48,
-        61,
-        89,
-        187,
-        189,
-        190,
-        191,
-        251,
-        252,
-        253,
-        254,
-        255,
-        259,
-        261,
-        264,
-        265,
-        266,
-        270,
-        271,
-        272
-      ]
-    },
-    {
-      "id": 14,
-      "title": "muzizmu",
-      "image_small": "assets/djs/14_small.webp",
-      "image_large": "assets/djs/14_large.webp",
-      "tagIds": [
-        4,
-        21,
-        27,
-        51,
-        52,
-        179,
-        180,
-        181,
-        182
-      ]
-    },
-    {
-      "id": 15,
-      "title": "temporal emissions",
-      "image_small": "assets/djs/15_small.webp",
-      "image_large": "assets/djs/15_large.webp",
-      "tagIds": [
-        32,
-        33,
-        35,
-        36,
-        37,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        61,
-        64,
-        65
-      ]
-    }
-  ]
+	"version": 14,
+	"updatedAt": "2026-12-04T00:46:35.061Z",
+	"data": [
+		{
+			"id": 42,
+			"title": "Andrew Storrs",
+			"tagIds": [38, 326, 327, 328, 329, 330, 331, 332, 333, 335, 336, 337]
+		},
+		{
+			"id": 46,
+			"title": "Babyleg",
+			"tagIds": [36, 37, 47, 132, 174]
+		},
+		{
+			"id": 44,
+			"title": "Brad Ash",
+			"tagIds": [33, 35, 48]
+		},
+		{
+			"id": 47,
+			"title": "Bryzon Bizant",
+			"tagIds": []
+		},
+		{
+			"id": 37,
+			"title": "Caroline Partamian",
+			"tagIds": [
+				6, 22, 33, 35, 37, 38, 40, 41, 42, 52, 61, 84, 87, 114, 175, 204, 207,
+				216, 217, 218, 225, 226, 227, 228, 229, 230, 234, 235, 236, 237, 238,
+				239, 240, 241, 242, 243, 244, 245, 246, 247, 256, 257, 258, 260, 261,
+				262, 263, 267, 268, 269, 273, 274, 275, 276, 277, 278, 279, 280, 281,
+				282, 283, 284, 285, 293, 294, 371, 372, 377, 378, 379, 382, 383, 384,
+				385, 386
+			]
+		},
+		{
+			"id": 57,
+			"title": "Colly Holiday",
+			"tagIds": [40, 264, 415]
+		},
+		{
+			"id": 26,
+			"title": "DEV01D",
+			"image_small": "assets/djs/26_small.webp",
+			"image_large": "assets/djs/26_large.webp",
+			"tagIds": [33, 61, 64, 95, 104, 221, 222, 223, 224, 231, 232, 233]
+		},
+		{
+			"id": 11,
+			"title": "DJ AKĀSHA",
+			"image_small": "assets/djs/11_small.webp",
+			"image_large": "assets/djs/11_large.webp",
+			"tagIds": [4, 6, 21, 22]
+		},
+		{
+			"id": 16,
+			"title": "DJ Emocean",
+			"image_small": "assets/djs/16_small.webp",
+			"image_large": "assets/djs/16_large.webp",
+			"tagIds": [4, 6, 21, 22, 47, 64, 160, 161]
+		},
+		{
+			"id": 18,
+			"title": "DJ Nasty Nate",
+			"image_small": "assets/djs/18_small.webp",
+			"image_large": "assets/djs/18_large.webp",
+			"tagIds": [33, 36, 50, 61, 64, 98, 102, 103, 104, 298]
+		},
+		{
+			"id": 30,
+			"title": "DJ PUBLIC ROAD",
+			"alt_title": "NATIONWIDEONYRSIDE",
+			"image_small": "assets/djs/30_small.webp",
+			"image_large": "assets/djs/30_large.webp",
+			"tagIds": [330, 335, 337, 373, 374, 375, 376]
+		},
+		{
+			"id": 40,
+			"title": "Dana",
+			"tagIds": [22, 37, 42, 46, 187, 234, 295, 316, 317, 318, 319]
+		},
+		{
+			"id": 38,
+			"title": "Danielle",
+			"tagIds": [21, 22, 264, 309, 310, 311, 312, 313, 314, 315, 324, 325]
+		},
+		{
+			"id": 12,
+			"title": "Derek Monypeny",
+			"image_small": "assets/djs/12_small.webp",
+			"image_large": "assets/djs/12_large.webp",
+			"tagIds": [
+				22, 30, 31, 33, 36, 37, 40, 41, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62,
+				63, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82,
+				83, 84, 85, 87, 88, 89, 91, 92, 93, 94, 111, 112, 113, 114, 115, 116,
+				117, 118, 119, 120, 121, 125, 126, 127, 128, 132, 133, 137, 138, 139,
+				145, 156, 183, 286, 287, 288
+			]
+		},
+		{
+			"id": 24,
+			"title": "Desert Dove Radio",
+			"image_small": "assets/djs/24_small.webp",
+			"image_large": "assets/djs/24_large.webp",
+			"tagIds": [
+				12, 22, 33, 37, 42, 47, 61, 159, 175, 213, 214, 220, 248, 249, 250, 289,
+				290, 291, 292, 354
+			]
+		},
+		{
+			"id": 32,
+			"title": "Dj Sensi",
+			"image_small": "assets/djs/32_small.webp",
+			"image_large": "assets/djs/32_large.webp",
+			"tagIds": [61, 161]
+		},
+		{
+			"id": 43,
+			"title": "Escucha",
+			"tagIds": [343, 344, 345, 346, 347, 348, 349]
+		},
+		{
+			"id": 45,
+			"title": "Ethan Primason",
+			"tagIds": [
+				22, 35, 40, 41, 61, 84, 104, 114, 271, 293, 338, 339, 340, 341, 342,
+				351, 352, 353, 368, 371, 372, 380, 381
+			]
+		},
+		{
+			"id": 23,
+			"title": "Gabriel Valenzuela",
+			"image_small": "assets/djs/23_small.webp",
+			"image_large": "assets/djs/23_large.webp",
+			"tagIds": [33, 61, 64]
+		},
+		{
+			"id": 48,
+			"title": "Galecstasy",
+			"tagIds": [33, 61, 364, 365]
+		},
+		{
+			"id": 49,
+			"title": "Genevieve D",
+			"tagIds": [4, 6, 33, 61, 64, 224]
+		},
+		{
+			"id": 17,
+			"title": "Hans F. Wagner",
+			"image_small": "assets/djs/17_small.webp",
+			"image_large": "assets/djs/17_large.webp",
+			"tagIds": [97, 98, 99, 100, 101]
+		},
+		{
+			"id": 13,
+			"title": "Justin Paszul",
+			"image_small": "assets/djs/13_small.webp",
+			"image_large": "assets/djs/13_large.webp",
+			"tagIds": [
+				12, 21, 22, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 50, 56,
+				61, 64, 74, 78, 95, 98, 132, 157, 158, 159, 162, 163, 164, 165, 166,
+				167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 304, 436,
+				437
+			]
+		},
+		{
+			"id": 19,
+			"title": "K Sera Sarah",
+			"image_small": "assets/djs/19_small.webp",
+			"image_large": "assets/djs/19_large.webp",
+			"tagIds": [
+				21, 22, 36, 37, 38, 106, 107, 108, 109, 110, 122, 123, 124, 129, 130,
+				131, 134, 135, 136, 140, 141, 142, 143, 144, 146, 147, 148, 149, 150,
+				151, 152, 153, 154, 155, 161, 184, 299, 300, 301, 302, 303, 366, 367,
+				368
+			]
+		},
+		{
+			"id": 25,
+			"title": "Kayla",
+			"image_small": "assets/djs/25_small.webp",
+			"image_large": "assets/djs/25_large.webp",
+			"tagIds": [369, 370]
+		},
+		{
+			"id": 29,
+			"title": "LUVWAVE",
+			"image_small": "assets/djs/29_small.webp",
+			"image_large": "assets/djs/29_large.webp",
+			"tagIds": [214, 387]
+		},
+		{
+			"id": 27,
+			"title": "Lindsey Cooper Andersen",
+			"image_small": "assets/djs/27_small.webp",
+			"image_large": "assets/djs/27_large.webp",
+			"tagIds": [65]
+		},
+		{
+			"id": 22,
+			"title": "Lodi Dottie",
+			"image_small": "assets/djs/22_small.webp",
+			"image_large": "assets/djs/22_large.webp",
+			"tagIds": [
+				33, 35, 64, 96, 98, 112, 158, 179, 180, 181, 182, 185, 191, 234, 235,
+				307, 308
+			]
+		},
+		{
+			"id": 51,
+			"title": "Mellow and Normal",
+			"tagIds": []
+		},
+		{
+			"id": 31,
+			"title": "Milk Thistle",
+			"image_small": "assets/djs/31_small.webp",
+			"image_large": "assets/djs/31_large.webp",
+			"tagIds": []
+		},
+		{
+			"id": 52,
+			"title": "Milk Thistle Dispatches",
+			"tagIds": [193, 355, 356, 357]
+		},
+		{
+			"id": 28,
+			"title": "No Translation",
+			"image_small": "assets/djs/28_small.webp",
+			"image_large": "assets/djs/28_large.webp",
+			"tagIds": [35, 61, 350]
+		},
+		{
+			"id": 41,
+			"title": "Paul Quattrone",
+			"tagIds": [296, 297, 320, 321, 322, 323, 334]
+		},
+		{
+			"id": 36,
+			"title": "Peacetime Product",
+			"tagIds": [
+				4, 21, 22, 33, 35, 37, 38, 47, 48, 64, 159, 184, 188, 191, 201, 202
+			]
+		},
+		{
+			"id": 21,
+			"title": "Pequeña Cretina",
+			"image_small": "assets/djs/21_small.webp",
+			"image_large": "assets/djs/21_large.webp",
+			"tagIds": [
+				21, 22, 32, 33, 36, 37, 38, 40, 42, 47, 50, 64, 104, 112, 158, 159, 173,
+				186, 187, 188, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 203,
+				204, 205, 206, 208, 209, 210, 211, 212, 215, 219, 304, 305, 306
+			]
+		},
+		{
+			"id": 54,
+			"title": "Sunny",
+			"tagIds": []
+		},
+		{
+			"id": 53,
+			"title": "Syd Abady",
+			"tagIds": [22, 87, 221, 278, 358, 359, 360, 361, 362, 363]
+		},
+		{
+			"id": 20,
+			"title": "Tara Jane O'Neil",
+			"image_small": "assets/djs/20_small.webp",
+			"image_large": "assets/djs/20_large.webp",
+			"tagIds": [
+				22, 37, 48, 61, 89, 187, 189, 190, 191, 251, 252, 253, 254, 255, 259,
+				261, 264, 265, 266, 270, 271, 272
+			]
+		},
+		{
+			"id": 14,
+			"title": "muzizmu",
+			"image_small": "assets/djs/14_small.webp",
+			"image_large": "assets/djs/14_large.webp",
+			"tagIds": [4, 21, 27, 51, 52, 179, 180, 181, 182]
+		},
+		{
+			"id": 15,
+			"title": "temporal emissions",
+			"image_small": "assets/djs/15_small.webp",
+			"image_large": "assets/djs/15_large.webp",
+			"tagIds": [32, 33, 35, 36, 37, 45, 46, 47, 48, 49, 50, 61, 64, 65]
+		}
+	]
 }

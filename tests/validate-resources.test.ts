@@ -32,6 +32,7 @@ async function fixture(run: (directory: string) => Promise<void>) {
 			},
 			"data_versions.json": {
 				shows: revision,
+				specials: revision,
 				show_details: revision,
 				djs: revision,
 				tags: revision,
@@ -67,6 +68,7 @@ test("valid exports and existing permissive profile fields pass", async () => {
 		const revision = { id: 1, updatedAt: tags.updatedAt };
 		await replace(directory, "data_versions.json", {
 			shows: revision,
+			specials: revision,
 			show_details: revision,
 			djs: revision,
 			tags: revision,

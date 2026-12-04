@@ -1,120 +1,87 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-04T00:46:35.061Z",
-  "data": {
-    "id": 18,
-    "title": "DJ Nasty Nate",
-    "image_small": "assets/djs/18_small.webp",
-    "image_large": "assets/djs/18_large.webp",
-    "bio": "<p>Nathaniel Ober is a sound-based installation artist living and working in Yucca Valley, CA. With a creative practice spanning installation, sculpture, sound, digital prototyping, astrophysics and the sciences, Ober's work is heavily inspired by, and often in collaboration with the natural world, and gives voice to the landscapes that surround us.</p>",
-    "socials": "<p>Nathanielober.com</p>",
-    "showTitle": "Halloween Industrial and more!",
-    "showDescription": "Things that go bump in the night. Lose yourself to the electric and eclectic vibes ~",
-    "shows": [
-      {
-        "id": 71,
-        "title": "Industrial Goth Special, July 20,  2026",
-        "date": "2026-07-20T00:00:00.000Z",
-        "duration": 2707,
-        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/1/6/5/d/7e84-3b68-4d9c-a0ed-0f1bef9be9b9",
-        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/1/6/5/d/7e84-3b68-4d9c-a0ed-0f1bef9be9b9",
-        "tagIds": [
-          64,
-          102,
-          103,
-          104
-        ],
-        "url": "https://www.mixcloud.com/otherdesertradio/dj-nasty-nate-industrial-goth-dance-special-july-20-2026/"
-      },
-      {
-        "id": 69,
-        "title": "Helloween Volume 3",
-        "date": "2024-10-14T00:00:00.000Z",
-        "duration": 6728,
-        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/d/0/c/6/7824-1bf9-46c9-a2e3-d1703b2c5a2e",
-        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/d/0/c/6/7824-1bf9-46c9-a2e3-d1703b2c5a2e",
-        "tagIds": [
-          33,
-          98,
-          102
-        ],
-        "url": "https://www.mixcloud.com/otherdesertradio/nathan-ober-aka-dj-nasty-nate-helloween-volume-3-october-14-2024/"
-      },
-      {
-        "id": 70,
-        "title": "Helloween Volume 2",
-        "date": "2023-10-16T00:00:00.000Z",
-        "duration": 6971,
-        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/3/6/1/1/edad-0f6b-4c0a-bbe2-81baba5f532a",
-        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/3/6/1/1/edad-0f6b-4c0a-bbe2-81baba5f532a",
-        "tagIds": [
-          36,
-          50,
-          98,
-          102
-        ],
-        "url": "https://www.mixcloud.com/otherdesertradio/nathan-ober-aka-dj-nasty-nate-helloween-volume-2-october-16-2023/"
-      },
-      {
-        "id": 241,
-        "title": "Industrial Halloween",
-        "date": "2022-10-24T00:00:00.000Z",
-        "duration": 7290,
-        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/2/0/8/7/58a3-9e63-4c22-a491-b6e8f1b422a0",
-        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/2/0/8/7/58a3-9e63-4c22-a491-b6e8f1b422a0",
-        "tagIds": [
-          98,
-          102
-        ],
-        "url": "https://www.mixcloud.com/otherdesertradio/nathan-ober-industrial-halloween-october-24-2022/"
-      },
-      {
-        "id": 363,
-        "title": "Homage to Malcolm Cecil with Nathan Ober",
-        "date": "2021-05-31T00:00:00.000Z",
-        "duration": 5732,
-        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/9/0/0/4/cfa5-6134-4bbd-bc43-2e9cad772860",
-        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/9/0/0/4/cfa5-6134-4bbd-bc43-2e9cad772860",
-        "tagIds": [],
-        "url": "https://www.mixcloud.com/otherdesertradio/modular-monday-homage-to-malcolm-cecil-with-nathan-ober-may-31-2021/"
-      },
-      {
-        "id": 259,
-        "title": "Orbits played by the Orrery Harp",
-        "date": "2020-12-28T00:00:00.000Z",
-        "duration": 10359,
-        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/2/a/c/0/fca8-a4b1-4e78-ac4e-713369fd1029",
-        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/2/a/c/0/fca8-a4b1-4e78-ac4e-713369fd1029",
-        "tagIds": [
-          61
-        ],
-        "url": "https://www.mixcloud.com/otherdesertradio/nathaniel-i-ober-orbits-played-by-the-orrery-harp-december-28-2020/"
-      },
-      {
-        "id": 225,
-        "title": "selected audio projectsss 2020",
-        "date": "2020-05-02T00:00:00.000Z",
-        "duration": 2706,
-        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
-        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
-        "tagIds": [
-          61,
-          298
-        ],
-        "url": "https://www.mixcloud.com/otherdesertradio/nathan-ober-selected-audio-projectsss-2020/"
-      }
-    ],
-    "tagIds": [
-      33,
-      36,
-      50,
-      61,
-      64,
-      98,
-      102,
-      103,
-      104,
-      298
-    ]
-  }
+	"version": 14,
+	"updatedAt": "2026-12-04T00:46:35.061Z",
+	"data": {
+		"id": 18,
+		"title": "DJ Nasty Nate",
+		"image_small": "assets/djs/18_small.webp",
+		"image_large": "assets/djs/18_large.webp",
+		"bio": "<p>Nathaniel Ober is a sound-based installation artist living and working in Yucca Valley, CA. With a creative practice spanning installation, sculpture, sound, digital prototyping, astrophysics and the sciences, Ober's work is heavily inspired by, and often in collaboration with the natural world, and gives voice to the landscapes that surround us.</p>",
+		"socials": "<p>Nathanielober.com</p>",
+		"showTitle": "Halloween Industrial and more!",
+		"showDescription": "Things that go bump in the night. Lose yourself to the electric and eclectic vibes ~",
+		"shows": [
+			{
+				"id": 71,
+				"title": "Industrial Goth Special, July 20,  2026",
+				"date": "2026-07-20T00:00:00.000Z",
+				"duration": 2707,
+				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/1/6/5/d/7e84-3b68-4d9c-a0ed-0f1bef9be9b9",
+				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/1/6/5/d/7e84-3b68-4d9c-a0ed-0f1bef9be9b9",
+				"tagIds": [64, 102, 103, 104],
+				"url": "https://www.mixcloud.com/otherdesertradio/dj-nasty-nate-industrial-goth-dance-special-july-20-2026/"
+			},
+			{
+				"id": 69,
+				"title": "Helloween Volume 3",
+				"date": "2024-10-14T00:00:00.000Z",
+				"duration": 6728,
+				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/d/0/c/6/7824-1bf9-46c9-a2e3-d1703b2c5a2e",
+				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/d/0/c/6/7824-1bf9-46c9-a2e3-d1703b2c5a2e",
+				"tagIds": [33, 98, 102],
+				"url": "https://www.mixcloud.com/otherdesertradio/nathan-ober-aka-dj-nasty-nate-helloween-volume-3-october-14-2024/"
+			},
+			{
+				"id": 70,
+				"title": "Helloween Volume 2",
+				"date": "2023-10-16T00:00:00.000Z",
+				"duration": 6971,
+				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/3/6/1/1/edad-0f6b-4c0a-bbe2-81baba5f532a",
+				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/3/6/1/1/edad-0f6b-4c0a-bbe2-81baba5f532a",
+				"tagIds": [36, 50, 98, 102],
+				"url": "https://www.mixcloud.com/otherdesertradio/nathan-ober-aka-dj-nasty-nate-helloween-volume-2-october-16-2023/"
+			},
+			{
+				"id": 241,
+				"title": "Industrial Halloween",
+				"date": "2022-10-24T00:00:00.000Z",
+				"duration": 7290,
+				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/2/0/8/7/58a3-9e63-4c22-a491-b6e8f1b422a0",
+				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/2/0/8/7/58a3-9e63-4c22-a491-b6e8f1b422a0",
+				"tagIds": [98, 102],
+				"url": "https://www.mixcloud.com/otherdesertradio/nathan-ober-industrial-halloween-october-24-2022/"
+			},
+			{
+				"id": 363,
+				"title": "Homage to Malcolm Cecil with Nathan Ober",
+				"date": "2021-05-31T00:00:00.000Z",
+				"duration": 5732,
+				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/9/0/0/4/cfa5-6134-4bbd-bc43-2e9cad772860",
+				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/9/0/0/4/cfa5-6134-4bbd-bc43-2e9cad772860",
+				"tagIds": [],
+				"url": "https://www.mixcloud.com/otherdesertradio/modular-monday-homage-to-malcolm-cecil-with-nathan-ober-may-31-2021/"
+			},
+			{
+				"id": 259,
+				"title": "Orbits played by the Orrery Harp",
+				"date": "2020-12-28T00:00:00.000Z",
+				"duration": 10359,
+				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/2/a/c/0/fca8-a4b1-4e78-ac4e-713369fd1029",
+				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/2/a/c/0/fca8-a4b1-4e78-ac4e-713369fd1029",
+				"tagIds": [61],
+				"url": "https://www.mixcloud.com/otherdesertradio/nathaniel-i-ober-orbits-played-by-the-orrery-harp-december-28-2020/"
+			},
+			{
+				"id": 225,
+				"title": "selected audio projectsss 2020",
+				"date": "2020-05-02T00:00:00.000Z",
+				"duration": 2706,
+				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+				"tagIds": [61, 298],
+				"url": "https://www.mixcloud.com/otherdesertradio/nathan-ober-selected-audio-projectsss-2020/"
+			}
+		],
+		"tagIds": [33, 36, 50, 61, 64, 98, 102, 103, 104, 298]
+	}
 }

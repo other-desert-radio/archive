@@ -24,6 +24,7 @@ export const VersionPattern = { id: P.number, updatedAt: IsoDatePattern };
 export const VersionsPattern = {
 	shows: VersionPattern,
 	show_details: VersionPattern,
+	specials: VersionPattern,
 	djs: VersionPattern,
 	tags: VersionPattern,
 };
