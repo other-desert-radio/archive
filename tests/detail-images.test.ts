@@ -7,6 +7,8 @@ import { pathToFileURL } from "node:url";
 import { fetchDJ } from "../src/utils/fetch-dj";
 import { fetchDJs } from "../src/utils/fetch-djs";
 import { fetchShows } from "../src/utils/fetch-shows";
+import { fetchSpecials } from "../src/utils/fetch-specials";
+import { fetchTags } from "../src/utils/fetch-tags";
 
 const escapeAttribute = (value: string) =>
 	value
@@ -69,4 +71,40 @@ test("built show and DJ detail pages render large artwork with alt text and page
 			);
 		}
 	}
+	const specials = await fetchSpecials(
+		pathToFileURL("public/resources/specials.json"),
+	);
+	for (const special of specials) {
+		const html = await readFile(
+			`dist/specials/${special.id}/index.html`,
+			"utf8",
+		);
+		assert.ok(
+			html.includes(
+				`<title>${escapeAttribute(special.title)} | Other Desert Radio</title>`,
+			),
+		);
+		assert.match(html, /data-background="explore"/);
+		assert.match(html, /data-kind="special"/);
+		assert.match(html, />special<\/span>/);
+		assert.match(html, /aria-label="Return to explore"/);
+		const related = special.showIds.filter((id) =>
+			shows.some((show) => show.id === id),
+		);
+		const links = [
+			...html.matchAll(/href="[^"?]*\/shows\/(\d+)\?fromSpecial=(\d+)"/g),
+		];
+		assert.deepEqual(
+			links.map((match) => Number(match[1])),
+			related,
+		);
+		assert.ok(links.every((match) => Number(match[2]) === special.id));
+		assert.doesNotMatch(html, /fromTag=/);
+	}
+	const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
+	const tag = tags.values().next().value;
+	assert.ok(tag);
+	const tagHtml = await readFile(`dist/tags/${tag.id}/index.html`, "utf8");
+	assert.match(tagHtml, /data-kind="tag"/);
+	assert.doesNotMatch(tagHtml, />special<\/span>|fromSpecial=/);
 });

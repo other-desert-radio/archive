@@ -110,7 +110,10 @@ and runs in PR checks.
 and body transition animations disabled and an immediate swap fallback.
 Internal archive links use client routing to preserve playback.
 The site still builds to static HTML; initial visits load a full document.
-Tag pages return to Explore. Their show and DJ links carry `fromTag`; shared
+Tag and special pages share `layouts/ExploreDetail.astro` and return to Explore.
+Special routes preserve their published show-ID order, omit unavailable shows,
+and derive their DJ row from those shows. Their show and DJ links carry
+`fromSpecial`; navigation resolves known IDs from build-time special metadata. Their show and DJ links carry `fromTag`; shared
 navigation embeds tag IDs and titles during the build and resolves the query
 against that snapshot in the browser on initial load and
 `astro:page-load`, returning to the tag instead of the default listing.

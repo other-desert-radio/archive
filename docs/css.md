@@ -104,7 +104,7 @@ with page content above it. Both the root canvas and background layer use `100lv
 so the image size stays stable as mobile browser controls expand or collapse.
 Content retains `100dvh` minimum sizing.
 Both layers center the background with `cover` sizing and no repetition,
-filling the viewport while preserving the image proportions. Explore and tag detail pages use `backgrounds/background-explore.webp`; all other pages
+filling the viewport while preserving the image proportions. Explore, tag detail and special detail pages use `backgrounds/background-explore.webp`; all other pages
 use `backgrounds/background-white.webp`. At 600px and below, each switches to its
 `-vertical.webp` variant. Explore backgrounds use `rgb(205, 194, 187)`
 while the image loads. `BaseLayout` selects the background on the root element. The root canvas uses

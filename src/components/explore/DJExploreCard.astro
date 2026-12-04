@@ -4,12 +4,22 @@ import type { HydratedDJ } from "../../patterns";
 
 type Props = {
   dj: HydratedDJ;
-  fromTag?: number;
+  fromTag?: number | undefined;
+  fromSpecial?: number | undefined;
 };
 
-const { dj, fromTag } = Astro.props;
+const { dj, fromTag, fromSpecial } = Astro.props;
 const base = getBasePath();
-const query = fromTag === undefined ? "" : `?fromTag=${fromTag}`;
+const query = (() => {
+  if (fromSpecial !== undefined) {
+    return `?fromSpecial=${fromSpecial}`;
+  }
+  if (fromTag !== undefined) {
+    return `?fromTag=${fromTag}`;
+  }
+  return "";
+})();
+
 ---
 
 <a

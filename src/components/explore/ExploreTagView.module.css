@@ -1,4 +1,6 @@
 .explore-tag {
+	position: relative;
+	max-width: 100%;
 	cursor: pointer;
 	font-size: min(calc(var(--density-unit) * 6), 8.5vw);
 	color: white;
@@ -9,14 +11,36 @@
 	border: 0.625rem transparent solid;
 }
 
+.explore-tag[data-kind="special"] {
+	padding-block: 0.65em 0.15em;
+	background-color: black;
+
+	> span {
+		position: absolute;
+		top: -0.625rem;
+		left: -0.625rem;
+		padding: 0.25em 0.65em;
+		font-size: 0.28em;
+		line-height: 1.3;
+		background-color: white;
+		font-style: italic;
+		color: black;
+	}
+}
+
 @media (max-width: 600px) {
 	.explore-tag {
 		padding: var(--space-sm);
 	}
 }
 
-/*@media (hover: hover) and (pointer: fine) {*/
-.explore-tag:hover {
-	font-style: italic;
-	border-color: white;
+@media (hover: hover) and (pointer: fine) {
+	.explore-tag:hover {
+		font-style: italic;
+		border-color: white;
+	}
+
+	.explore-tag[data-kind="special"]:hover > span {
+		font-style: normal;
+	}
 }

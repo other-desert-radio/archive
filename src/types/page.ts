@@ -10,6 +10,6 @@ export type Page =
 				| "playlist_page";
 	  }
 	| {
-			name: "tag_page";
+			name: "tag_page" | "special_page";
 			color: string;
 	  };
