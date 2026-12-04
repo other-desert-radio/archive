@@ -3,7 +3,9 @@ export type StoreStats = {
 	remoteVersion: number;
 	localVersion: number | undefined;
 	entries: number;
-	changes?: { added: number; removed: number } | undefined;
+	changes?:
+		| { cachedIds: ReadonlySet<number>; storeIds: Iterable<number> }
+		| undefined;
 };
 
 export function logStoreStats(stats: StoreStats): void {
@@ -14,14 +16,21 @@ export function logStoreStats(stats: StoreStats): void {
 	let output = `%c${stats.name}\n%c├─ remote: v${stats.remoteVersion}.0 · local: ${local}`;
 	const styles = ["font-weight: bold", gray];
 	const changes = [];
-	if (stats.changes?.added) {
+	const storeIds = new Set(stats.changes?.storeIds);
+	const added = stats.changes
+		? [...storeIds].filter((id) => !stats.changes?.cachedIds.has(id)).length
+		: 0;
+	const removed = stats.changes
+		? [...stats.changes.cachedIds].filter((id) => !storeIds.has(id)).length
+		: 0;
+	if (added) {
 		changes.push({
-			text: `+${stats.changes.added} added`,
+			text: `+${added} added`,
 			style: "color: #278044; font-weight: normal",
 		});
 	}
-	if (stats.changes?.removed) {
-		changes.push({ text: `−${stats.changes.removed} removed`, style: normal });
+	if (removed) {
+		changes.push({ text: `−${removed} removed`, style: normal });
 	}
 	if (changes.length) {
 		output += "\n%c├─ ";

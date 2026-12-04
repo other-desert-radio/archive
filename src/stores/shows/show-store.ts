@@ -40,13 +40,7 @@ export class ShowStore {
 			remoteVersion: updated?.version ?? localVersion ?? 0,
 			localVersion,
 			entries: this.shows.size,
-			changes: updated
-				? {
-						added: [...this.shows.keys()].filter((id) => !cachedIds.has(id))
-							.length,
-						removed: [...cachedIds].filter((id) => !this.shows.has(id)).length,
-					}
-				: undefined,
+			changes: updated ? { cachedIds, storeIds: this.shows.keys() } : undefined,
 		});
 	}
 

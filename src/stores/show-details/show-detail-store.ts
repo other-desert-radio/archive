@@ -47,12 +47,7 @@ export class ShowDetailStore {
 			localVersion,
 			entries: this.details.size,
 			changes: updated
-				? {
-						added: [...this.details.keys()].filter((id) => !cachedIds.has(id))
-							.length,
-						removed: [...cachedIds].filter((id) => !this.details.has(id))
-							.length,
-					}
+				? { cachedIds, storeIds: this.details.keys() }
 				: undefined,
 		});
 	}

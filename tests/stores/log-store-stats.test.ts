@@ -9,19 +9,25 @@ test("prints cached, updated, first-load, and empty catalogs as styled trees", (
 			{
 				localVersion: 3,
 				entries: 24,
-				changes: { added: 4, removed: 2 },
+				changes: {
+					cachedIds: new Set([1, 2, 3]),
+					storeIds: [3, 4, 5, 6, 7].values(),
+				},
 				lines: ["├─ +4 added · −2 removed"],
 			},
 			{
 				localVersion: undefined,
 				entries: 6,
-				changes: { added: 6, removed: 0 },
+				changes: {
+					cachedIds: new Set<number>(),
+					storeIds: [1, 2, 3, 4, 5, 6].values(),
+				},
 				lines: ["├─ +6 added"],
 			},
 			{
 				localVersion: 3,
 				entries: 0,
-				changes: { added: 0, removed: 0 },
+				changes: { cachedIds: new Set<number>(), storeIds: [] },
 				lines: [],
 			},
 		]) {
@@ -39,7 +45,7 @@ test("prints cached, updated, first-load, and empty catalogs as styled trees", (
 			);
 			expect(String(output).match(/%c/g)?.length).toBe(styles.length);
 			expect(styles).toContain("color: #888; font-weight: normal");
-			if (sample.changes?.added) {
+			if (sample.lines.some((line) => line.includes("added"))) {
 				expect(styles).toContain("color: #278044; font-weight: normal");
 			}
 		}

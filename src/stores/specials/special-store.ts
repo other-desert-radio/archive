@@ -42,12 +42,7 @@ export class SpecialStore {
 			localVersion,
 			entries: this.specials.size,
 			changes: updated
-				? {
-						added: [...this.specials.keys()].filter((id) => !cachedIds.has(id))
-							.length,
-						removed: [...cachedIds].filter((id) => !this.specials.has(id))
-							.length,
-					}
+				? { cachedIds, storeIds: this.specials.keys() }
 				: undefined,
 		});
 	}

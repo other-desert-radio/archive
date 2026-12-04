@@ -40,13 +40,7 @@ export class TagStore {
 			remoteVersion: updated?.version ?? localVersion ?? 0,
 			localVersion,
 			entries: this.tags.size,
-			changes: updated
-				? {
-						added: [...this.tags.keys()].filter((id) => !cachedIds.has(id))
-							.length,
-						removed: [...cachedIds].filter((id) => !this.tags.has(id)).length,
-					}
-				: undefined,
+			changes: updated ? { cachedIds, storeIds: this.tags.keys() } : undefined,
 		});
 	}
 
