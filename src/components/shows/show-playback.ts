@@ -1,5 +1,5 @@
+import type { Show } from "../../patterns/show";
 import type { AudioState, AudioStore, AudioTrack } from "../../stores/audio";
-import type { Show } from "../../utils/fetch-shows";
 
 export function mixcloudShowTrack(show: Show): AudioTrack {
 	const url = new URL(show.url);

@@ -9,11 +9,11 @@ import {
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { useInitialization } from "../../hooks/useInitialization";
+import type { Show } from "../../patterns/show";
+import type { TagMap } from "../../patterns/tag";
 import { useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistSave } from "../../stores/playlists/types";
-import type { Show } from "../../utils/fetch-shows";
-import type { TagMap } from "../../utils/fetch-tags";
 import LoadingState from "../LoadingState";
 import { usePlaylists } from "../playlists/usePlaylists";
 import { filterSearch } from "../search/filterSearch";

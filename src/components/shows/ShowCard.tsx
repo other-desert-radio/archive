@@ -1,7 +1,7 @@
+import type { Show } from "../../patterns/show";
+import type { TagMap } from "../../patterns/tag";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistSave } from "../../stores/playlists/types";
-import type { Show } from "../../utils/fetch-shows";
-import type { TagMap } from "../../utils/fetch-tags";
 import { formatDate } from "../../utils/format-date";
 import { getBasePath } from "../../utils/get-base-path";
 import { SaveToPlaylistButton } from "../playlists/SaveToPlaylist";

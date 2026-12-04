@@ -1,12 +1,12 @@
 import { isMatching } from "ts-pattern";
 import type { Database, TransactionOperation } from "../../database/types";
-import { logStoreStats } from "../log-store-stats";
-import type { VersionsStore } from "../versions/versions-store";
 import {
 	type ShowDetail,
 	type ShowDetailsExport,
 	ShowDetailsExportPattern,
-} from "./types";
+} from "../../patterns/show-detail";
+import { logStoreStats } from "../log-store-stats";
+import type { VersionsStore } from "../versions/versions-store";
 
 // Browsing stays available while composition sets up the shared database and manifest store.
 export class ShowDetailStore {

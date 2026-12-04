@@ -2,18 +2,13 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isMatching, P } from "ts-pattern";
-import { ShowDetailPattern } from "../src/stores/show-details/types";
-import { HydratedDJPattern } from "../src/utils/fetch-dj";
-import { DJPattern } from "../src/utils/fetch-djs";
-import { ShowPattern } from "../src/utils/fetch-shows";
-import { TagPattern } from "../src/utils/fetch-tags";
-import { IsoDatePattern, VersionsPattern } from "../src/utils/patterns";
-
-const EnvelopePattern = {
-	version: P.number.finite(),
-	updatedAt: IsoDatePattern,
-	data: P.unknown,
-};
+import { DJPattern } from "../src/patterns/dj";
+import { EnvelopePattern } from "../src/patterns/envelope";
+import { HydratedDJPattern } from "../src/patterns/hydrated-dj";
+import { ShowPattern } from "../src/patterns/show";
+import { ShowDetailPattern } from "../src/patterns/show-detail";
+import { TagPattern } from "../src/patterns/tag";
+import { VersionsPattern } from "../src/patterns/version";
 
 function assertFields<const T extends Record<string, P.Pattern<unknown>>>(
 	value: unknown,

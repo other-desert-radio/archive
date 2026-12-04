@@ -5,7 +5,7 @@ import process from "node:process";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
 import { isMatching } from "ts-pattern";
-import { ShowDetailsExportPattern } from "../src/stores/show-details/types";
+import { ShowDetailsExportPattern } from "../src/patterns/show-detail";
 import { fetchDJ } from "../src/utils/fetch-dj";
 import { fetchShows } from "../src/utils/fetch-shows";
 

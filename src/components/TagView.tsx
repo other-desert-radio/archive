@@ -1,4 +1,4 @@
-import type { Tag } from "../utils/fetch-tags";
+import type { Tag } from "../patterns/tag";
 import { getBasePath } from "../utils/get-base-path";
 
 type Props = {
