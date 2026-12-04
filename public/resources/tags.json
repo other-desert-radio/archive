@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "updatedAt": "2026-12-03T22:27:53.569Z",
+  "version": 13,
+  "updatedAt": "2026-12-04T00:46:35.061Z",
   "data": [
     {
       "id": 4,
@@ -2852,6 +2852,20 @@
       "color": "#befb00",
       "mixcloud_key": "/genres/ursula-k-le-guin/",
       "mixcloud_url": "https://www.mixcloud.com/genres/ursula-k-le-guin/"
+    },
+    {
+      "id": 436,
+      "title": "Food",
+      "color": "#8df96f",
+      "mixcloud_key": "/genres/food/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/food/"
+    },
+    {
+      "id": 437,
+      "title": "Thanksgiving",
+      "color": "#91ebf7",
+      "mixcloud_key": "/genres/thanksgiving/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/thanksgiving/"
     }
   ]
 }

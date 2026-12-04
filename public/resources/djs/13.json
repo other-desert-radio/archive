@@ -1,6 +1,6 @@
 {
-  "version": 13,
-  "updatedAt": "2026-12-01T02:33:22.013Z",
+  "version": 14,
+  "updatedAt": "2026-12-04T00:46:35.061Z",
   "data": {
     "id": 13,
     "title": "Justin Paszul",
@@ -11,6 +11,21 @@
     "showTitle": "The Justin Paszul Radio Hour",
     "showDescription": "A weekly surprise! 10-12 rotating shows with different themes plus one-offs and the occasional gimmick.",
     "shows": [
+      {
+        "id": 364,
+        "title": "Commemorative Feast of Saint Smörgåsbord #1",
+        "date": "2026-11-23T00:00:00.000Z",
+        "duration": 3584,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/5/0/1/3/1a37-1c9d-4b4c-b344-4ec674fc83c8",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/5/0/1/3/1a37-1c9d-4b4c-b344-4ec674fc83c8",
+        "tagIds": [
+          36,
+          159,
+          436,
+          437
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-commemorative-feast-of-saint-smorgasboard-1-november-23-2026/"
+      },
       {
         "id": 99,
         "title": "Constant Coverage #2",
@@ -632,7 +647,9 @@
       176,
       177,
       178,
-      304
+      304,
+      436,
+      437
     ]
   }
 }
