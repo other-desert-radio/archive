@@ -4,11 +4,13 @@ import { pathToFileURL } from "node:url";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import HorizontalScroll from "../../components/HorizontalScroll.astro";
 import TagView from "../../components/TagView.astro";
-import { fetchDJ, type HydratedDJ } from "../../utils/fetch-dj";
+import type { HydratedDJ } from "../../patterns";
+import { fetchDJ } from "../../utils/fetch-dj";
 import { fetchDJs } from "../../utils/fetch-djs";
 import { fetchTags } from "../../utils/fetch-tags";
 import { hydrateTags } from "../../utils/hydrate-tags";
-import { fetchShows, type Show } from "../../utils/fetch-shows";
+import type { Show } from "../../patterns";
+import { fetchShows } from "../../utils/fetch-shows";
 import { SquareShowCards } from "../../components/shows/SquareShowCard";
 
 const base = getBasePath();

@@ -1,5 +1,4 @@
-import type { Show } from "../../patterns/show";
-import type { TagMap } from "../../patterns/tag";
+import type { Show, TagMap } from "../../patterns";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistSave } from "../../stores/playlists/types";
 import { formatDate } from "../../utils/format-date";

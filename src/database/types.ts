@@ -1,7 +1,4 @@
-import type { Show } from "../patterns/show";
-import type { ShowDetail } from "../patterns/show-detail";
-import type { Special } from "../patterns/special";
-import type { Tag } from "../patterns/tag";
+import type { Show, ShowDetail, Special, Tag } from "../patterns";
 import type { PlaybackRecord } from "../stores/playback/types";
 import type { Playlist } from "../stores/playlists/types";
 import type { SearchEntry } from "../stores/search-history-store";

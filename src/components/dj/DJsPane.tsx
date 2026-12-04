@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-import type { DJ } from "../../patterns/dj";
-import type { TagMap } from "../../patterns/tag";
+import type { DJ, TagMap } from "../../patterns";
 import { getBasePath } from "../../utils/get-base-path";
 import { filterSearch } from "../search/filterSearch";
 import SearchBar from "../search/SearchBar";

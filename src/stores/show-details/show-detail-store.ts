@@ -4,7 +4,7 @@ import {
 	type ShowDetail,
 	type ShowDetailsExport,
 	ShowDetailsExportPattern,
-} from "../../patterns/show-detail";
+} from "../../patterns";
 import { logStoreStats } from "../log-store-stats";
 import type { VersionsStore } from "../versions/versions-store";
 

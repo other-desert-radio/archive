@@ -1,4 +1,4 @@
-import type { Show } from "../../patterns/show";
+import type { Show } from "../../patterns";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import { getBasePath } from "../../utils/get-base-path";
 import SquareShowCard from "../shows/SquareShowCard";

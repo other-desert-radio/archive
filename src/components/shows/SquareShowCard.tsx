@@ -1,6 +1,5 @@
 import { useCallback, useSyncExternalStore } from "react";
-import type { Show } from "../../patterns/show";
-import type { Tag } from "../../patterns/tag";
+import type { Show, Tag } from "../../patterns";
 import { useAudioState, useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import { getBasePath } from "../../utils/get-base-path";

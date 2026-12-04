@@ -4,8 +4,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import TagView from "../../components/TagView.astro";
 import SquareShowCard from "../../components/shows/SquareShowCard";
 import SaveToPlaylist from "../../components/playlists/SaveToPlaylist";
-import { fetchShows, type Show } from "../../utils/fetch-shows";
-import { fetchDJ, type HydratedDJ } from "../../utils/fetch-dj";
+import type { Show } from "../../patterns";
+import { fetchShows } from "../../utils/fetch-shows";
+import type { HydratedDJ } from "../../patterns";
+import { fetchDJ } from "../../utils/fetch-dj";
 import { fetchTags } from "../../utils/fetch-tags";
 import { formatDate } from "../../utils/format-date";
 import { hydrateTags } from "../../utils/hydrate-tags";
@@ -15,7 +17,7 @@ import { isMatching } from "ts-pattern";
 import {
   type ShowDetail,
   ShowDetailsExportPattern,
-} from "../../patterns/show-detail";
+} from "../../patterns";
 
 type Props = {
   show: Show;

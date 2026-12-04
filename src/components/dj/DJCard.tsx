@@ -1,5 +1,4 @@
-import type { DJ } from "../../patterns/dj";
-import type { TagMap } from "../../patterns/tag";
+import type { DJ, TagMap } from "../../patterns";
 import TagContainer from "../TagContainer";
 import styles from "./DJCard.module.css";
 

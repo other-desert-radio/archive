@@ -8,7 +8,7 @@ import {
 	type Special,
 	type SpecialsExport,
 	SpecialsExportPattern,
-} from "../../patterns/special";
+} from "../../patterns";
 import { logStoreStats } from "../log-store-stats";
 import type { VersionsStore } from "../versions/versions-store";
 

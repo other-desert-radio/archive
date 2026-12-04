@@ -1,4 +1,4 @@
-import type { Show } from "../../patterns/show";
+import type { Show } from "../../patterns";
 import type { Playlist } from "../../stores";
 import { getBasePath } from "../../utils/get-base-path";
 import styles from "./PlaylistCard.module.css";

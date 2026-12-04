@@ -1,6 +1,6 @@
 import { isMatching } from "ts-pattern";
 import type { Database } from "../../database/types";
-import { type DataVersions, VersionsPattern } from "../../patterns/version";
+import { type DataVersions, VersionsPattern } from "../../patterns";
 
 export type DatasetName = keyof DataVersions;
 

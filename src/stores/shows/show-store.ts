@@ -3,7 +3,7 @@ import type {
 	DBStore,
 	TransactionOperation,
 } from "../../database/types";
-import type { Show } from "../../patterns/show";
+import type { Show } from "../../patterns";
 import { logStoreStats } from "../log-store-stats";
 import type { VersionsStore } from "../versions/versions-store";
 

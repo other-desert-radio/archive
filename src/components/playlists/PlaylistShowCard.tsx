@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
-import type { Show } from "../../patterns/show";
-import type { TagMap } from "../../patterns/tag";
+import type { Show, TagMap } from "../../patterns";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistEntry } from "../../stores/playlists/types";
 import { formatDateTime } from "../../utils/format-date";

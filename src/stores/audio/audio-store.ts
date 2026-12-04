@@ -1,4 +1,4 @@
-import type { Show } from "../../patterns/show";
+import type { Show } from "../../patterns";
 
 export type PlaybackSource =
 	| Readonly<{ kind: "mixcloud"; cloudcastKey: string }>

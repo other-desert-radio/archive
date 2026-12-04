@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { isMatching, P } from "ts-pattern";
-import { type Show, ShowPattern } from "../patterns/show";
+import { type Show, ShowPattern } from "../patterns";
 
-export type { Show } from "../patterns/show";
+export type { Show } from "../patterns";
 
 export const fetchShows = async (url: URL): Promise<Show[]> => {
 	const source = await readFile(url, "utf8");

@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { isMatching } from "ts-pattern";
-import { type HydratedDJ, HydratedDJPattern } from "../patterns/hydrated-dj";
+import { type HydratedDJ, HydratedDJPattern } from "../patterns";
 
-export type { HydratedDJ } from "../patterns/hydrated-dj";
+export type { HydratedDJ } from "../patterns";
 
 export const fetchDJ = async (url: URL): Promise<HydratedDJ> => {
 	const source = await readFile(url, "utf8");

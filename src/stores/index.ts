@@ -1,4 +1,4 @@
-export type { Special } from "../patterns/special";
+export type { Special } from "../patterns";
 export * from "./audio";
 export { PlaylistStore } from "./playlists/playlist-store";
 export type { Playlist, PlaylistEntry } from "./playlists/types";

@@ -5,10 +5,13 @@ import LargeTagHeader from "../../components/explore/LargeTagHeader.astro";
 import HorizontalScroll from "../../components/HorizontalScroll.astro";
 import DJExploreCard from "../../components/explore/DJExploreCard.astro";
 import { SquareShowCards } from "../../components/shows/SquareShowCard";
-import { fetchShows, type Show } from "../../utils/fetch-shows";
+import type { Show } from "../../patterns";
+import { fetchShows } from "../../utils/fetch-shows";
 import { fetchDJs } from "../../utils/fetch-djs";
-import { fetchDJ, type HydratedDJ } from "../../utils/fetch-dj";
-import { fetchTags, type Tag } from "../../utils/fetch-tags";
+import type { HydratedDJ } from "../../patterns";
+import { fetchDJ } from "../../utils/fetch-dj";
+import type { Tag } from "../../patterns";
+import { fetchTags } from "../../utils/fetch-tags";
 import { pathToFileURL } from "node:url";
 
 type Props = {

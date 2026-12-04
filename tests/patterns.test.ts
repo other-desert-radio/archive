@@ -5,7 +5,7 @@ import {
 	AssetReferencePattern,
 	HttpUrlPattern,
 	IsoDatePattern,
-} from "../src/patterns/primitives";
+} from "../src/patterns";
 
 test("matches supported ISO date values", () => {
 	assert.equal(isMatching(IsoDatePattern, "2026-05-25"), true);

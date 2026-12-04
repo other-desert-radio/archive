@@ -1,11 +1,9 @@
-import type { TagMap } from "../../patterns/tag";
-import type { Special } from "../../stores";
+import type { TagMap } from "../../patterns";
 import styles from "./ExplorePane.module.css";
 import { ExploreTagView } from "./ExploreTagView";
 
 type Props = {
 	tags: TagMap;
-	specials: Special[];
 };
 
 export default function ExplorePane({ tags }: Props) {

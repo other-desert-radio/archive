@@ -1,4 +1,4 @@
-import type { ID, Tag, TagMap } from "../patterns/tag";
+import type { ID, Tag, TagMap } from "../patterns";
 
 type TaggedEntity = {
 	id: ID;

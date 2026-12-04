@@ -1,4 +1,4 @@
-import type { Show } from "../../patterns/show";
+import type { Show } from "../../patterns";
 import type { AudioState, AudioStore, AudioTrack } from "../../stores/audio";
 
 export function mixcloudShowTrack(show: Show): AudioTrack {
