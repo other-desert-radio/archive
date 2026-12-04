@@ -1,5 +1,6 @@
 ---
 import { pathToFileURL } from "node:url";
+import { fetchSpecials } from "../utils/fetch-specials";
 import { fetchTags } from "../utils/fetch-tags";
 import { getBasePath } from "../utils/get-base-path";
 import Miniplayer from "./miniplayer";
@@ -14,7 +15,16 @@ const { page, returning_page } = Astro.props;
 const base = getBasePath();
 const hasTagReturn = page.name === "show_page" || page.name === "dj_page";
 const returnTags = hasTagReturn
-  ? [...(await fetchTags(pathToFileURL("public/resources/tags.json"))).values()].map(({ id, title }) => ({ id, title }))
+  ? [
+      ...(
+        await fetchTags(pathToFileURL("public/resources/tags.json"))
+      ).values(),
+    ].map(({ id, title }) => ({ id, title }))
+  : undefined;
+const returnSpecials = hasTagReturn
+  ? (await fetchSpecials(pathToFileURL("public/resources/specials.json"))).map(
+      ({ id, title }) => ({ id, title }),
+    )
   : undefined;
 const returnHref = (() => {
   switch (returning_page) {
@@ -42,6 +52,7 @@ const title = (() => {
     }
     case "dj_page":
     case "tag_page":
+    case "special_page":
     case "show_page":
     case "playlist_page": {
       return page.name;
@@ -53,7 +64,9 @@ const title = (() => {
 <header data-site-header>
   <nav
     aria-label="Navigation title"
-    style={page.name === "tag_page" ? { backgroundColor: page.color } : undefined}
+    style={page.name === "tag_page" || page.name === "special_page"
+      ? { backgroundColor: page.color }
+      : undefined}
   >
     <a
       class="leading-box"
@@ -61,6 +74,9 @@ const title = (() => {
       aria-label={`Return to ${returning_page}`}
       href={returnHref}
       data-tag-return={hasTagReturn ? "" : undefined}
+      data-return-specials={returnSpecials
+        ? JSON.stringify(returnSpecials)
+        : undefined}
       data-return-tags={returnTags ? JSON.stringify(returnTags) : undefined}
       data-return-href={returnHref}
       data-return-label={returning_page.toUpperCase()}
@@ -124,12 +140,15 @@ const title = (() => {
       return;
     }
 
-    const tags: Pick<Tag, "id" | "title">[] = JSON.parse(link.dataset["returnTags"] ?? "[]");
+    const tags: Pick<Tag, "id" | "title">[] = JSON.parse(
+      link.dataset["returnTags"] ?? "[]",
+    );
 
     const destination = getTagReturn(
       location.search,
       import.meta.env.BASE_URL,
       tags,
+      JSON.parse(link.dataset["returnSpecials"] ?? "[]"),
     );
     const href = destination?.href ?? link.dataset["returnHref"];
     const text = destination?.label ?? link.dataset["returnLabel"];
@@ -189,11 +208,19 @@ const title = (() => {
   header:has([data-category-tabs]) {
     --tabs-progress: 0;
     --tabs-title-gap: 1.5rem;
-    --tabs-title-lift: max(0rem, calc(var(--density-unit) * 1.5625 + (2.75rem - var(--font-small) * 1.5) / 2 - var(--tabs-title-gap)));
+    --tabs-title-lift: max(
+      0rem,
+      calc(
+        var(--density-unit) * 1.5625 + (2.75rem - var(--font-small) * 1.5) / 2 -
+          var(--tabs-title-gap)
+      )
+    );
   }
 
   header[data-tabs-driver="css"] {
-    --tabs-progress: calc(1 - pow(1 - var(--tabs-scroll-progress), var(--tabs-ease-out-power)));
+    --tabs-progress: calc(
+      1 - pow(1 - var(--tabs-scroll-progress), var(--tabs-ease-out-power))
+    );
     animation: category-tabs-scroll 1s linear both;
     animation-range: 0px calc(var(--tabs-compression-scroll-px) * 1px);
   }
@@ -204,17 +231,26 @@ const title = (() => {
   }
 
   @keyframes category-tabs-scroll {
-    from { --tabs-scroll-progress: 0; }
-    to { --tabs-scroll-progress: 1; }
+    from {
+      --tabs-scroll-progress: 0;
+    }
+    to {
+      --tabs-scroll-progress: 1;
+    }
   }
 
   header:has([data-category-tabs]) nav {
-    min-height: calc(var(--nav-height) - var(--tabs-title-lift) * var(--tabs-progress));
+    min-height: calc(
+      var(--nav-height) - var(--tabs-title-lift) * var(--tabs-progress)
+    );
   }
 
   header:has([data-category-tabs]) nav > span,
   header:has([data-category-tabs]) .leading-box {
-    padding-bottom: calc(var(--density-unit) * 1.5625 - var(--tabs-title-lift) * var(--tabs-progress));
+    padding-bottom: calc(
+      var(--density-unit) * 1.5625 - var(--tabs-title-lift) *
+        var(--tabs-progress)
+    );
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -256,7 +292,9 @@ const title = (() => {
     }
   }
   @media (max-width: 750px) {
-    header { --nav-inline-padding: var(--page-gutter); }
+    header {
+      --nav-inline-padding: var(--page-gutter);
+    }
   }
   .miniplayer-slot:has([data-miniplayer], iframe) {
     padding-bottom: env(safe-area-inset-bottom);

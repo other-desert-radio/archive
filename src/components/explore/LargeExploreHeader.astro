@@ -1,25 +1,26 @@
 ---
-import type { Tag } from "../../patterns";
+import type { Special, Tag } from "../../patterns";
 
-type Props = {
-  tag: Tag;
-};
-
-const { tag } = Astro.props;
+type Props = { kind: "tag"; item: Tag } | { kind: "special"; item: Special };
+const entry = Astro.props;
+const { item, kind } = entry;
 ---
 
 <div
   class="large-explore-header"
+  data-kind={kind}
   style={{
-    backgroundColor: tag.color,
-    "--tag-title-length": Math.max(1, Array.from(tag.title).length),
+    backgroundColor: entry.kind === "tag" ? entry.item.color : "#000000",
+    "--tag-title-length": Math.max(1, Array.from(item.title).length),
   }}
 >
-  <h1>{tag.title}</h1>
+  {kind === "special" && <span>special</span>}
+  <h1>{item.title}</h1>
 </div>
 
 <style>
   .large-explore-header {
+    position: relative;
     width: fit-content;
     max-width: 100%;
     padding-block: var(--space-lg);
@@ -29,6 +30,22 @@ const { tag } = Astro.props;
     );
     padding-right: var(--space-lg);
     color: white;
+  }
+
+  .large-explore-header[data-kind="special"] {
+    padding-top: calc(var(--space-lg) + var(--font-title));
+  }
+
+  .large-explore-header > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.25em 0.65em;
+    background: white;
+    color: black;
+    font-size: var(--font-small-title);
+    font-weight: 700;
+    font-style: italic;
   }
 
   h1 {

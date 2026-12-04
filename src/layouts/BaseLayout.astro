@@ -17,10 +17,19 @@ import "../styles/global.css";
 import "../styles/styles.css";
 import Navigation from "../components/Navigation.astro";
 
+const isExplorePage =
+  page.name === "explore" ||
+  page.name === "tag_page" ||
+  page.name === "special_page";
+
 ---
 
 <!doctype html>
-<html lang="en" data-background={page.name === "explore" || page.name === "tag_page" ? "explore" : "white"} transition:animate="none">
+<html
+  lang="en"
+  data-background={isExplorePage ? "explore" : "white"}
+  transition:animate="none"
+>
   <head>
     <meta charset="utf-8" />
     <meta
@@ -29,7 +38,7 @@ import Navigation from "../components/Navigation.astro";
     />
     <meta
       name="theme-color"
-      content={page.name === "tag_page" ? page.color : "#000000"}
+      content={(page.name === "tag_page" || page.name === "special_page") ? page.color : "#000000"}
     />
     <title>{title}</title>
     <ClientRouter fallback="swap" />
@@ -47,7 +56,7 @@ import Navigation from "../components/Navigation.astro";
     <Navigation page={page} returning_page={returning_page}>
       <slot name="category-tabs" slot="category-tabs" />
     </Navigation>
-    <main class:list={{ "full-width": page.name === "history" || page.name === "tag_page" || page.name === "dj_page" }}>
+    <main class:list={{ "full-width": page.name === "history" || (page.name === "tag_page" || page.name === "special_page") || page.name === "dj_page" }}>
       <slot />
     </main>
   </body>

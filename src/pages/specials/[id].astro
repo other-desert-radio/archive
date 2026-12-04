@@ -1,0 +1,44 @@
+---
+import { pathToFileURL } from "node:url";
+import ExploreDetail from "../../layouts/ExploreDetail.astro";
+import { fetchSpecials } from "../../utils/fetch-specials";
+import { fetchShows } from "../../utils/fetch-shows";
+import { fetchDJs } from "../../utils/fetch-djs";
+import { fetchDJ } from "../../utils/fetch-dj";
+import type { Special, Show, HydratedDJ } from "../../patterns";
+
+type Props = { special: Special; shows: Show[]; djs: HydratedDJ[] };
+export async function getStaticPaths() {
+  const specials = await fetchSpecials(
+    pathToFileURL("public/resources/specials.json"),
+  );
+  const shows = await fetchShows(pathToFileURL("public/resources/shows.json"));
+  const djs = await fetchDJs(pathToFileURL("public/resources/djs_brief.json"));
+  const profiles = await Promise.all(
+    djs.map(({ id }) =>
+      fetchDJ(pathToFileURL(`public/resources/djs/${id}.json`)),
+    ),
+  );
+  const showsById = new Map(shows.map((show) => [show.id, show]));
+  return specials.map((special) => {
+    const relatedShows = special.showIds.flatMap((id) => {
+      const show = showsById.get(id);
+      return show ? [show] : [];
+    });
+    const djIds = new Set(
+      relatedShows.flatMap((show) => show.djs.map((dj) => dj.id)),
+    );
+    return {
+      params: { id: String(special.id) },
+      props: {
+        special,
+        shows: relatedShows,
+        djs: profiles.filter((dj) => djIds.has(dj.id)),
+      },
+    };
+  });
+}
+const { special, shows, djs } = Astro.props;
+---
+
+<ExploreDetail kind="special" item={special} shows={shows} djs={djs} />
