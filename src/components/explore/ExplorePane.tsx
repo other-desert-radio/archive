@@ -1,6 +1,6 @@
 import type { Tag } from "../../patterns";
+import { ExploreItemView } from "./ExploreItemView";
 import styles from "./ExplorePane.module.css";
-import { ExploreTagView } from "./ExploreTagView";
 
 type Props = {
 	tags: Tag[];
@@ -14,7 +14,7 @@ export default function ExplorePane({ tags }: Props) {
 			</p>
 			<div className={styles["tags-container"]} data-explore-tags>
 				{tags.map((tag) => (
-					<ExploreTagView key={tag.id} tag={tag} />
+					<ExploreItemView key={tag.id} kind="tag" item={tag} />
 				))}
 			</div>
 		</>
