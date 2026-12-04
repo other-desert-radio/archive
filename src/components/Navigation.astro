@@ -8,10 +8,11 @@ import type { Page } from "../types/page";
 
 type Props = {
   page: Page;
+  overview?: boolean;
   returning_page: "shows" | "djs" | "home" | "explore" | "history";
 };
 
-const { page, returning_page } = Astro.props;
+const { page, returning_page, overview = false } = Astro.props;
 const base = getBasePath();
 const hasTagReturn = page.name === "show_page" || page.name === "dj_page";
 const returnTags = hasTagReturn
@@ -42,32 +43,14 @@ const returnHref = (() => {
   }
 })();
 
-const title = (() => {
-  switch (page.name) {
-    case "explore":
-    case "history":
-    case "shows":
-    case "djs": {
-      return "archive";
-    }
-    case "dj_page":
-    case "tag_page":
-    case "special_page":
-    case "show_page":
-    case "playlist_page": {
-      return page.name;
-    }
-  }
-})();
 ---
 
 <header data-site-header>
-  <nav
+  {!overview && <nav
     aria-label="Navigation title"
-    style={page.name === "tag_page" || page.name === "special_page"
-      ? { backgroundColor: page.color }
-      : undefined}
+
   >
+    <div class="back-menu">
     <a
       class="leading-box"
       title={`Return to ${returning_page}`}
@@ -85,15 +68,17 @@ const title = (() => {
       <b>{returning_page.toUpperCase()}</b>
     </a>
 
-    <span>OTHER DESERT RADIO / {title.toUpperCase()}</span>
-  </nav>
+    <div class="back-hierarchy" data-back-hierarchy></div>
+    </div>
+  </nav>}
   <div class="miniplayer-slot" data-miniplayer-bar>
     <Miniplayer base={base} client:load transition:persist="miniplayer" />
   </div>
-  <slot name="category-tabs" />
+
 </header>
 
 <script>
+  import "../utils/navigation-trail";
   import type { Tag } from "../patterns";
   import { getTagReturn } from "../utils/tag-return";
 
@@ -157,7 +142,7 @@ const title = (() => {
     }
 
     link.href = href;
-    label.textContent = text;
+    label.textContent = text === "HOME" ? "ARCHIVE" : text;
     link.title = `Return to ${text}`;
     link.setAttribute("aria-label", `Return to ${text}`);
   }
@@ -300,5 +285,52 @@ const title = (() => {
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
+  }
+</style>
+
+<style>
+  header { position: sticky; height: 5rem; top: 0; }
+  nav {
+    position: absolute;
+    top: max(var(--space-md), env(safe-area-inset-top));
+    left: var(--page-inset-left);
+    right: var(--page-inset-right);
+    padding: 0;
+    min-height: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .back-menu {
+    pointer-events: auto;
+    background: black;
+    width: max-content;
+    max-width: min(100%, 50rem);
+    font-family: "Space Mono", monospace;
+    font-size: var(--font-small);
+  }
+  .leading-box {
+    padding: var(--space-sm) var(--space-md);
+    gap: var(--space-sm);
+    align-items: baseline;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+  }
+  .leading-box b { font-weight: 400; }
+  .back-hierarchy { display: none; padding: 0 var(--space-md) var(--space-sm) 3rem; }
+  .back-hierarchy :global(a) {
+    display: block;
+    padding-block: var(--space-sm);
+    color: #999;
+    text-decoration: none;
+  }
+  .back-hierarchy :global(a:hover),
+  .back-hierarchy :global(a:focus-visible) { color: white; }
+  .back-menu:focus-within .back-hierarchy { display: block; }
+  @media (hover: hover) and (pointer: fine) {
+    .back-menu:hover .back-hierarchy { display: block; }
+    .leading-box:hover { font-weight: 400; text-decoration: none; }
+  }
+  @media (max-width: 600px) {
+    .back-menu { max-width: calc(50vw - var(--page-inset-left) - var(--space-sm)); }
   }
 </style>

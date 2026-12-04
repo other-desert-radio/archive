@@ -32,6 +32,8 @@ const isExplorePage =
 >
   <head>
     <meta charset="utf-8" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.url.origin)} />
+
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -64,6 +66,7 @@ const isExplorePage =
 
 <script>
   import "../utils/preserve-player-navigation";
+  import "../utils/frame-navigation";
 
   document.addEventListener("astro:before-swap", (event) => {
     event.newDocument.documentElement.setAttribute("data-client-navigation", "");

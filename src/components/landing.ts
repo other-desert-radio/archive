@@ -4,20 +4,28 @@ export function setupLanding(): void {
 	const categories = document.querySelectorAll<HTMLElement>("[data-category]");
 	let active: HTMLElement | undefined;
 	let busy = false;
+	const overview = `${getBasePath()}/`;
+	let restoringFrame: HTMLIFrameElement | undefined;
+	function framePath(frame: HTMLIFrameElement): string {
+		const url = frame.contentWindow?.location;
+		return url
+			? url.pathname + url.search + url.hash
+			: new URL(frame.src).pathname;
+	}
+	function openPath(path: string): void {
+		history.pushState(null, "", path);
+		syncFromPath();
+	}
 	const previewStyles = `
 		html, body { background: transparent !important; }
 		.site-background { transition: opacity 650ms cubic-bezier(.22, 1, .36, 1); }
 		html[data-archive-preview] .site-background { opacity: 0; }
 		@media (prefers-reduced-motion: reduce) { .site-background { transition: none; } }
-		[data-category-tabs], [data-site-header] nav > span { display: none !important; }
-		[data-site-header] nav { position: fixed; top: 0; left: 0; right: 0; background: transparent; color: black; min-height: 0; }
-		[data-site-header] .leading-box { background: black; color: white; padding: .65rem 1rem; margin-block: 1rem; }
-
-		[data-site-header] { height: 5rem; }
 		html[data-archive-preview] [data-site-header],
 		html[data-archive-preview] search,
-		html[data-archive-preview] [data-search-bar] { display: none !important; }
+		html[data-archive-preview] [data-search-bar] { visibility: hidden !important; }
 	`;
+
 	const duration = matchMedia("(prefers-reduced-motion: reduce)").matches
 		? 0
 		: 650;
@@ -119,7 +127,7 @@ export function setupLanding(): void {
 				?.focus({ preventScroll: true });
 		}
 		busy = false;
-		syncFromHash();
+		syncFromPath();
 	}
 
 	function close(): void {
@@ -131,8 +139,8 @@ export function setupLanding(): void {
 				back.click();
 				return;
 			}
-			history.replaceState(null, "", location.pathname);
-			syncFromHash();
+			history.pushState(null, "", overview);
+			syncFromPath();
 		}
 	}
 
@@ -144,10 +152,13 @@ export function setupLanding(): void {
 				if (busy || active) {
 					return;
 				}
+				const frame = category.querySelector("iframe");
 				history.pushState(
-					{ category: category.dataset["category"] },
+					null,
 					"",
-					`#${category.dataset["category"]}`,
+					frame
+						? framePath(frame)
+						: `${getBasePath()}/${category.dataset["category"]}`,
 				);
 				void setExpanded(category, true);
 			});
@@ -165,24 +176,7 @@ export function setupLanding(): void {
 					"data-archive-preview",
 					!category.hasAttribute("data-open"),
 				);
-				const back = doc.querySelector<HTMLAnchorElement>(".leading-box");
-				if (back) {
-					const path = new URL(doc.URL).pathname.replace(/\/$/, "");
-					const topLevel = ["explore", "shows", "history", "djs"].some(
-						(route) => path === `${getBasePath()}/${route}`,
-					);
-					if (topLevel) {
-						back.href = `${getBasePath()}/`;
-						back.setAttribute("aria-label", "Back to overview");
-					} else {
-						back.setAttribute("aria-label", "Back to category");
-					}
-					back.title = back.getAttribute("aria-label") ?? "Back";
-					const label = back.querySelector("b");
-					if (label) {
-						label.textContent = "BACK";
-					}
-				}
+
 				if (!doc.getElementById("landing-preview-style")) {
 					const style = doc.createElement("style");
 					style.id = "landing-preview-style";
@@ -190,7 +184,24 @@ export function setupLanding(): void {
 					doc.head.append(style);
 				}
 			}
+			function syncFramePath(): void {
+				if (category !== active) {
+					return;
+				}
+				const path = framePath(frame);
+				if (restoringFrame === frame) {
+					restoringFrame = undefined;
+				} else if (
+					path !==
+					location.pathname + location.search + location.hash
+				) {
+					history.pushState(null, "", path);
+				}
+				document.title = doc.title;
+			}
 			updatePreview();
+			syncFramePath();
+			doc.addEventListener("astro:page-load", syncFramePath);
 			doc.addEventListener("astro:after-swap", updatePreview);
 			doc.addEventListener("astro:page-load", updatePreview);
 
@@ -203,7 +214,7 @@ export function setupLanding(): void {
 					if (link && new URL(link.href).pathname === `${getBasePath()}/`) {
 						event.preventDefault();
 						event.stopImmediatePropagation();
-						close();
+						openPath(overview);
 					}
 				},
 				true,
@@ -215,20 +226,38 @@ export function setupLanding(): void {
 			});
 		});
 	}
-	function syncFromHash(): void {
+	function syncFromPath(): void {
 		if (busy) {
 			return;
 		}
+		const path = location.pathname.slice(getBasePath().length);
+		const route =
+			path.startsWith("/tags/") || path.startsWith("/specials/")
+				? "explore"
+				: path.startsWith("/playlists/")
+					? "history"
+					: path.split("/")[1];
 		const category = [...categories].find(
-			(item) => `#${item.dataset["category"]}` === location.hash,
+			(item) => item.dataset["category"] === route,
 		);
+		const frame = category?.querySelector("iframe");
+		const target = location.pathname + location.search + location.hash;
+		if (frame && framePath(frame) !== target) {
+			restoringFrame = frame;
+			frame.contentDocument?.dispatchEvent(
+				new CustomEvent("archive:navigate", { detail: target }),
+			);
+		}
+		if (!category) {
+			document.title = "Archive | Other Desert Radio";
+		}
 		if (active && active !== category) {
 			void setExpanded(active, false);
 		} else if (!active && category) {
 			void setExpanded(category, true);
 		}
 	}
-	window.addEventListener("popstate", syncFromHash);
+	window.addEventListener("popstate", syncFromPath);
 
 	document.addEventListener("keydown", (event) => {
 		if (event.key === "Escape") {
@@ -257,8 +286,8 @@ export function setupLanding(): void {
 			if (category && frame) {
 				event.preventDefault();
 				frame.src = link.href;
-				history.pushState(null, "", `#${route}`);
-				syncFromHash();
+				history.pushState(null, "", link.href);
+				syncFromPath();
 			}
 		});
 		new ResizeObserver(() => {
@@ -277,5 +306,5 @@ export function setupLanding(): void {
 	}
 	window.addEventListener("resize", sizePreviews);
 	sizePreviews();
-	syncFromHash();
+	syncFromPath();
 }

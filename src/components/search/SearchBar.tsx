@@ -51,6 +51,20 @@ export default function SearchBar({
 		() => emptyHistory,
 	);
 	const [open, setOpen] = useState(false);
+	const [floating, setFloating] = useState(false);
+	const anchor = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		if (!anchor.current) {
+			return;
+		}
+		const observer = new IntersectionObserver(([entry]) => {
+			setFloating(
+				!!entry && !entry.isIntersecting && entry.boundingClientRect.top < 0,
+			);
+		});
+		observer.observe(anchor.current);
+		return () => observer.disconnect();
+	}, []);
 	const [error, setError] = useState("");
 	const root = useRef<HTMLElement>(null);
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -111,122 +125,125 @@ export default function SearchBar({
 	}, [cancelTimer]);
 
 	return (
-		<search
-			ref={root}
-			className={styles["search"]}
-			onFocus={() => setOpen(true)}
-			onBlur={(event) => {
-				if (!event.currentTarget.contains(event.relatedTarget)) {
-					cancelTimer();
-					setOpen(false);
-				}
-			}}
-			onKeyDown={(event) => {
-				if (event.key === "Escape") {
-					event.preventDefault();
-					setOpen(false);
-				}
-			}}
-		>
-			<input
-				type="search"
-				aria-label="Search"
-				placeholder="SEARCH..."
-				value={value}
-				aria-controls={open && entries.length > 0 ? popupId : undefined}
-				onClick={() => setOpen(true)}
-				onCompositionStart={() => {
-					composing.current = true;
-					cancelTimer();
-				}}
-				onCompositionEnd={(event) => {
-					composing.current = false;
-					const query = event.currentTarget.value;
-					cancelTimer();
-					if (historyCategory && query.trim()) {
-						timer.current = setTimeout(() => finalize(query), 3000);
+		<div ref={anchor} className={styles["anchor"]}>
+			<search
+				ref={root}
+				className={styles["search"]}
+				data-floating={floating || undefined}
+				onFocus={() => setOpen(true)}
+				onBlur={(event) => {
+					if (!event.currentTarget.contains(event.relatedTarget)) {
+						cancelTimer();
+						setOpen(false);
 					}
-				}}
-				onChange={(event) => {
-					const query = event.currentTarget.value;
-					cancelTimer();
-					if (query.trim() && historyCategory && !composing.current) {
-						timer.current = setTimeout(() => finalize(query), 3000);
-					}
-					onChange(query);
 				}}
 				onKeyDown={(event) => {
-					if (
-						event.key === "Enter" &&
-						!event.nativeEvent.isComposing &&
-						!composing.current
-					) {
+					if (event.key === "Escape") {
 						event.preventDefault();
-						finalize(value);
-						event.currentTarget.blur();
+						setOpen(false);
 					}
 				}}
-			/>
-			{value !== "" && (
-				<button
-					type="button"
-					aria-label="Clear search"
-					className={styles["clear"]}
-					onClick={() => {
-						finalize(value);
-						const input = root.current?.querySelector("input");
-						if (matchMedia("(pointer: coarse)").matches) {
-							input?.blur();
-							setOpen(false);
-						} else {
-							input?.focus({ preventScroll: true });
-						}
-						onChange("");
+			>
+				<input
+					type="search"
+					aria-label="Search"
+					placeholder="SEARCH..."
+					value={value}
+					aria-controls={open && entries.length > 0 ? popupId : undefined}
+					onClick={() => setOpen(true)}
+					onCompositionStart={() => {
+						composing.current = true;
+						cancelTimer();
 					}}
-				>
-					<Cross />
-				</button>
-			)}
-			{historyCategory && open && entries.length > 0 && (
-				<ul
-					id={popupId}
-					aria-label="Previous searches"
-					className={styles["history"]}
-				>
-					{entries.map((entry) => (
-						<li key={entry.query} className={styles["entry"]}>
-							<button
-								type="button"
-								aria-label={`Search for ${entry.query}`}
-								className={styles["query"]}
-								onClick={() => {
-									finalize(entry.query);
-									onChange(entry.query);
-									root.current?.querySelector("input")?.focus();
-									setOpen(false);
-								}}
-							>
-								{entry.query}
-							</button>
-							<button
-								type="button"
-								aria-label={`Remove search ${entry.query}`}
-								className={styles["remove"]}
-								onClick={() => {
-									cancelTimer();
-									root.current
-										?.querySelector("input")
-										?.focus({ preventScroll: true });
-									report(store.remove(historyCategory, entry.query));
-								}}
-							>
-								<Cross />
-							</button>
-						</li>
-					))}
-				</ul>
-			)}
-			{error && <p role="alert">{error}</p>}
-		</search>
+					onCompositionEnd={(event) => {
+						composing.current = false;
+						const query = event.currentTarget.value;
+						cancelTimer();
+						if (historyCategory && query.trim()) {
+							timer.current = setTimeout(() => finalize(query), 3000);
+						}
+					}}
+					onChange={(event) => {
+						const query = event.currentTarget.value;
+						cancelTimer();
+						if (query.trim() && historyCategory && !composing.current) {
+							timer.current = setTimeout(() => finalize(query), 3000);
+						}
+						onChange(query);
+					}}
+					onKeyDown={(event) => {
+						if (
+							event.key === "Enter" &&
+							!event.nativeEvent.isComposing &&
+							!composing.current
+						) {
+							event.preventDefault();
+							finalize(value);
+							event.currentTarget.blur();
+						}
+					}}
+				/>
+				{value !== "" && (
+					<button
+						type="button"
+						aria-label="Clear search"
+						className={styles["clear"]}
+						onClick={() => {
+							finalize(value);
+							const input = root.current?.querySelector("input");
+							if (matchMedia("(pointer: coarse)").matches) {
+								input?.blur();
+								setOpen(false);
+							} else {
+								input?.focus({ preventScroll: true });
+							}
+							onChange("");
+						}}
+					>
+						<Cross />
+					</button>
+				)}
+				{historyCategory && open && entries.length > 0 && (
+					<ul
+						id={popupId}
+						aria-label="Previous searches"
+						className={styles["history"]}
+					>
+						{entries.map((entry) => (
+							<li key={entry.query} className={styles["entry"]}>
+								<button
+									type="button"
+									aria-label={`Search for ${entry.query}`}
+									className={styles["query"]}
+									onClick={() => {
+										finalize(entry.query);
+										onChange(entry.query);
+										root.current?.querySelector("input")?.focus();
+										setOpen(false);
+									}}
+								>
+									{entry.query}
+								</button>
+								<button
+									type="button"
+									aria-label={`Remove search ${entry.query}`}
+									className={styles["remove"]}
+									onClick={() => {
+										cancelTimer();
+										root.current
+											?.querySelector("input")
+											?.focus({ preventScroll: true });
+										report(store.remove(historyCategory, entry.query));
+									}}
+								>
+									<Cross />
+								</button>
+							</li>
+						))}
+					</ul>
+				)}
+				{error && <p role="alert">{error}</p>}
+			</search>
+		</div>
 	);
 }
