@@ -1,22 +1,22 @@
 {
-	"shows": {
-		"id": 13,
-		"updatedAt": "2026-12-04T00:46:35.061Z"
-	},
-	"djs": {
-		"id": 14,
-		"updatedAt": "2026-12-04T00:46:35.061Z"
-	},
-	"tags": {
-		"id": 13,
-		"updatedAt": "2026-12-04T00:46:35.061Z"
-	},
-	"show_details": {
-		"id": 6,
-		"updatedAt": "2026-12-04T00:46:35.061Z"
-	},
-	"specials": {
-		"id": 4,
-		"updatedAt": "2026-12-01T02:31:20.556Z"
-	}
+  "shows": {
+    "id": 13,
+    "updatedAt": "2026-12-04T00:46:35.061Z"
+  },
+  "djs": {
+    "id": 14,
+    "updatedAt": "2026-12-04T00:46:35.061Z"
+  },
+  "tags": {
+    "id": 13,
+    "updatedAt": "2026-12-04T00:46:35.061Z"
+  },
+  "show_details": {
+    "id": 6,
+    "updatedAt": "2026-12-04T00:46:35.061Z"
+  },
+  "specials": {
+    "id": 4,
+    "updatedAt": "2026-12-01T02:31:20.556Z"
+  }
 }

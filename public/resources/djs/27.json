@@ -1,47 +1,53 @@
 {
-	"version": 14,
-	"updatedAt": "2026-12-04T00:46:35.061Z",
-	"data": {
-		"id": 27,
-		"title": "Lindsey Cooper Andersen",
-		"image_small": "assets/djs/27_small.webp",
-		"image_large": "assets/djs/27_large.webp",
-		"bio": "<p>Lindsey Andersen is a radical artist, musician, and community builder based in Twentynine Palms, California. Her work spans performance art, large-scale sculpture, experimental music, and collaborative, community-based projects. She is the founder of STAGEFRIGHT, an inclusive performance art band that blends alter-egos, live music, costume, and chaotic rituals to create spaces where audience and performer merge. Grounded in art as social practice, Andersen runs an underground junk art residency (Wonder Domes) where she hosts artists, performances, screenings, and workshops. She is also a teacher for Groundwork Arts public after-school program where she brings a passion for youth empowerment, and helping students build creative &amp; technical skills.</p>",
-		"socials": "<p>@lindseycandersen</p>",
-		"showTitle": "Mojave Mouth",
-		"showDescription": "a deeper look into the lives of people inhabiting wonder valley",
-		"shows": [
-			{
-				"id": 318,
-				"title": "Mojave Mouth Episode 3: Bob's Art Party",
-				"date": "2023-06-26T00:00:00.000Z",
-				"duration": 1779,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/2/6/5/76ec-0518-401b-8684-07b43d473a27",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/2/6/5/76ec-0518-401b-8684-07b43d473a27",
-				"tagIds": [65],
-				"url": "https://www.mixcloud.com/otherdesertradio/lindsey-anderson-mojave-mouth-episode-3-bobs-art-party-june-26-2023/"
-			},
-			{
-				"id": 317,
-				"title": "Mojave Mouth Episode 2: Boogieman",
-				"date": "2023-05-29T00:00:00.000Z",
-				"duration": 1418,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/5/0/c/7/ffe7-fe10-4c6c-8647-01b4c8357454",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/5/0/c/7/ffe7-fe10-4c6c-8647-01b4c8357454",
-				"tagIds": [65],
-				"url": "https://www.mixcloud.com/otherdesertradio/lindsey-andersen-mojave-mouth-episode-2-boogieman-may-29-2023/"
-			},
-			{
-				"id": 316,
-				"title": "Mojave Mouth Episode 1: Medicine",
-				"date": "2023-04-24T00:00:00.000Z",
-				"duration": 779,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/8/4/8/a/0d23-5ca5-4b1c-a332-db81794424f8",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/8/4/8/a/0d23-5ca5-4b1c-a332-db81794424f8",
-				"tagIds": [],
-				"url": "https://www.mixcloud.com/otherdesertradio/lindsey-anderson-mojave-mouth-episode-1-medicine-april-24-2023/"
-			}
-		],
-		"tagIds": [65]
-	}
+  "version": 14,
+  "updatedAt": "2026-12-04T00:46:35.061Z",
+  "data": {
+    "id": 27,
+    "title": "Lindsey Cooper Andersen",
+    "image_small": "assets/djs/27_small.webp",
+    "image_large": "assets/djs/27_large.webp",
+    "bio": "<p>Lindsey Andersen is a radical artist, musician, and community builder based in Twentynine Palms, California. Her work spans performance art, large-scale sculpture, experimental music, and collaborative, community-based projects. She is the founder of STAGEFRIGHT, an inclusive performance art band that blends alter-egos, live music, costume, and chaotic rituals to create spaces where audience and performer merge. Grounded in art as social practice, Andersen runs an underground junk art residency (Wonder Domes) where she hosts artists, performances, screenings, and workshops. She is also a teacher for Groundwork Arts public after-school program where she brings a passion for youth empowerment, and helping students build creative &amp; technical skills.</p>",
+    "socials": "<p>@lindseycandersen</p>",
+    "showTitle": "Mojave Mouth",
+    "showDescription": "a deeper look into the lives of people inhabiting wonder valley",
+    "shows": [
+      {
+        "id": 318,
+        "title": "Mojave Mouth Episode 3: Bob's Art Party",
+        "date": "2023-06-26T00:00:00.000Z",
+        "duration": 1779,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/2/6/5/76ec-0518-401b-8684-07b43d473a27",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/2/6/5/76ec-0518-401b-8684-07b43d473a27",
+        "tagIds": [
+          65
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/lindsey-anderson-mojave-mouth-episode-3-bobs-art-party-june-26-2023/"
+      },
+      {
+        "id": 317,
+        "title": "Mojave Mouth Episode 2: Boogieman",
+        "date": "2023-05-29T00:00:00.000Z",
+        "duration": 1418,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/5/0/c/7/ffe7-fe10-4c6c-8647-01b4c8357454",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/5/0/c/7/ffe7-fe10-4c6c-8647-01b4c8357454",
+        "tagIds": [
+          65
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/lindsey-andersen-mojave-mouth-episode-2-boogieman-may-29-2023/"
+      },
+      {
+        "id": 316,
+        "title": "Mojave Mouth Episode 1: Medicine",
+        "date": "2023-04-24T00:00:00.000Z",
+        "duration": 779,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/8/4/8/a/0d23-5ca5-4b1c-a332-db81794424f8",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/8/4/8/a/0d23-5ca5-4b1c-a332-db81794424f8",
+        "tagIds": [],
+        "url": "https://www.mixcloud.com/otherdesertradio/lindsey-anderson-mojave-mouth-episode-1-medicine-april-24-2023/"
+      }
+    ],
+    "tagIds": [
+      65
+    ]
+  }
 }

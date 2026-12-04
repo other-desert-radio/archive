@@ -1,27 +1,33 @@
 {
-	"version": 14,
-	"updatedAt": "2026-12-04T00:46:35.061Z",
-	"data": {
-		"id": 29,
-		"title": "LUVWAVE",
-		"image_small": "assets/djs/29_small.webp",
-		"image_large": "assets/djs/29_large.webp",
-		"bio": "<p>LUVWAVE currently resides in an other other desert city, but sends in diary transmissions from exile time to time.</p>",
-		"socials": "<p>https://www.patreon.com/AnitaHatesCars?utm_campaign=creatorshare_creator</p>",
-		"showTitle": "WARTIME/PEACETIME PRODUCTS",
-		"showDescription": "I hope you feel just as adaptable while indignant about your right to continue on existing.",
-		"shows": [
-			{
-				"id": 315,
-				"title": "Episode 1 Beat Play Spring Mix",
-				"date": "2026-04-13T00:00:00.000Z",
-				"duration": 3085,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/6/a/b/4/a2d5-9cef-428d-aa1e-7af452040929",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/6/a/b/4/a2d5-9cef-428d-aa1e-7af452040929",
-				"tagIds": [214, 387],
-				"url": "https://www.mixcloud.com/otherdesertradio/wartime-product-episode-1-beat-play-spring-mix-april-13-2026/"
-			}
-		],
-		"tagIds": [214, 387]
-	}
+  "version": 14,
+  "updatedAt": "2026-12-04T00:46:35.061Z",
+  "data": {
+    "id": 29,
+    "title": "LUVWAVE",
+    "image_small": "assets/djs/29_small.webp",
+    "image_large": "assets/djs/29_large.webp",
+    "bio": "<p>LUVWAVE currently resides in an other other desert city, but sends in diary transmissions from exile time to time.</p>",
+    "socials": "<p>https://www.patreon.com/AnitaHatesCars?utm_campaign=creatorshare_creator</p>",
+    "showTitle": "WARTIME/PEACETIME PRODUCTS",
+    "showDescription": "I hope you feel just as adaptable while indignant about your right to continue on existing.",
+    "shows": [
+      {
+        "id": 315,
+        "title": "Episode 1 Beat Play Spring Mix",
+        "date": "2026-04-13T00:00:00.000Z",
+        "duration": 3085,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/6/a/b/4/a2d5-9cef-428d-aa1e-7af452040929",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/6/a/b/4/a2d5-9cef-428d-aa1e-7af452040929",
+        "tagIds": [
+          214,
+          387
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/wartime-product-episode-1-beat-play-spring-mix-april-13-2026/"
+      }
+    ],
+    "tagIds": [
+      214,
+      387
+    ]
+  }
 }
