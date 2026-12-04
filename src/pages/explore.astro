@@ -6,10 +6,14 @@ import ExploreSearch from "../components/explore/ExploreSearch";
 import "../components/search/SearchBar.module.css";
 import { fetchTags } from "../utils/fetch-tags";
 import { fetchShows } from "../utils/fetch-shows";
+import { fetchSpecials } from "../utils/fetch-specials";
 import { pathToFileURL } from "node:url";
 
 const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 const shows = await fetchShows(pathToFileURL("public/resources/shows.json"));
+const specials = await fetchSpecials(
+  pathToFileURL("public/resources/specials.json"),
+);
 const showCounts = new Map<number, number>();
 
 for (const show of shows) {
@@ -19,13 +23,16 @@ for (const show of shows) {
 }
 
 // TODO: implement user sorting, maybe update tag structure to include show count
-const sortedTags = new Map(
-  [...tags.entries()].sort(
-    ([idA, tagA], [idB, tagB]) =>
-      (showCounts.get(idB) ?? 0) - (showCounts.get(idA) ?? 0) ||
-      tagA.title.localeCompare(tagB.title),
-  ),
+// // this happens on the front end so its not so crazy
+const sortedTags = [...tags.values()].sort(
+  (tagA, tagB) =>
+    (showCounts.get(tagB.id) ?? 0) - (showCounts.get(tagA.id) ?? 0) ||
+    tagA.title.localeCompare(tagB.title),
 );
+const sortedSpecials = specials.sort(
+  (a, b) => b.showIds.length - a.showIds.length,
+);
+void sortedSpecials;
 ---
 
 <BaseLayout

@@ -1,19 +1,19 @@
-import type { TagMap } from "../../patterns";
+import type { Tag } from "../../patterns";
 import styles from "./ExplorePane.module.css";
 import { ExploreTagView } from "./ExploreTagView";
 
 type Props = {
-	tags: TagMap;
+	tags: Tag[];
 };
 
 export default function ExplorePane({ tags }: Props) {
 	return (
 		<>
-			<p data-explore-empty hidden={tags.size > 0}>
+			<p data-explore-empty hidden={tags.length > 0}>
 				No tags found.
 			</p>
 			<div className={styles["tags-container"]} data-explore-tags>
-				{Array.from(tags.values()).map((tag) => (
+				{tags.map((tag) => (
 					<ExploreTagView key={tag.id} tag={tag} />
 				))}
 			</div>
