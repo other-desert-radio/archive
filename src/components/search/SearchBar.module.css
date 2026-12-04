@@ -144,3 +144,49 @@
 		font-size: 0.875em;
 	}
 }
+
+:global(body:has([data-category-tabs])) .search {
+	position: sticky;
+	top: env(safe-area-inset-top, 0px);
+	z-index: 50;
+	transform: translateY(var(--revealed-tabs-height, 0px));
+	transition: transform 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+	:global(body:has([data-category-tabs])) .search {
+		transition: none;
+	}
+}
+
+:global(body:has([data-category-tabs])) .search {
+	padding-block: var(--space-xs);
+	margin-bottom: var(--space-lg);
+}
+:global(body:has([data-category-tabs])) .search input {
+	background: transparent;
+	padding-block: var(--space-xs);
+}
+:global(body:has([data-category-tabs])) .search[data-stuck] {
+	padding-block: var(--space-md);
+	margin-bottom: 0;
+}
+:global(body:has([data-category-tabs])) .search .clear {
+	top: var(--space-xs);
+}
+:global(body:has([data-category-tabs])) .search[data-stuck] .clear {
+	top: var(--space-md);
+}
+
+:global(body:has([data-category-tabs])) .search {
+	width: 100%;
+	max-width: 50%;
+	margin-inline: 0;
+}
+:global(body:has([data-category-tabs])) .search[data-stuck] input {
+	background: white;
+}
+@media (max-width: 1023px) {
+	:global(body:has([data-category-tabs])) .search {
+		max-width: 100%;
+	}
+}

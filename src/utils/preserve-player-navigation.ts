@@ -36,11 +36,6 @@ document.addEventListener("astro:before-swap", (event) => {
 		const restoreFocus = swapFunctions.saveFocus();
 
 		// Never detach the header or its iframe: Safari reloads moved iframes.
-		// Carry the incoming tab compression seed onto the retained header before restoring scroll.
-		header.style.setProperty(
-			"--tabs-progress",
-			nextHeader.style.getPropertyValue("--tabs-progress"),
-		);
 		nav.replaceWith(nextNav);
 		header.querySelector("[data-category-tabs]")?.remove();
 		const nextTabs = nextHeader.querySelector("[data-category-tabs]");

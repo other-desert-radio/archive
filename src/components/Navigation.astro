@@ -42,50 +42,50 @@ const returnHref = (() => {
   }
 })();
 
-const title = (() => {
-  switch (page.name) {
-    case "explore":
-    case "history":
-    case "shows":
-    case "djs": {
-      return "archive";
-    }
-    case "dj_page":
-    case "tag_page":
-    case "special_page":
-    case "show_page":
-    case "playlist_page": {
-      return page.name;
-    }
-  }
-})();
+const overview = ["shows", "djs", "explore", "history"].includes(page.name);
 ---
 
 <header data-site-header>
   <nav
-    aria-label="Navigation title"
+    aria-label="Archive navigation"
+    data-overview={overview ? "" : undefined}
     style={page.name === "tag_page" || page.name === "special_page"
       ? { backgroundColor: page.color }
       : undefined}
   >
-    <a
-      class="leading-box"
-      title={`Return to ${returning_page}`}
-      aria-label={`Return to ${returning_page}`}
-      href={returnHref}
-      data-tag-return={hasTagReturn ? "" : undefined}
-      data-return-specials={returnSpecials
-        ? JSON.stringify(returnSpecials)
-        : undefined}
-      data-return-tags={returnTags ? JSON.stringify(returnTags) : undefined}
-      data-return-href={returnHref}
-      data-return-label={returning_page.toUpperCase()}
-    >
-      <span aria-hidden="true">←</span>
-      <b>{returning_page.toUpperCase()}</b>
-    </a>
-
-    <span>OTHER DESERT RADIO / {title.toUpperCase()}</span>
+    {
+      overview ? (
+        <span class="archive-title">other desert radio archive</span>
+      ) : (
+        <div class="back-menu" data-back-menu>
+          <div class="back-controls">
+            <a
+              class="leading-box"
+              title={`Return to ${returning_page}`}
+              aria-label={`Return to ${returning_page}`}
+              href={returnHref}
+              data-tag-return={hasTagReturn ? "" : undefined}
+              data-return-specials={
+                returnSpecials ? JSON.stringify(returnSpecials) : undefined
+              }
+              data-return-tags={
+                returnTags ? JSON.stringify(returnTags) : undefined
+              }
+              data-return-href={returnHref}
+              data-return-label={returning_page.toUpperCase()}
+            >
+              <span aria-hidden="true">←</span>
+              <b>{returning_page.toUpperCase()}</b>
+            </a>
+          </div>
+          <div class="back-hierarchy">
+            <div class="back-routes">
+              <div id="back-hierarchy" data-back-hierarchy inert />
+            </div>
+          </div>
+        </div>
+      )
+    }
   </nav>
   <div class="miniplayer-slot" data-miniplayer-bar>
     <Miniplayer base={base} client:load transition:persist="miniplayer" />
@@ -94,6 +94,7 @@ const title = (() => {
 </header>
 
 <script>
+  import "../utils/navigation-trail";
   import type { Tag } from "../patterns";
   import { getTagReturn } from "../utils/tag-return";
 
@@ -168,137 +169,122 @@ const title = (() => {
 
 <style>
   header {
-    --nav-inline-padding: calc(var(--density-unit) * 3.125);
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 100;
-    color: white;
-    /* The tabs reserve expanded height; their transparent remainder passes clicks through. */
     pointer-events: none;
   }
-
   nav {
-    pointer-events: auto;
-    min-height: var(--nav-height);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-sm);
-    overflow-wrap: anywhere;
-    padding-top: env(safe-area-inset-top);
-    padding-left: max(var(--nav-inline-padding), env(safe-area-inset-left));
-    padding-right: max(var(--nav-inline-padding), env(safe-area-inset-right));
-    align-items: center;
-
-    font-size: var(--font-small);
-
-    background: black;
-    color: white;
-  }
-
-  nav > span,
-  .leading-box {
-    padding-block: calc(var(--density-unit) * 1.5625);
-  }
-
-  nav > span {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  header:has([data-category-tabs]) {
-    --tabs-progress: 0;
-    --tabs-title-gap: 1.5rem;
-    --tabs-title-lift: max(
-      0rem,
-      calc(
-        var(--density-unit) * 1.5625 + (2.75rem - var(--font-small) * 1.5) / 2 -
-          var(--tabs-title-gap)
-      )
-    );
-  }
-
-  header[data-tabs-driver="css"] {
-    --tabs-progress: calc(
-      1 - pow(1 - var(--tabs-scroll-progress), var(--tabs-ease-out-power))
-    );
-    animation: category-tabs-scroll 1s linear both;
-    animation-range: 0px calc(var(--tabs-compression-scroll-px) * 1px);
-  }
-
-  /* Keep the minifier from folding the timeline into a newer unsupported shorthand. */
-  header[data-tabs-driver="css"][data-site-header] {
-    animation-timeline: scroll(root block);
-  }
-
-  @keyframes category-tabs-scroll {
-    from {
-      --tabs-scroll-progress: 0;
-    }
-    to {
-      --tabs-scroll-progress: 1;
-    }
-  }
-
-  header:has([data-category-tabs]) nav {
     min-height: calc(
-      var(--nav-height) - var(--tabs-title-lift) * var(--tabs-progress)
+      max(var(--space-md), env(safe-area-inset-top)) +
+        max(2.75rem, var(--font-body) * 1.5 + var(--space-sm) * 2) +
+        var(--space-xs)
     );
+    color: black;
   }
-
-  header:has([data-category-tabs]) nav > span,
-  header:has([data-category-tabs]) .leading-box {
-    padding-bottom: calc(
-      var(--density-unit) * 1.5625 - var(--tabs-title-lift) *
-        var(--tabs-progress)
-    );
+  nav[data-overview] {
+    min-height: 0;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    header:has([data-category-tabs]) {
-      --tabs-progress: 1;
-    }
-
-    header[data-tabs-driver="css"] {
-      animation: none;
-      --tabs-progress: 1;
-    }
+  .archive-title {
+    display: block;
+    max-width: var(--page-max-width);
+    margin-inline: auto;
+    padding: var(--space-lg) var(--page-inset-right) 0 var(--page-inset-left);
+    font-size: var(--font-small);
   }
-
+  .back-menu {
+    position: fixed;
+    top: max(var(--space-md), env(safe-area-inset-top));
+    left: max(var(--space-md), env(safe-area-inset-left));
+    max-width: calc(100vw - 2 * var(--space-md));
+    color: white;
+    isolation: isolate;
+    pointer-events: auto;
+  }
+  .back-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: black;
+    transition:
+      top 180ms ease,
+      left 180ms ease,
+      width 180ms ease,
+      height 180ms ease;
+    width: 100%;
+    height: 100%;
+  }
+  .back-controls {
+    display: flex;
+    align-items: stretch;
+  }
+  .leading-box {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    min-height: 2.75rem;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .leading-box b {
+    font-weight: normal;
+  }
+  .back-hierarchy {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 180ms ease,
+      opacity 180ms ease,
+      visibility 180ms;
+  }
+  .back-routes {
+    min-height: 0;
+    overflow: hidden;
+  }
+  [data-back-hierarchy] {
+    display: grid;
+    gap: var(--space-sm);
+    padding: 0 var(--space-md) var(--space-md);
+    max-height: 70dvh;
+    overflow-y: auto;
+  }
+  [data-open] .back-hierarchy {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+  .back-hierarchy :global(a) {
+    color: inherit;
+    text-decoration: none;
+    padding-block: var(--space-xs);
+    overflow-wrap: anywhere;
+  }
+  .back-hierarchy :global(a:hover),
+  .back-hierarchy :global(a:focus-visible) {
+    font-weight: bold;
+  }
   .miniplayer-slot {
     position: fixed;
     inset-inline: 0;
     bottom: 0;
     pointer-events: auto;
-    min-width: 0;
-    max-width: 100%;
     width: 100%;
     background: var(--miniplayer-background);
     font-size: var(--font-small);
-  }
-
-  .leading-box {
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: row;
-    gap: calc(var(--density-unit) * 0.3125);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .leading-box:hover {
-      font-weight: bold;
-      text-decoration: underline;
-    }
-  }
-  @media (max-width: 750px) {
-    header {
-      --nav-inline-padding: var(--page-gutter);
-    }
   }
   .miniplayer-slot:has([data-miniplayer], iframe) {
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .back-menu::before,
+    .back-hierarchy {
+      transition: none;
+    }
   }
 </style>

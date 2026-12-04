@@ -49,211 +49,80 @@ const { active } = Astro.props;
 
 <script>
   import { setupCategoryTabsScrollBehavior } from "./category-tabs";
-
-  const useCssTimeline =
-    typeof CSS.registerProperty === "function" &&
-    CSS.supports(
-      "(animation-timeline: scroll(root block)) and (animation-range: 0px 40px) and (width: calc(1px * pow(0.5, 3)))",
-    );
-  const styles = getComputedStyle(document.documentElement);
-  setupCategoryTabsScrollBehavior({
-    useCssTimeline,
-    compressionScrollPx: Number.parseFloat(
-      styles.getPropertyValue("--tabs-compression-scroll-px"),
-    ),
-    easeOutPower: Number.parseFloat(
-      styles.getPropertyValue("--tabs-ease-out-power"),
-    ),
-    fastScrollPxPerMs: 0.5,
-  });
+  setupCategoryTabsScrollBehavior();
 </script>
-
 <style>
   .category-tabs {
-    --tabs-progress: 0;
-    --tabs-expanded-font: var(--tabs-font-size);
-    --tabs-expanded-gap: var(--space-lg);
-    --tabs-bottom-padding: var(--space-md);
-    --tabs-expanded-left: var(--page-inset-left);
-    --tabs-expanded-right: var(--page-inset-right);
-    --tabs-gap: calc(
-      var(--tabs-expanded-gap) + (var(--space-sm) - var(--tabs-expanded-gap)) *
-        var(--tabs-progress)
-    );
-    /* Reserve flow space so compression cannot change scroll position or page length. */
-    --tabs-reserved-height: calc(
-      var(--space-sm) + max(2.75rem, var(--tabs-expanded-font) * 1.5) +
-        var(--tabs-bottom-padding) + var(--tabs-title-lift, 0rem) * var(--tabs-progress)
-    );
-    height: var(--tabs-reserved-height);
-    pointer-events: none;
-  }
-
-  .tabs-strip {
-    padding-top: calc(var(--space-sm) * (1 - var(--tabs-progress)));
-    padding-bottom: calc(var(--tabs-bottom-padding) * (1 - var(--tabs-progress)));
-    background: rgb(0 0 0 / var(--tabs-progress));
-    color: black;
+    height: var(--tabs-height, auto);
     pointer-events: auto;
-    transition:
-      background-color 120ms ease-out,
-      color 120ms ease-out;
   }
-
-  .category-tabs[data-fast-scroll] .tabs-strip,
-  .category-tabs[data-expanded] .tabs-strip {
-    transition: none;
+  .tabs-strip {
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    color: black;
   }
-
-  .category-tabs[data-dark] .tabs-strip {
-    color: white;
-  }
-
-  :global(header[data-tabs-driver="css"]) .category-tabs {
-    --tabs-progress: inherit;
-  }
-
-  :global(header[data-tabs-driver="css"]) .tabs-strip {
-    transition: none;
-    animation: category-tabs-ink 1s steps(1, end) both;
-    animation-range: 0px
-      calc(
-        var(--tabs-compression-scroll-px) *
-          (1 - pow(0.5, 1 / var(--tabs-ease-out-power))) * 1px
-      );
-  }
-
-  :global(header[data-tabs-driver="css"]) .category-tabs .tabs-strip {
-    animation-timeline: scroll(root block);
-  }
-
-  @keyframes category-tabs-ink {
-    from {
-      color: black;
-    }
-    to {
-      color: white;
-    }
-  }
-
   .tabs-inset {
-    width: 100%;
-    max-width: calc(
-      var(--page-max-width) + (100% - var(--page-max-width)) *
-        var(--tabs-progress)
-    );
+    max-width: var(--page-max-width);
     margin-inline: auto;
-    padding-left: calc(
-      var(--tabs-expanded-left) +
-        (
-          max(var(--nav-inline-padding), env(safe-area-inset-left)) -
-            var(--tabs-expanded-left)
-        ) *
-        var(--tabs-progress)
-    );
-    padding-right: calc(
-      var(--tabs-expanded-right) +
-        (
-          max(var(--nav-inline-padding), env(safe-area-inset-right)) -
-            var(--tabs-expanded-right)
-        ) *
-        var(--tabs-progress)
-    );
+    padding-inline: var(--page-inset-left) var(--page-inset-right);
+    container-type: inline-size;
   }
-
   .tabs {
     display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-
-    gap: var(--tabs-gap);
-    font-size: calc(
-      var(--tabs-expanded-font) +
-        (var(--font-small) - var(--tabs-expanded-font)) * var(--tabs-progress)
-    );
+    align-items: center;
+    gap: clamp(0.5rem, 3cqw, 4rem);
+    font-size: clamp(1rem, 5.7cqw, 6.5rem);
+    line-height: 1.2;
   }
-
   .tabs > span {
     display: none;
   }
-
   a {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     min-height: 2.75rem;
-    min-width: 2.75rem;
-    white-space: nowrap;
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
   }
-
-  @media (max-width: 750px) {
-    .category-tabs {
-      --tabs-expanded-font: clamp(0.875rem, 3.5vw, var(--tabs-font-size));
-      --tabs-expanded-gap: clamp(var(--space-sm), 4vw, var(--space-lg));
-    }
-  }
-
-  @media (max-width: 600px) {
-    .category-tabs {
-      --tabs-bottom-padding: var(--space-sm);
-      --tabs-expanded-left: calc(var(--page-inset-left) + var(--space-md));
-      --tabs-expanded-right: calc(var(--page-inset-right) + var(--space-md));
-    }
-
-    .tabs {
-      gap: 0;
-    }
-
-    /* Move spare space from between links to the end as the phone row contracts. */
-    .tabs > span {
-      display: block;
-      flex: calc(1 - var(--tabs-progress)) 1 0;
-      margin-left: var(--tabs-gap);
-    }
-
-    .tabs::after {
-      content: "";
-      flex: calc(3 * var(--tabs-progress)) 1 0;
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    a:hover {
-      text-decoration: underline;
-    }
-  }
-
   a[aria-current="page"] {
     font-weight: bold;
-    text-decoration: underline;
-    text-decoration-thickness: calc(
-      var(--border-heavy) + (var(--border-secondary) - var(--border-heavy)) *
-        var(--tabs-progress)
-    );
   }
-
-  a {
-    text-underline-offset: 0.3em;
+  .category-tabs[data-floating] .tabs-strip {
+    position: fixed;
+    inset: 0 0 auto;
+    padding-top: max(var(--space-md), env(safe-area-inset-top));
+    isolation: isolate;
+    overflow: hidden;
+    transform: translateY(-100%);
+    transition:
+      transform 180ms ease,
+      visibility 0s 180ms;
+    visibility: hidden;
   }
-
+  /* Match the fixed page canvas while covering cards scrolling behind the tabs. */
+  .category-tabs[data-floating] .tabs-strip::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--site-background-color) var(--site-background-image)
+      center / cover no-repeat;
+  }
+  .category-tabs[data-floating][data-revealed] .tabs-strip {
+    transform: translateY(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .category-tabs {
-      --tabs-progress: 1;
-      height: calc((var(--tabs-reserved-height) + 2.75rem) / 2);
-    }
-
-    .tabs-strip {
-      background: black;
-      color: white;
+    .category-tabs[data-floating] .tabs-strip {
       transition: none;
-    }
-
-    :global(header[data-tabs-driver="css"]) .tabs-strip {
-      animation: none;
-      color: white;
     }
   }
 </style>

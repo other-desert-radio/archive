@@ -113,6 +113,7 @@ export default function SearchBar({
 	return (
 		<search
 			ref={root}
+			data-archive-search
 			className={styles["search"]}
 			onFocus={() => setOpen(true)}
 			onBlur={(event) => {
@@ -130,6 +131,11 @@ export default function SearchBar({
 		>
 			<input
 				type="search"
+				onFocus={() => {
+					if (document.querySelector("[data-category-tabs]")) {
+						window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+					}
+				}}
 				aria-label="Search"
 				placeholder="SEARCH..."
 				value={value}
