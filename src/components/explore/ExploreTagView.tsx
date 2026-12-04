@@ -1,4 +1,4 @@
-import type { Tag } from "../../utils/fetch-tags";
+import type { Tag } from "../../patterns";
 import { getBasePath } from "../../utils/get-base-path";
 import styles from "./ExploreTagView.module.css";
 

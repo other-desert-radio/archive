@@ -1,11 +1,7 @@
+import type { Show, ShowDetail, Special, Tag } from "../patterns";
 import type { PlaybackRecord } from "../stores/playback/types";
 import type { Playlist } from "../stores/playlists/types";
 import type { SearchEntry } from "../stores/search-history-store";
-import type { ShowDetail } from "../stores/show-details/types";
-import type { Special } from "../stores/specials/types";
-import type { Show } from "../utils/fetch-shows";
-
-import type { Tag } from "../utils/fetch-tags";
 
 export type StoreSchema = {
 	search_shows: { value: SearchEntry; key: string };

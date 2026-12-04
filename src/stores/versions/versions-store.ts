@@ -1,8 +1,7 @@
-import { isMatching, type P } from "ts-pattern";
+import { isMatching } from "ts-pattern";
 import type { Database } from "../../database/types";
-import { VersionsPattern } from "../../utils/patterns";
+import { type DataVersions, VersionsPattern } from "../../patterns";
 
-type DataVersions = P.infer<typeof VersionsPattern>;
 export type DatasetName = keyof DataVersions;
 
 /** Shares published revisions and locally committed revisions without advancing the local cache. */

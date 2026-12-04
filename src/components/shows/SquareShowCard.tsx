@@ -1,8 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
+import type { Show, Tag } from "../../patterns";
 import { useAudioState, useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
-import type { Show } from "../../utils/fetch-shows";
-import type { Tag } from "../../utils/fetch-tags";
 import { getBasePath } from "../../utils/get-base-path";
 import styles from "./SquareShowCard.module.css";
 import {

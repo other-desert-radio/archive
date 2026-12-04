@@ -1,4 +1,4 @@
-import type { TagMap } from "../../utils/fetch-tags";
+import type { TagMap } from "../../patterns";
 import styles from "./ExplorePane.module.css";
 import { ExploreTagView } from "./ExploreTagView";
 

@@ -1,5 +1,5 @@
 import { P } from "ts-pattern";
-import { IsoDatePattern } from "../../utils/patterns";
+import { IsoDatePattern } from "./primitives";
 
 const StartTimePattern = P.optional(P.number.int().gte(0));
 

@@ -3,7 +3,7 @@ import type {
 	DBStore,
 	TransactionOperation,
 } from "../../database/types";
-import type { Tag, TagMap } from "../../utils/fetch-tags";
+import type { Tag, TagMap } from "../../patterns";
 import { logStoreStats } from "../log-store-stats";
 import type { VersionsStore } from "../versions/versions-store";
 

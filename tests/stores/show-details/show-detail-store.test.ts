@@ -2,11 +2,8 @@ import { mock, spyOn } from "bun:test";
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { createIndexedDB } from "../../../src/database/indexed-db";
+import type { ShowDetail, ShowDetailsExport } from "../../../src/patterns";
 import { ShowDetailStore } from "../../../src/stores/show-details/show-detail-store";
-import type {
-	ShowDetail,
-	ShowDetailsExport,
-} from "../../../src/stores/show-details/types";
 import { VersionsStore } from "../../../src/stores/versions/versions-store";
 
 const originalFetch = globalThis.fetch;

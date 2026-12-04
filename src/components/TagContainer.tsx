@@ -1,4 +1,4 @@
-import type { TagMap } from "../utils/fetch-tags";
+import type { TagMap } from "../patterns";
 import TagView from "./TagView";
 
 type Props = {

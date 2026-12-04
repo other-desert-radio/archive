@@ -1,4 +1,4 @@
-import type { Tag } from "./fetch-tags";
+import type { Tag } from "../patterns";
 import { getBasePath } from "./get-base-path";
 
 /** Resolve only known tag IDs, never an arbitrary return URL. */

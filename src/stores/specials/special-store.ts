@@ -4,13 +4,13 @@ import type {
 	DBStore,
 	TransactionOperation,
 } from "../../database/types";
-import { logStoreStats } from "../log-store-stats";
-import type { VersionsStore } from "../versions/versions-store";
 import {
 	type Special,
 	type SpecialsExport,
 	SpecialsExportPattern,
-} from "./types";
+} from "../../patterns";
+import { logStoreStats } from "../log-store-stats";
+import type { VersionsStore } from "../versions/versions-store";
 
 export class SpecialStore {
 	private specials: Map<number, Special> = new Map();

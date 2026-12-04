@@ -1,16 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { isMatching, P } from "ts-pattern";
+import { type TagMap, TagPattern } from "../patterns";
 
-export const TagPattern = {
-	id: P.number,
-	title: P.string,
-	color: P.string,
-};
-
-export type Tag = P.infer<typeof TagPattern>;
-export type ID = number;
-
-export type TagMap = ReadonlyMap<ID, Tag>;
+export type { ID, Tag, TagMap } from "../patterns";
 
 export async function fetchTags(url: URL): Promise<TagMap> {
 	const source = await readFile(url, "utf8");

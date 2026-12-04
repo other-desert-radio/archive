@@ -199,8 +199,9 @@ Shared density tokens and layout standards live in [CSS](css.md).
 Development commands live in [Workflow](development-workflow.md), verification
 in [Testing](testing.md), and hosting/base-path behavior in [Deployment](deployment.md).
 
-Archive JSON is read from `public/resources/` during builds and validated in
-`src/utils/`. The site has no database connection. Change contracts at these
+Archive JSON is read from `public/resources/` during builds by `src/utils/`.
+Shared validation schemas and their inferred types live in `src/patterns/`;
+fetch utilities also re-export their public result types. The site has no database connection. Change contracts at these
 boundaries rather than introducing backend-only database conventions.
 
 Archive payload files use `{ version, updatedAt, data }` envelopes. Readers
