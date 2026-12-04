@@ -32,7 +32,6 @@ const sortedTags = [...tags.values()].sort(
 const sortedSpecials = specials.sort(
   (a, b) => b.showIds.length - a.showIds.length,
 );
-void sortedSpecials;
 ---
 
 <BaseLayout
@@ -43,6 +42,6 @@ void sortedSpecials;
   <CategoryTabs slot="category-tabs" active="explore" />
   <div class="page-inset">
     <ExploreSearch client:load />
-    <ExplorePane tags={sortedTags} />
+    <ExplorePane tags={sortedTags} specials={sortedSpecials} showCounts={showCounts} />
   </div>
 </BaseLayout>
