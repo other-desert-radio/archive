@@ -1,8 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { useInitialization } from "../../hooks/useInitialization";
+import type { Show, ShowDetailEntry } from "../../patterns";
 import { useStores } from "../../stores";
-import type { ShowDetailEntry } from "../../stores/show-details/types";
-import type { Show } from "../../utils/fetch-shows";
 import SaveToPlaylist from "../playlists/SaveToPlaylist";
 import styles from "./Miniplayer.module.css";
 

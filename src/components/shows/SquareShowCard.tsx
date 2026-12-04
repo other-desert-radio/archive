@@ -1,8 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
+import type { Show, Tag } from "../../patterns";
 import { useAudioState, useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
-import type { Show } from "../../utils/fetch-shows";
-import type { Tag } from "../../utils/fetch-tags";
 import { getBasePath } from "../../utils/get-base-path";
 import styles from "./SquareShowCard.module.css";
 import {
@@ -19,12 +18,13 @@ type Props = {
 	border?: "primary" | "secondary";
 	alwaysShowProgress?: boolean;
 } & (
-	| { mode: "playback"; show: Show; fromTag?: never }
+	| { mode: "playback"; show: Show; fromSpecial?: never; fromTag?: never }
 	| {
 			mode: "details";
 			show: DetailsShow;
 			tags: Tag[];
 			fromTag?: number | undefined;
+			fromSpecial?: number | undefined;
 	  }
 );
 
@@ -32,9 +32,11 @@ type Props = {
 export function SquareShowCards({
 	shows,
 	fromTag,
+	fromSpecial,
 }: {
 	shows: (DetailsShow & { tags: Tag[] })[];
-	fromTag?: number;
+	fromTag?: number | undefined;
+	fromSpecial?: number | undefined;
 }) {
 	return shows.map((show) => (
 		<SquareShowCard
@@ -43,6 +45,7 @@ export function SquareShowCards({
 			show={show}
 			tags={show.tags}
 			fromTag={fromTag}
+			fromSpecial={fromSpecial}
 		/>
 	));
 }
@@ -51,6 +54,7 @@ export default function SquareShowCard(props: Props) {
 	const {
 		show,
 		fromTag,
+		fromSpecial,
 		record,
 		loading = "lazy",
 		border = "primary",
@@ -104,7 +108,7 @@ export default function SquareShowCard(props: Props) {
 			) : (
 				<a
 					className={styles["details-link"]}
-					href={`${detailBase}/shows/${show.id}${fromTag === undefined ? "" : `?fromTag=${fromTag}`}`}
+					href={`${detailBase}/shows/${show.id}${fromSpecial !== undefined ? `?fromSpecial=${fromSpecial}` : fromTag === undefined ? "" : `?fromTag=${fromTag}`}`}
 					aria-label={`View ${show.title}`}
 				>
 					<span className={`${styles["overlay"]} image-border-${border}`}>

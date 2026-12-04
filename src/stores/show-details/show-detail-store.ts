@@ -1,11 +1,12 @@
 import { isMatching } from "ts-pattern";
 import type { Database, TransactionOperation } from "../../database/types";
-import type { VersionsStore } from "../versions/versions-store";
 import {
 	type ShowDetail,
 	type ShowDetailsExport,
 	ShowDetailsExportPattern,
-} from "./types";
+} from "../../patterns";
+import { logStoreStats } from "../log-store-stats";
+import type { VersionsStore } from "../versions/versions-store";
 
 // Browsing stays available while composition sets up the shared database and manifest store.
 export class ShowDetailStore {
@@ -34,10 +35,21 @@ export class ShowDetailStore {
 		const cached = await this.objectStore.getAll();
 		this.replace(cached);
 		await this.versionsStore.initialize(base);
+		const localVersion = this.versionsStore.getCached("show_details");
+		const cachedIds = new Set(cached.map((entry) => entry.id));
 		const updated = await this.fetchUpdatedDetails(base);
 		if (updated) {
 			await this.saveDetails(updated);
 		}
+		logStoreStats({
+			name: "ShowDetailStore",
+			remoteVersion: updated?.version ?? localVersion ?? 0,
+			localVersion,
+			entries: this.details.size,
+			changes: updated
+				? { cachedIds, storeIds: this.details.keys() }
+				: undefined,
+		});
 	}
 
 	get(id: number): ShowDetail | undefined {

@@ -2,11 +2,8 @@ import { mock, spyOn } from "bun:test";
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { createIndexedDB } from "../../../src/database/indexed-db";
+import type { ShowDetail, ShowDetailsExport } from "../../../src/patterns";
 import { ShowDetailStore } from "../../../src/stores/show-details/show-detail-store";
-import type {
-	ShowDetail,
-	ShowDetailsExport,
-} from "../../../src/stores/show-details/types";
 import { VersionsStore } from "../../../src/stores/versions/versions-store";
 
 const originalFetch = globalThis.fetch;
@@ -211,7 +208,10 @@ test("detail-only revisions check the independent dataset", async () => {
 	) as unknown as typeof fetch;
 	await store.initialize("/archive/");
 	assert.deepEqual(published.mock.calls, [["show_details"]]);
-	assert.deepEqual(committed.mock.calls, [["show_details"]]);
+	assert.ok(committed.mock.calls.length > 0);
+	assert.ok(
+		committed.mock.calls.every(([dataset]) => dataset === "show_details"),
+	);
 });
 
 test("fetch uses the configured base and rejects HTTP, network, JSON and shape failures", async () => {

@@ -117,7 +117,10 @@ and runs in PR checks.
 and body transition animations disabled and an immediate swap fallback.
 Internal archive links use client routing to preserve playback.
 The site still builds to static HTML; initial visits load a full document.
-Tag pages return to Explore. Their show and DJ links carry `fromTag`; shared
+Tag and special pages share `layouts/ExploreDetail.astro` and return to Explore.
+Special routes preserve their published show-ID order, omit unavailable shows,
+and derive their DJ row from those shows. Their show and DJ links carry
+`fromSpecial`; navigation resolves known IDs from build-time special metadata. Their show and DJ links carry `fromTag`; shared
 navigation embeds tag IDs and titles during the build and resolves the query
 against that snapshot in the browser on initial load and
 `astro:page-load`, returning to the tag instead of the default listing.
@@ -206,8 +209,9 @@ Shared density tokens and layout standards live in [CSS](css.md).
 Development commands live in [Workflow](development-workflow.md), verification
 in [Testing](testing.md), and hosting/base-path behavior in [Deployment](deployment.md).
 
-Archive JSON is read from `public/resources/` during builds and validated in
-`src/utils/`. The site has no database connection. Change contracts at these
+Archive JSON is read from `public/resources/` during builds by `src/utils/`.
+Shared validation schemas and their inferred types live in `src/patterns/`;
+fetch utilities also re-export their public result types. The site has no database connection. Change contracts at these
 boundaries rather than introducing backend-only database conventions.
 
 Archive payload files use `{ version, updatedAt, data }` envelopes. Readers
@@ -222,7 +226,9 @@ Schema v5 adds `search_shows`, `search_explore`, and `search_djs`, keyed by
 `query`, with `{ query, date }` records and millisecond timestamps. History loads
 independently of catalog refresh; serialized writes publish only after commit.
 Schema v6 adds `show_details` keyed by `id`, preserving all existing stores and
-records. Dataset revisions remain independent of the IndexedDB schema version.
+records. Schema v7 adds `specials` keyed by `id`. SpecialStore initializes with
+the catalog and atomically refreshes specials and their revision when published
+versions differ; failed refreshes preserve the cached data. Dataset revisions remain independent of the IndexedDB schema version.
 PlaybackStore provides independent local initialization, memory subscriptions,
 and serialized retryable saves. A listen counts when the Mixcloud widget emits
 `ended`, regardless of the starting position. Its history entry receives

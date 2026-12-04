@@ -16,7 +16,7 @@ export function createIndexedDB(): Database {
 			return connection;
 		}
 		connection = new Promise<IDBDatabase>((resolve, reject) => {
-			const request = indexedDB.open("odr-archive", 6);
+			const request = indexedDB.open("odr-archive", 7);
 			let abandoned = false;
 			const timeout = setTimeout(() => {
 				fail(new Error("Opening archive storage timed out"));
@@ -56,6 +56,9 @@ export function createIndexedDB(): Database {
 				if (!db.objectStoreNames.contains("metadata")) {
 					console.log("[IndexedDB] Creating metadata object store");
 					db.createObjectStore("metadata", { keyPath: "key" });
+				}
+				if (!db.objectStoreNames.contains("specials")) {
+					db.createObjectStore("specials", { keyPath: "id" });
 				}
 				if (!db.objectStoreNames.contains("tags")) {
 					console.log("[IndexedDB] Creating tags object store");

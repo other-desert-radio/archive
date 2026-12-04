@@ -1,5 +1,5 @@
+import type { Show } from "../../patterns";
 import type { Playlist } from "../../stores";
-import type { Show } from "../../utils/fetch-shows";
 import { getBasePath } from "../../utils/get-base-path";
 import styles from "./PlaylistCard.module.css";
 

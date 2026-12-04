@@ -23,3 +23,22 @@ test("keeps the default destination for absent, malformed, or unknown tags", () 
 		assert.equal(getTagReturn(search, "/archive", tags), undefined);
 	}
 });
+
+test("returns to known specials and ignores unknown special IDs", () => {
+	const specials = [{ id: 1, title: "Modular Monday" }];
+	assert.deepEqual(
+		getTagReturn("?fromSpecial=1", "/archive/", tags, specials),
+		{
+			href: "/archive/specials/1",
+			label: "MODULAR MONDAY",
+		},
+	);
+	for (const search of [
+		"",
+		"?fromSpecial=999",
+		"?fromSpecial=1abc",
+		"?fromSpecial=https://example.com",
+	]) {
+		assert.equal(getTagReturn(search, "/", tags, specials), undefined);
+	}
+});

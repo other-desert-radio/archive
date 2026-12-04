@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
-import type { Show } from "../../utils/fetch-shows";
+import type { Show } from "../../patterns";
 import styles from "./Miniplayer.module.css";
 
 type Props = {

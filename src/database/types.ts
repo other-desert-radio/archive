@@ -1,10 +1,7 @@
+import type { Show, ShowDetail, Special, Tag } from "../patterns";
 import type { PlaybackRecord } from "../stores/playback/types";
 import type { Playlist } from "../stores/playlists/types";
 import type { SearchEntry } from "../stores/search-history-store";
-import type { ShowDetail } from "../stores/show-details/types";
-import type { Show } from "../utils/fetch-shows";
-
-import type { Tag } from "../utils/fetch-tags";
 
 export type StoreSchema = {
 	search_shows: { value: SearchEntry; key: string };
@@ -20,6 +17,7 @@ export type StoreSchema = {
 	shows: { value: Show; key: number };
 	show_details: { value: ShowDetail; key: number };
 	// local cache of tags
+	specials: { value: Special; key: number };
 	tags: { value: Tag; key: number };
 	// local cache of data_versions.json
 	metadata: { value: { key: string; revision: number }; key: string };
