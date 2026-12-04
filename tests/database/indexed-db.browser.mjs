@@ -37,6 +37,7 @@ export async function runIndexedDBChecks() {
 				case "/resources/data_versions.json":
 					return Response.json({
 						shows: { id: 1, updatedAt: "2026-10-30T12:00:00.000Z" },
+						specials: { id: 1, updatedAt: "2026-10-30T12:00:00.000Z" },
 						show_details: { id: 1, updatedAt: "2026-10-30T12:00:00.000Z" },
 						djs: { id: 1, updatedAt: "2026-10-30T12:00:00.000Z" },
 						tags: { id: 1, updatedAt: "2026-10-30T12:00:00.000Z" },
@@ -44,6 +45,8 @@ export async function runIndexedDBChecks() {
 				case "/resources/shows.json":
 					showDownloads++;
 					return new Response(file("tests/res/shows.json"));
+				case "/resources/specials.json":
+					return Response.json({ version: 1, updatedAt: "2026-10-30T12:00:00.000Z", data: [] });
 				case "/resources/tags.json":
 					tagDownloads++;
 					return new Response(file("tests/res/tags.json"));
@@ -98,7 +101,8 @@ export async function runIndexedDBChecks() {
 			check(initial[0].length === 0 && initial[1] === undefined, 'Empty reads');
 			const db = await inspect();
 			const schema = db.transaction(['shows', 'show_details', 'metadata', 'tags', 'playback', 'playlists'], 'readonly');
-			check(db.version === 6, 'Schema version');
+			check(db.version === 7, 'Schema version');
+			check(db.transaction('specials').objectStore('specials').keyPath === 'id', 'Special primary key');
 			check(schema.objectStore('show_details').keyPath === 'id', 'Show detail primary key');
 			check(schema.objectStore('playlists').keyPath === 'id', 'Playlist primary key');
 			check(schema.objectStore('playback').keyPath === 'showId', 'Playback primary key');
