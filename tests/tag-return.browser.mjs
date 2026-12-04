@@ -38,7 +38,7 @@ try {
 	const dj = (await file("public/resources/djs_brief.json").json()).data[0];
 	for (const storageUnavailable of [false, true]) {
 		denyStorage = storageUnavailable;
-		for (const [kind, entity, fallback] of [["shows", show, "/"], ["djs", dj, "/djs"]]) {
+		for (const [kind, entity, fallback] of [["shows", show, "/shows"], ["djs", dj, "/djs"]]) {
 			for (const [query, href, label] of [
 				[`?fromTag=${tag.id}`, `/tags/${tag.id}`, tag.title.toUpperCase()],
 				["?fromTag=invalid", fallback, kind.toUpperCase()],

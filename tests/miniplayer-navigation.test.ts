@@ -4,7 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import process from "node:process";
 import test from "node:test";
 
-test("every built page hosts one hydrated, persisted miniplayer below its navigation", {
+test("every category and detail page hosts one hydrated, persisted miniplayer below its navigation", {
 	timeout: 30_000,
 }, async () => {
 	execFileSync("bun", ["run", "build"], {
@@ -13,7 +13,9 @@ test("every built page hosts one hydrated, persisted miniplayer below its naviga
 		env: { ...process.env, NODE_ENV: "production" },
 	});
 	const files = await readdir("dist", { recursive: true });
-	const pages = files.filter((file) => file.endsWith(".html"));
+	const pages = files.filter(
+		(file) => file.endsWith(".html") && file !== "index.html",
+	);
 	assert.ok(pages.length > 0);
 	for (const page of pages) {
 		const html = await readFile(`dist/${page}`, "utf8");

@@ -21,11 +21,10 @@ const { active } = Astro.props;
           aria-current={active === "explore" ? "page" : undefined}>EXPLORE</a
         >
         <span aria-hidden="true"></span>
-        <!--- TODO: have explore be the base -->
         <a
           data-astro-prefetch="viewport"
           aria-label="Browse shows"
-          href={base}
+          href={`${base}shows`}
           aria-current={active === "shows" ? "page" : undefined}>SHOWS</a
         >
         <span aria-hidden="true"></span>

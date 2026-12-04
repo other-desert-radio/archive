@@ -43,6 +43,13 @@ The Mixcloud widget and helpers are exported through
 `src/stores/audio/index.ts`. Internal store imports use their defining modules
 to avoid circular dependencies through the barrels.
 
+The root route is a four-category demo landing page. It embeds the live Explore,
+Shows (`/shows`), Saved (`/history`) and DJs pages in same-origin frames.
+Preview frames hide navigation and search; opening one animates it to the viewport
+and restores search with a single Back button. Category tabs stay hidden in the demo. The navigation Home link returns to the landing;
+inside an expanded frame it shrinks the frame instead. The frames share stores with the overview, which owns the single miniplayer.
+Detail Back links retain their category destination before returning to the overview.
+
 ## Request and rendering flow
 
 Store construction is side-effect free during server rendering. `useStores()`

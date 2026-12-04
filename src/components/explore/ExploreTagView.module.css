@@ -1,5 +1,6 @@
 .explore-tag {
 	cursor: pointer;
+	text-transform: uppercase;
 	font-size: min(calc(var(--density-unit) * 6), 8.5vw);
 	color: white;
 	text-decoration: none;

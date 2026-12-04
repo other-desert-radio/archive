@@ -1,33 +1,138 @@
 ---
-import { pathToFileURL } from "node:url";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import CategoryTabs from "../components/CategoryTabs.astro";
-// Keep search styles present when history restoration mounts ShowsPane manually.
-import "../components/search/SearchBar.module.css";
-import { ShowsPane } from "../components/shows";
-import { fetchShows } from "../utils/fetch-shows";
-import { fetchTags } from "../utils/fetch-tags";
+import "../styles/global.css";
+import "../styles/styles.css";
+import Miniplayer from "../components/miniplayer";
+import { getBasePath } from "../utils/get-base-path";
 
-const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
-const shows = await fetchShows(pathToFileURL("public/resources/shows.json"));
-const initialShows = shows.slice(0, 20);
-const initialTagIds = new Set(initialShows.flatMap((show) => show.tagIds));
-const initialTags = new Map([...tags].filter(([id]) => initialTagIds.has(id)));
+const base = getBasePath();
+const categories = [
+  { title: "Explore", route: "explore" },
+  { title: "Shows", route: "shows" },
+  { title: "Saved", route: "history" },
+  { title: "DJs", route: "djs" },
+];
 ---
 
-<!-- This is the shows page -->
-<BaseLayout
-  title="Archive | Other Desert Radio"
-  page={{ name: "shows" }}
-  returning_page="home"
->
-  <CategoryTabs slot="category-tabs" active="shows" />
-  <div class="page-inset">
-    <ShowsPane
-      client:load
-      shows={initialShows}
-      showIds={shows.map((show) => show.id)}
-      tags={initialTags}
-    />
-  </div>
-</BaseLayout>
+<!doctype html>
+<html lang="en" data-background="white">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ede9e4" />
+    <title>Archive | Other Desert Radio</title>
+  </head>
+  <body>
+    <div class="site-background" aria-hidden="true"></div>
+    <header class="landing-heading">
+      <a href="https://otherdesertradio.com" aria-label="Other Desert Radio home">OTHER DESERT RADIO</a>
+      <span>THE ARCHIVE</span>
+    </header>
+    <main class="landing" aria-label="Archive categories">
+      {categories.map(({ title, route }) => (
+        <section class="category" data-category={route}>
+          <h1 class:list={{ "dj-title": route === "djs" }}>{title}</h1>
+          <div class="preview">
+            <div class="preview-surface">
+              <iframe src={`${base}/${route}`} title={`${title} live preview`} data-archive-frame tabindex="-1" inert></iframe>
+              <a class="open-category" href={`${base}/${route}`} aria-label={`Open ${title}`}></a>
+            </div>
+          </div>
+        </section>
+      ))}
+    </main>
+    <div class="overview-miniplayer" data-miniplayer-bar>
+      <Miniplayer base={base} client:load />
+    </div>
+    <script>
+      import { setupLanding } from "../components/landing";
+      setupLanding();
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .landing-heading {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding: var(--space-lg) var(--page-inset-right) var(--space-sm) var(--page-inset-left);
+    font-size: var(--font-small);
+  }
+  .landing-heading a { color: inherit; text-decoration: none; }
+  .landing {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 3vh, 2.5rem) clamp(1rem, 5vw, 5rem);
+    padding: var(--space-md) var(--page-inset-right) calc(var(--space-lg) + var(--miniplayer-height, 0px)) var(--page-inset-left);
+    max-width: min(80rem, 110dvh);
+    margin-inline: auto;
+  }
+  .category {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+  .category h1 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    margin: 0 0 var(--space-sm);
+    font-family: "Space Mono", monospace;
+    font-size: clamp(1.4rem, 3.5vw, 3.5rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -0.06em;
+    line-height: 1.05;
+  }
+  .dj-title { text-transform: none !important; }
+  .overview-miniplayer {
+    --nav-inline-padding: calc(var(--density-unit) * 3.125);
+    color: white;
+    font-size: var(--font-small);
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 300;
+    background: var(--miniplayer-background);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .preview { position: relative; min-height: 0; }
+  .preview-surface {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+  }
+  iframe {
+    display: block;
+    width: 100vw;
+    height: var(--preview-height, 100dvh);
+    border: 0;
+    transform-origin: top left;
+    transform: scale(var(--preview-scale, 0.4));
+    pointer-events: none;
+  }
+  .open-category { position: absolute; inset: 0; color: black; }
+  .open-category:focus-visible { outline: 0.25rem solid black; outline-offset: -0.5rem; }
+  .category[data-open] .preview-surface { position: fixed; z-index: 200; border-width: 0; }
+  .category[data-open] iframe { pointer-events: auto; }
+  .category[data-open] .open-category { display: none; }
+  @media (max-width: 600px) {
+    .landing-heading { padding-top: var(--space-sm); gap: var(--space-xs); }
+    .landing { padding-block: var(--space-sm) calc(var(--space-lg) + var(--miniplayer-height, 0px)); }
+  }
+</style>

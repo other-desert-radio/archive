@@ -15,7 +15,11 @@ import { usePlayerPresentation } from "./usePlayerPresentation";
 export default function Miniplayer({ base }: { base: string }) {
 	const audio = useAudioState();
 
-	if (audio.status === "idle") {
+	if (
+		audio.status === "idle" ||
+		(typeof window !== "undefined" &&
+			window.frameElement?.hasAttribute("data-archive-frame"))
+	) {
 		return null;
 	}
 	return (

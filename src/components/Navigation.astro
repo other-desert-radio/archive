@@ -19,7 +19,7 @@ const returnTags = hasTagReturn
 const returnHref = (() => {
   switch (returning_page) {
     case "shows": {
-      return `${base}/`;
+      return `${base}/shows`;
     }
     case "djs":
       return `${base}/djs`;
@@ -28,7 +28,7 @@ const returnHref = (() => {
     case "explore":
       return `${base}/explore`;
     case "home":
-      return "https://otherdesertradio.com";
+      return `${base}/`;
   }
 })();
 

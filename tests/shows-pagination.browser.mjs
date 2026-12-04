@@ -39,7 +39,7 @@ async function verifyHistoryReturn(index) {
 			y: scrollY,
 		};
 	}, { once: true }); history.back(); true`);
-	await browser("wait", "--fn", `location.pathname === '/' && document.querySelectorAll('main article').length === ${saved.count} && Math.abs(scrollY - ${saved.y}) < 2`);
+	await browser("wait", "--fn", `location.pathname.replace(/\\/$/, '') === '/shows' && document.querySelectorAll('main article').length === ${saved.count} && Math.abs(scrollY - ${saved.y}) < 2`);
 	assert.deepEqual(await evaluate("window.paginationFirstSwap"), { count: saved.count, y: saved.y });
 	assert.equal(await evaluate("window.paginationDocument"), true);
 	assert.equal(await evaluate("!window.paginationIframe || document.querySelector('[data-miniplayer] iframe') === window.paginationIframe"), true);
@@ -48,7 +48,7 @@ async function verifyHistoryReturn(index) {
 }
 
 const catalog = await file("public/resources/shows.json").json();
-const html = await file("dist/index.html").text();
+const html = await file("dist/shows/index.html").text();
 assert.equal((html.match(/<article /g) ?? []).length, Math.min(20, catalog.data.length));
 let fail = true;
 const server = serve({
@@ -68,7 +68,7 @@ const server = serve({
 });
 try {
 	await browser("set", "viewport", "390", "844");
-	await browser("open", `http://127.0.0.1:${server.port}/`);
+	await browser("open", `http://127.0.0.1:${server.port}/shows`);
 	await browser("wait", "main [role='status']");
 	assert.deepEqual(await evaluate(`(() => {
 		const status = document.querySelector('main [role="status"]');
@@ -82,7 +82,7 @@ try {
 	for (const width of [390, 1440]) {
 		await browser("set", "viewport", String(width), "844");
 		if (width === 1440) {
-			await browser("open", `http://127.0.0.1:${server.port}/`);
+			await browser("open", `http://127.0.0.1:${server.port}/shows`);
 			await browser("wait", "--fn", "!document.querySelector('main [role=status]')");
 		}
 		let count = await evaluate("document.querySelectorAll('main article').length");

@@ -186,7 +186,7 @@ async function scenario({ warm, fallback }) {
 		assert.equal(await evaluate("matchMedia('(hover: hover)').matches"), false);
 		const timings = [];
 		const destinations = warm
-			? ["djs", "history", "", "explore"]
+			? ["djs", "history", "shows", "explore"]
 			: ["djs", "history"];
 		for (const destination of destinations) {
 			if (warm) {
@@ -278,7 +278,7 @@ async function detailNavigation() {
 		const timings = [];
 		for (const [listing, selector] of [
 			["djs", "a[href^='/djs/']"],
-			["", "a[href^='/shows/']"],
+			["shows", "a[href^='/shows/']"],
 			["explore", "a[href^='/tags/']"],
 		]) {
 			await browser(

@@ -115,7 +115,7 @@ const server = serve({
 const base = `http://127.0.0.1:${server.port}`;
 try {
 	await browser("set", "viewport", "1440", "800");
-	await browser("open", `${base}/`);
+	await browser("open", `${base}/shows`);
 	await browser("wait", "--fn", "document.querySelector('[data-category-tabs]')?.style.getPropertyValue('--tabs-progress') === '0'");
 	for (const [y, progress] of [[0, 0], [halfwayScroll, halfwayProgress], [compressionScrollPx, 1], [compressionScrollPx * 2, 1], [halfwayScroll, halfwayProgress], [0, 0]]) {
 		await verifyProgress(y, progress);
@@ -188,7 +188,7 @@ try {
 	await verifyProgress(compressionScrollPx, 1);
 	assert.equal(await evaluate("window.outgoingTabs.style.getPropertyValue('--tabs-progress')"), String(halfwayProgress));
 	await browser("back");
-	await browser("wait", "--fn", `location.pathname === '/' && Math.abs(scrollY - ${halfwayScroll}) < 2 && document.querySelector('[data-category-tabs]')?.style.getPropertyValue('--tabs-progress') === ${restoredProgress}`);
+	await browser("wait", "--fn", `location.pathname.replace(/\\/$/, '') === '/shows' && Math.abs(scrollY - ${halfwayScroll}) < 2 && document.querySelector('[data-category-tabs]')?.style.getPropertyValue('--tabs-progress') === ${restoredProgress}`);
 
 	await browser("click", "[data-category-tabs] a[href='/djs']");
 	await browser("wait", "--fn", "location.pathname.replace(/\\/$/, '') === '/djs'");

@@ -56,7 +56,8 @@ try {
 	}
 
 	for (const [route, limit] of [
-		["", 20.2 * KiB],
+		["", 5 * KiB],
+		["shows", 20.2 * KiB],
 		["djs", 16 * KiB],
 		["explore", 14 * KiB],
 		["history", 7 * KiB],

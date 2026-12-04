@@ -51,5 +51,16 @@ export function createStores(database: Database = createIndexedDB()): Stores {
 }
 
 // Construction is safe during SSR; browser effects initialize the shared stores.
-// One shared set per browser module graph, retained across ClientRouter navigation.
-export const stores = createStores();
+// The demo frames share the overview's stores so one player owns playback.
+type StoreWindow = Window & { __odrArchiveStores?: Stores };
+function browserStores(): Stores {
+	const owner: StoreWindow = window.frameElement?.hasAttribute(
+		"data-archive-frame",
+	)
+		? window.parent
+		: window;
+	owner.__odrArchiveStores ??= createStores();
+	return owner.__odrArchiveStores;
+}
+export const stores =
+	typeof window === "undefined" ? createStores() : browserStores();

@@ -52,7 +52,7 @@ function verifyPlayerLayout(width) {
 	assert.ok(Math.abs(layout.clearance - layout.baseClearance - layout.height) < 1);
 }
 
-browser("open", `${base}/`);
+browser("open", `${base}/shows`);
 browser("wait", "button[aria-label^='Play ']");
 const basePath = new URL(base).pathname.replace(/\/$/, "");
 const catalog = JSON.parse(readFileSync("public/resources/shows.json", "utf8"));
@@ -89,9 +89,9 @@ rememberIdlePage();
 browser("click", `a[href='${basePath}/djs']`);
 browser("wait", "a[aria-label^='View ']");
 verifyIdleSwap(`${basePath}/djs`);
-browser("click", `a[href='${basePath}/']`);
+browser("click", `a[href='${basePath}/shows']`);
 browser("wait", "button[aria-label^='Play ']");
-browser("wait", "--fn", `window.idlePageLoad.replace(/\\/$/, '') === ${JSON.stringify(basePath)}`);
+browser("wait", "--fn", `window.idlePageLoad.replace(/\\/$/, '') === ${JSON.stringify(`${basePath}/shows`)}`);
 browser("wait", "--fn", "!document.documentElement.hasAttribute('data-astro-transition')");
 // A same-origin fixture lets us check the iframe document, independently of
 // Mixcloud availability. Moving it would reload it even if DOM identity survived.
@@ -146,9 +146,9 @@ browser("back");
 verifyPlayer(`${basePath}/explore`);
 browser("forward");
 verifyPlayer(`${basePath}/history`);
-browser("click", `a[href='${basePath}/']`);
+browser("click", `a[href='${basePath}/shows']`);
 browser("wait", "button[aria-label^='Play ']");
-verifyPlayer(basePath);
+verifyPlayer(`${basePath}/shows`);
 
 for (const [width, height] of [[320, 800], [332, 600], [600, 800], [601, 800], [750, 800], [1440, 800], [844, 390]]) {
 	browser("set", "viewport", String(width), String(height));
@@ -229,7 +229,7 @@ console.log("Idle navigation uses the default swap; active player document survi
 
 // Exercise the real React player with a same-origin iframe document, so
 // fullscreen identity checks do not depend on Mixcloud network/playback readiness.
-browser("open", `${base}/`);
+browser("open", `${base}/shows`);
 browser("wait", "button[aria-label^='Play ']");
 playShowWithDetails();
 browser("wait", "[data-miniplayer] iframe");
@@ -468,7 +468,7 @@ function followLink(selector) {
 	return destination;
 }
 for (const [listing, detailSelector] of [
-	["", `a[href^='${basePath}/shows/']`],
+	["/shows", `a[href^='${basePath}/shows/']`],
 	["/djs", `a[href^='${basePath}/djs/']`],
 	["/explore", `a[href^='${basePath}/tags/']`],
 ]) {
@@ -498,7 +498,7 @@ for (const width of [390, 1440]) {
 	for (const selector of [
 		'[class*="fullscreen-title"]',
 	]) {
-		browser("open", `${base}/`);
+		browser("open", `${base}/shows`);
 		browser("wait", "button[aria-label^='Play ']");
 		playShowWithDetails();
 		browser("wait", "[data-miniplayer] iframe");

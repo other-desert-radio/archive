@@ -74,7 +74,7 @@ async function selectShow() {
 }
 try {
 	await browser("set", "viewport", "390", "844");
-	await browser("open", base);
+	await browser("open", `${base}shows`);
 	await browser("wait", "--fn", ready);
 	await browser("wait", "--fn", "performance.getEntriesByType('resource').some(entry => entry.name.endsWith('resources/shows.json'))");
 	assert.equal(detailResponses, 0, "Browsing must be ready before details respond");

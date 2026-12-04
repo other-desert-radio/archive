@@ -126,7 +126,7 @@ try {
 	const shows = (await file("public/resources/shows.json").json()).data;
 	const djs = (await file("public/resources/djs_brief.json").json()).data;
 	const tags = (await file("public/resources/tags.json").json()).data;
-	await browser("open", `http://127.0.0.1:${server.port}/`);
+	await browser("open", `http://127.0.0.1:${server.port}/shows`);
 	await browser("wait", "--fn", "!document.querySelector('main astro-island').hasAttribute('ssr') && !document.querySelector('main [role=status]')");
 	await historyChecks();
 	console.log("Search history saves, deletion focus, white background, and outside dismissal pass.");
