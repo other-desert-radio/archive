@@ -4,6 +4,7 @@ import type {
 	DBStore,
 	TransactionOperation,
 } from "../../database/types";
+import { logStoreStats } from "../log-store-stats";
 import type { VersionsStore } from "../versions/versions-store";
 import {
 	type Special,
@@ -25,13 +26,9 @@ export class SpecialStore {
 	async initialize(base = import.meta.env.BASE_URL): Promise<void> {
 		const cached = await this.specialObjectStore.getAll();
 		this.specials = new Map(cached.map((special) => [special.id, special]));
-		console.log(
-			`[SpecialStore] cached revision: ${this.versionsStore.getCached("specials") ?? "none"}`,
-		);
-		console.log(
-			`[SpecialStore] special data_version: ${this.versionsStore.getPublished("specials")}`,
-		);
 
+		const localVersion = this.versionsStore.getCached("specials");
+		const cachedIds = new Set(cached.map((entry) => entry.id));
 		const updated = await this.fetchUpdatedSpecials(base);
 		if (updated) {
 			await this.saveSpecials(updated);
@@ -39,9 +36,20 @@ export class SpecialStore {
 				updated.data.map((special) => [special.id, special]),
 			);
 		}
-		console.log(
-			`[SpecialStore] loaded ${this.specials.size} specials into memory`,
-		);
+		logStoreStats({
+			name: "SpecialStore",
+			remoteVersion: updated?.version ?? localVersion ?? 0,
+			localVersion,
+			entries: this.specials.size,
+			changes: updated
+				? {
+						added: [...this.specials.keys()].filter((id) => !cachedIds.has(id))
+							.length,
+						removed: [...cachedIds].filter((id) => !this.specials.has(id))
+							.length,
+					}
+				: undefined,
+		});
 	}
 
 	get(id: number): Special | undefined {
@@ -85,10 +93,6 @@ export class SpecialStore {
 		if (published === this.versionsStore.getCached("specials")) {
 			return undefined;
 		}
-		console.log(
-			`%c[SpecialStore] Downloading specials for IndexedDB — revision ${published}`,
-			"background: #173b75; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 		const exported = await this.fetchSpecials(base);
 		if (exported.version !== published) {
 			throw new Error(
@@ -99,11 +103,6 @@ export class SpecialStore {
 	}
 
 	async saveSpecials(exported: SpecialsExport): Promise<void> {
-		const startedAt = Date.now();
-		console.log(
-			`%c[SpecialStore] Saving ${exported.data.length} specials to IndexedDB — revision ${exported.version}`,
-			"background: #754600; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 		await this.database.transaction([
 			{ store: "specials", action: "clear" },
 			...exported.data.map<TransactionOperation>((special) => ({
@@ -118,9 +117,5 @@ export class SpecialStore {
 			},
 		]);
 		await this.versionsStore.refreshCached();
-		console.log(
-			`%c[SpecialStore] Saved ${exported.data.length} specials to IndexedDB — revision ${exported.version} in ${Date.now() - startedAt}ms`,
-			"background: #14532d; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 	}
 }

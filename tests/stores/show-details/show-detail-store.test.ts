@@ -211,7 +211,10 @@ test("detail-only revisions check the independent dataset", async () => {
 	) as unknown as typeof fetch;
 	await store.initialize("/archive/");
 	assert.deepEqual(published.mock.calls, [["show_details"]]);
-	assert.deepEqual(committed.mock.calls, [["show_details"]]);
+	assert.ok(committed.mock.calls.length > 0);
+	assert.ok(
+		committed.mock.calls.every(([dataset]) => dataset === "show_details"),
+	);
 });
 
 test("fetch uses the configured base and rejects HTTP, network, JSON and shape failures", async () => {

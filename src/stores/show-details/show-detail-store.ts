@@ -1,5 +1,6 @@
 import { isMatching } from "ts-pattern";
 import type { Database, TransactionOperation } from "../../database/types";
+import { logStoreStats } from "../log-store-stats";
 import type { VersionsStore } from "../versions/versions-store";
 import {
 	type ShowDetail,
@@ -34,10 +35,26 @@ export class ShowDetailStore {
 		const cached = await this.objectStore.getAll();
 		this.replace(cached);
 		await this.versionsStore.initialize(base);
+		const localVersion = this.versionsStore.getCached("show_details");
+		const cachedIds = new Set(cached.map((entry) => entry.id));
 		const updated = await this.fetchUpdatedDetails(base);
 		if (updated) {
 			await this.saveDetails(updated);
 		}
+		logStoreStats({
+			name: "ShowDetailStore",
+			remoteVersion: updated?.version ?? localVersion ?? 0,
+			localVersion,
+			entries: this.details.size,
+			changes: updated
+				? {
+						added: [...this.details.keys()].filter((id) => !cachedIds.has(id))
+							.length,
+						removed: [...cachedIds].filter((id) => !this.details.has(id))
+							.length,
+					}
+				: undefined,
+		});
 	}
 
 	get(id: number): ShowDetail | undefined {

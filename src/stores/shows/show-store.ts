@@ -4,6 +4,7 @@ import type {
 	TransactionOperation,
 } from "../../database/types";
 import type { Show } from "../../utils/fetch-shows";
+import { logStoreStats } from "../log-store-stats";
 import type { VersionsStore } from "../versions/versions-store";
 
 type ShowsExport = {
@@ -26,19 +27,27 @@ export class ShowStore {
 	async initialize(base = import.meta.env.BASE_URL): Promise<void> {
 		const cached = await this.showObjectStore.getAll();
 		this.shows = new Map(cached.map((show) => [show.id, show]));
-		console.log(
-			`[ShowStore] cached revision: ${this.versionsStore.getCached("shows") ?? "none"}`,
-		);
-		console.log(
-			`[ShowStore] show data_version: ${this.versionsStore.getPublished("shows")}`,
-		);
 
+		const localVersion = this.versionsStore.getCached("shows");
+		const cachedIds = new Set(cached.map((entry) => entry.id));
 		const updated = await this.fetchUpdatedShows(base);
 		if (updated) {
 			await this.saveShows(updated);
 			this.shows = new Map(updated.data.map((show) => [show.id, show]));
 		}
-		console.log(`[ShowStore] loaded ${this.shows.size} shows into memory`);
+		logStoreStats({
+			name: "ShowStore",
+			remoteVersion: updated?.version ?? localVersion ?? 0,
+			localVersion,
+			entries: this.shows.size,
+			changes: updated
+				? {
+						added: [...this.shows.keys()].filter((id) => !cachedIds.has(id))
+							.length,
+						removed: [...cachedIds].filter((id) => !this.shows.has(id)).length,
+					}
+				: undefined,
+		});
 	}
 
 	get(id: number): Show | undefined {
@@ -78,10 +87,6 @@ export class ShowStore {
 		if (published === this.versionsStore.getCached("shows")) {
 			return undefined;
 		}
-		console.log(
-			`%c[ShowStore] Downloading shows for IndexedDB — revision ${published}`,
-			"background: #173b75; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 		const exported = await this.fetchShows(base);
 		if (exported.version !== published) {
 			throw new Error(
@@ -92,11 +97,6 @@ export class ShowStore {
 	}
 
 	async saveShows(exported: ShowsExport): Promise<void> {
-		const startedAt = Date.now();
-		console.log(
-			`%c[ShowStore] Saving ${exported.data.length} shows to IndexedDB — revision ${exported.version}`,
-			"background: #754600; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 		// TODO: investigate incremental upserts and deletions if mobile import timings justify them.
 		await this.database.transaction([
 			{ store: "shows", action: "clear" },
@@ -112,9 +112,5 @@ export class ShowStore {
 			},
 		]);
 		await this.versionsStore.refreshCached();
-		console.log(
-			`%c[ShowStore] Saved ${exported.data.length} shows to IndexedDB — revision ${exported.version} in ${Date.now() - startedAt}ms`,
-			"background: #14532d; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 	}
 }

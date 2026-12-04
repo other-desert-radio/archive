@@ -46,7 +46,6 @@ export class VersionsStore {
 		}
 		await this.refreshCached();
 		this.published = data;
-		console.log("[VersionsStore] published revisions loaded", data);
 	}
 
 	getPublished(name: DatasetName): number | undefined {
@@ -59,12 +58,7 @@ export class VersionsStore {
 
 	/** Reload after a dataset and its revision commit together; never persist the remote manifest here. */
 	async refreshCached(): Promise<void> {
-		console.log("[VersionsStore] reading committed revisions from IndexedDB");
 		const records = await this.metadata.getAll();
 		this.cached = new Map(records.map(({ key, revision }) => [key, revision]));
-		console.log(
-			"[VersionsStore] cached revisions loaded",
-			Object.fromEntries(this.cached),
-		);
 	}
 }

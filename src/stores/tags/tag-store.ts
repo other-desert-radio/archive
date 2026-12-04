@@ -4,6 +4,7 @@ import type {
 	TransactionOperation,
 } from "../../database/types";
 import type { Tag, TagMap } from "../../utils/fetch-tags";
+import { logStoreStats } from "../log-store-stats";
 import type { VersionsStore } from "../versions/versions-store";
 
 type TagsExport = {
@@ -26,19 +27,27 @@ export class TagStore {
 	async initialize(base = import.meta.env.BASE_URL): Promise<void> {
 		const cached = await this.tagObjectStore.getAll();
 		this.tags = new Map(cached.map((tag) => [tag.id, tag]));
-		console.log(
-			`[TagStore] cached revision: ${this.versionsStore.getCached("tags") ?? "none"}`,
-		);
-		console.log(
-			`[TagStore] tag data_version: ${this.versionsStore.getPublished("tags")}`,
-		);
 
+		const localVersion = this.versionsStore.getCached("tags");
+		const cachedIds = new Set(cached.map((entry) => entry.id));
 		const updated = await this.fetchUpdatedTags(base);
 		if (updated) {
 			await this.saveTags(updated);
 			this.tags = new Map(updated.data.map((tag) => [tag.id, tag]));
 		}
-		console.log(`[TagStore] loaded ${this.tags.size} tags into memory`);
+		logStoreStats({
+			name: "TagStore",
+			remoteVersion: updated?.version ?? localVersion ?? 0,
+			localVersion,
+			entries: this.tags.size,
+			changes: updated
+				? {
+						added: [...this.tags.keys()].filter((id) => !cachedIds.has(id))
+							.length,
+						removed: [...cachedIds].filter((id) => !this.tags.has(id)).length,
+					}
+				: undefined,
+		});
 	}
 
 	get(id: number): Tag | undefined {
@@ -75,10 +84,6 @@ export class TagStore {
 		if (published === this.versionsStore.getCached("tags")) {
 			return undefined;
 		}
-		console.log(
-			`%c[TagStore] Downloading tags for IndexedDB — revision ${published}`,
-			"background: #173b75; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 		const exported = await this.fetchTags(base);
 		if (exported.version !== published) {
 			throw new Error(
@@ -89,11 +94,6 @@ export class TagStore {
 	}
 
 	async saveTags(exported: TagsExport): Promise<void> {
-		const startedAt = Date.now();
-		console.log(
-			`%c[TagStore] Saving ${exported.data.length} tags to IndexedDB — revision ${exported.version}`,
-			"background: #754600; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 		await this.database.transaction([
 			{ store: "tags", action: "clear" },
 			...exported.data.map<TransactionOperation>((tag) => ({
@@ -108,9 +108,5 @@ export class TagStore {
 			},
 		]);
 		await this.versionsStore.refreshCached();
-		console.log(
-			`%c[TagStore] Saved ${exported.data.length} tags to IndexedDB — revision ${exported.version} in ${Date.now() - startedAt}ms`,
-			"background: #14532d; color: #fff; font-weight: bold; padding: 4px 8px;",
-		);
 	}
 }
