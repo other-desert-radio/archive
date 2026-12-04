@@ -9,7 +9,7 @@ const { tag } = Astro.props;
 ---
 
 <div
-  class="large-tag-header"
+  class="large-explore-header"
   style={{
     backgroundColor: tag.color,
     "--tag-title-length": Math.max(1, Array.from(tag.title).length),
@@ -19,7 +19,7 @@ const { tag } = Astro.props;
 </div>
 
 <style>
-  .large-tag-header {
+  .large-explore-header {
     width: fit-content;
     max-width: 100%;
     padding-block: var(--space-lg);
@@ -41,7 +41,7 @@ const { tag } = Astro.props;
   }
 
   @media (max-width: 600px) {
-    .large-tag-header {
+    .large-explore-header {
       width: 100%;
       max-width: none;
       padding-left: max(var(--page-gutter), env(safe-area-inset-left));

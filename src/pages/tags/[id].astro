@@ -1,7 +1,7 @@
 ---
 import { hydrateTags } from "../../utils/hydrate-tags";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import LargeTagHeader from "../../components/explore/LargeTagHeader.astro";
+import LargeExploreHeader from "../../components/explore/LargeExploreHeader.astro";
 import HorizontalScroll from "../../components/HorizontalScroll.astro";
 import DJExploreCard from "../../components/explore/DJExploreCard.astro";
 import { SquareShowCards } from "../../components/shows/SquareShowCard";
@@ -48,7 +48,7 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
   returning_page="explore"
   title={`${tag.title} | Other Desert Radio`}
 >
-  <LargeTagHeader tag={tag} />
+  <LargeExploreHeader tag={tag} />
 
   {
     djs.length > 0 && (
