@@ -166,6 +166,20 @@
 	background: white;
 }
 
+:global(body:not(:has([data-scroll-reveal][data-revealed])))
+	.search[data-stuck]
+	input {
+	box-shadow: 0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
+}
+
+:global(body:not(:has([data-scroll-reveal][data-revealed])))
+	.search[data-stuck]
+	input:focus {
+	box-shadow:
+		inset 0 0 0 1px black,
+		0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
+}
+
 :global(body:has([data-scroll-reveal])) .search .clear {
 	top: var(--space-xs);
 }
