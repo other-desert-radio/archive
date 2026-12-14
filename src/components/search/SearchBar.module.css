@@ -190,3 +190,9 @@
 		max-width: 100%;
 	}
 }
+
+:global([data-search-anchor]) {
+	display: block;
+	height: 0;
+	pointer-events: none;
+}

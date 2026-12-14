@@ -42,6 +42,7 @@ const returnHref = (() => {
   }
 })();
 
+const detailTitle = ["dj_page", "tag_page", "special_page"].includes(page.name);
 const overview = ["shows", "djs", "explore", "history"].includes(page.name);
 ---
 
@@ -49,6 +50,10 @@ const overview = ["shows", "djs", "explore", "history"].includes(page.name);
   <nav
     aria-label="Archive navigation"
     data-overview={overview ? "" : undefined}
+    data-detail-nav={detailTitle ? "" : undefined}
+    data-color-nav={page.name === "tag_page" || page.name === "special_page"
+      ? ""
+      : undefined}
     style={page.name === "tag_page" || page.name === "special_page"
       ? { backgroundColor: page.color }
       : undefined}
@@ -86,6 +91,7 @@ const overview = ["shows", "djs", "explore", "history"].includes(page.name);
         </div>
       )
     }
+    {detailTitle && <span data-detail-nav-title aria-hidden="true" />}
   </nav>
   <div class="miniplayer-slot" data-miniplayer-bar>
     <Miniplayer base={base} client:load transition:persist="miniplayer" />
@@ -163,6 +169,45 @@ const overview = ["shows", "djs", "explore", "history"].includes(page.name);
     link.setAttribute("aria-label", `Return to ${text}`);
   }
 
+  let stopObservingDetailTitle: (() => void) | undefined;
+  function initializeDetailTitle() {
+    stopObservingDetailTitle?.();
+    const nav = document.querySelector<HTMLElement>("[data-detail-nav]");
+    const title = nav?.querySelector<HTMLElement>("[data-detail-nav-title]");
+    const heading = document.querySelector<HTMLElement>("main h1");
+    if (!nav || !title || !heading) {
+      return;
+    }
+    title.textContent = heading.textContent;
+    let observer: IntersectionObserver | undefined;
+    const resize = new ResizeObserver(() => {
+      observer?.disconnect();
+      const height = nav.getBoundingClientRect().height;
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry) {
+            nav.toggleAttribute(
+              "data-title-visible",
+              entry.boundingClientRect.bottom <= height,
+            );
+          }
+        },
+        { rootMargin: `-${height}px 0px 0px 0px`, threshold: [0, 1] },
+      );
+      observer.observe(heading);
+    });
+    resize.observe(nav);
+    stopObservingDetailTitle = () => {
+      resize.disconnect();
+      observer?.disconnect();
+    };
+  }
+  initializeDetailTitle();
+  document.addEventListener("astro:page-load", initializeDetailTitle);
+  document.addEventListener("astro:before-swap", () =>
+    stopObservingDetailTitle?.(),
+  );
+
   updateTagReturn();
   document.addEventListener("astro:page-load", updateTagReturn);
 </script>
@@ -174,12 +219,49 @@ const overview = ["shows", "djs", "explore", "history"].includes(page.name);
     pointer-events: none;
   }
   nav {
-    min-height: calc(
-      max(var(--space-md), env(safe-area-inset-top)) +
-        max(2.75rem, var(--font-body) * 1.5 + var(--space-sm) * 2) +
-        var(--space-xs)
-    );
+    min-height: var(--detail-nav-height);
     color: black;
+  }
+  header:has([data-detail-nav]) {
+    height: var(--detail-nav-height);
+  }
+  nav[data-color-nav] {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+  }
+  nav[data-detail-nav] {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+  }
+  nav[data-detail-nav]:not([data-color-nav])[data-title-visible] {
+    background: white;
+  }
+  [data-detail-nav-title] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50%;
+    min-height: var(--detail-nav-height);
+    margin-inline: auto;
+    padding-block: var(--space-xs);
+    color: white;
+    font-size: clamp(1rem, 2vw, 1.75rem);
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+    visibility: hidden;
+  }
+  nav:not([data-color-nav]) [data-detail-nav-title] {
+    color: black;
+    font-weight: normal;
+  }
+  nav[data-color-nav] [data-detail-nav-title] {
+    font-style: italic;
+  }
+  [data-title-visible] [data-detail-nav-title] {
+    visibility: visible;
   }
   nav[data-overview] {
     min-height: 0;
@@ -213,6 +295,9 @@ const overview = ["shows", "djs", "explore", "history"].includes(page.name);
       height 180ms ease;
     width: 100%;
     height: 100%;
+  }
+  nav[data-color-nav] .back-menu::before {
+    background: transparent;
   }
   .back-controls {
     display: flex;

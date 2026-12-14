@@ -22,6 +22,11 @@
 	--border-primary: calc(var(--density-unit) * 0.1875);
 	--border-heavy: calc(var(--density-unit) * 0.375);
 	--miniplayer-background: #121212;
+	--detail-nav-height: calc(
+		max(var(--space-md), env(safe-area-inset-top)) +
+		max(2.75rem, var(--font-body) * 1.5 + var(--space-sm) * 2) +
+		var(--space-xs)
+	);
 	--nav-height: calc(var(--density-unit) * 4.4375);
 	--container-grid-padding-bottom: calc(var(--density-unit) * 7.5);
 	--dj-artwork-size: calc(var(--density-unit) * 12.5);

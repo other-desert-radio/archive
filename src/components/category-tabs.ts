@@ -12,6 +12,7 @@ export function setupCategoryTabsScrollBehavior(): void {
 		dispose?.();
 		const root = document.documentElement;
 		root.style.removeProperty("--revealed-tabs-height");
+		root.style.removeProperty("--search-mask-height");
 		const tabs = document.querySelector<HTMLElement>("[data-category-tabs]");
 		const strip = tabs?.querySelector<HTMLElement>(".tabs-strip");
 		if (!tabs || !strip) {
@@ -22,7 +23,6 @@ export function setupCategoryTabsScrollBehavior(): void {
 		let revealed = false;
 		let frame = 0;
 		let threshold = 0;
-		let searchThreshold: number | undefined;
 		const update = () => {
 			frame = 0;
 			const y = Math.max(0, window.scrollY);
@@ -35,12 +35,20 @@ export function setupCategoryTabsScrollBehavior(): void {
 			const search = document.querySelector<HTMLElement>(
 				"[data-archive-search]",
 			);
-			if (search && searchThreshold === undefined) {
-				searchThreshold = search.getBoundingClientRect().top + y;
-			}
+			const anchor = document.querySelector<HTMLElement>(
+				"[data-search-anchor]",
+			);
+			const searchThreshold = anchor
+				? anchor.getBoundingClientRect().top + y
+				: undefined;
 			search?.toggleAttribute(
 				"data-stuck",
-				searchThreshold !== undefined && y > searchThreshold,
+				searchThreshold !== undefined && y > searchThreshold + 1,
+			);
+
+			root.style.setProperty(
+				"--search-mask-height",
+				`${search?.hasAttribute("data-stuck") ? search.offsetHeight : 0}px`,
 			);
 			if (!floating || distance >= 8) {
 				revealed = false;
@@ -48,6 +56,10 @@ export function setupCategoryTabsScrollBehavior(): void {
 				revealed = true;
 			}
 			const focused = strip.contains(document.activeElement);
+			tabs.toggleAttribute(
+				"data-animated",
+				floating && (tabs.hasAttribute("data-animated") || revealed || focused),
+			);
 			tabs.toggleAttribute("data-floating", floating);
 			tabs.toggleAttribute("data-revealed", revealed || focused);
 			strip.inert = floating && !revealed && !focused;

@@ -57,7 +57,7 @@ const { active } = Astro.props;
     pointer-events: auto;
   }
   .tabs-strip {
-    padding-top: var(--space-sm);
+    padding-top: max(var(--space-sm), env(safe-area-inset-top));
     padding-bottom: var(--space-xs);
     color: black;
   }
@@ -92,28 +92,15 @@ const { active } = Astro.props;
   .category-tabs[data-floating] .tabs-strip {
     position: fixed;
     inset: 0 0 auto;
-    padding-top: max(var(--space-md), env(safe-area-inset-top));
     isolation: isolate;
     overflow: hidden;
     transform: translateY(-100%);
+    visibility: hidden;
+  }
+  .category-tabs[data-floating][data-animated] .tabs-strip {
     transition:
       transform 180ms ease,
       visibility 0s 180ms;
-    visibility: hidden;
-  }
-  /* Match the fixed page canvas while covering cards scrolling behind the tabs. */
-  .category-tabs[data-floating] .tabs-strip::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100lvh;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--site-background-color) var(--site-background-image)
-      center / cover no-repeat;
   }
   .category-tabs[data-floating][data-revealed] .tabs-strip {
     transform: translateY(0);
@@ -121,7 +108,7 @@ const { active } = Astro.props;
     transition-delay: 0s;
   }
   @media (prefers-reduced-motion: reduce) {
-    .category-tabs[data-floating] .tabs-strip {
+    .category-tabs[data-floating][data-animated] .tabs-strip {
       transition: none;
     }
   }

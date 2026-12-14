@@ -41,7 +41,7 @@
 }
 
 :root[data-background="explore"] {
-	--site-background-color: var(--site-background-color);
+	--site-background-color: rgb(205, 194, 187);
 	--site-background-image: url("/backgrounds/background-explore.webp");
 }
 
@@ -51,7 +51,7 @@
 	}
 
 	:root[data-background="explore"] {
-		--site-background-color: var(--site-background-color);
+		--site-background-color: rgb(205, 194, 187);
 		--site-background-image: url("/backgrounds/background-explore-vertical.webp");
 	}
 }
@@ -148,5 +148,41 @@ button {
 
 	button:hover:not(:disabled) .close-icon {
 		stroke-width: 2.5;
+	}
+}
+
+/* Keep one stationary canvas behind the upward navigation reveal. */
+body:has([data-category-tabs]) main::before {
+	content: "";
+	position: fixed;
+	inset: 0 0 auto;
+	height: 100vh;
+	z-index: 40;
+	pointer-events: none;
+	background:
+		var(--site-background-color) var(--site-background-image) center / cover
+		no-repeat;
+	clip-path: inset(0 0 100%);
+	transition: clip-path 180ms ease;
+}
+body:has([data-category-tabs][data-floating][data-revealed]) main::before {
+	clip-path: inset(
+		0 0
+			calc(
+				100% -
+				var(--revealed-tabs-height, 0px) -
+				var(--search-mask-height, 0px) -
+				env(safe-area-inset-top, 0px)
+			)
+	);
+}
+@media (prefers-reduced-motion: reduce) {
+	body:has([data-category-tabs]) main::before {
+		transition: none;
+	}
+}
+@supports (height: 100lvh) {
+	body:has([data-category-tabs]) main::before {
+		height: 100lvh;
 	}
 }

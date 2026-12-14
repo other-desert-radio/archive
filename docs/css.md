@@ -61,13 +61,23 @@ tags, at 320px, 332px, 750px, 1440px, and wide desktop widths.
 Category tabs use large fluid lettering and fit all four destinations on one row.
 The active destination uses bold without an underline. Tabs scroll away naturally;
 after 8px upward movement they return above the sticky root-page search.
-Their backdrop repeats the fixed page image at viewport size, clipped to the bar,
-so the image remains visible while scrolling cards are masked.
+One stationary backdrop repeats the fixed page image at viewport size; the moving
+tab strip stays transparent to avoid shifting the image during reveals. The mask extends
+across the viewport through the pinned search and its padding, including Explore,
+so scrolling cards stay hidden behind both controls during the upward reveal.
+Scrolling down removes that mask; only the search field stays white. Search uses a
+flow marker to detect sticking, and the first typed change after focus returns
+to the page top; focusing alone preserves scrolling.
 An 8px downward movement hides them again. Direction changes reset the accumulated
 movement. Transforms animate over 180ms without changing document geometry;
 reduced motion disables transitions. Detail pages use a floating contextual return
 link with a visited-route menu, opened by hover, keyboard focus, or a first touch tap. A second touch tap
 follows the contextual return link. Its floating black box expands around the route list with the admin sidebar’s 180ms easing.
+Tag and special details keep a full-width colored navigation bar fixed at the top;
+the large title below remains a content-sized box. DJ and Explore detail titles
+appear centered in the nav after their large headings scroll away. Tag titles
+stay italic; DJ nav titles use regular weight. Fixed detail navs reserve their
+height so initial headings clear the floating return control.
 
 Navigation items wrap naturally when
 their combined widths exceed the available space. Keep the return link together, and

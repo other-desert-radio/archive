@@ -33,7 +33,10 @@ try {
   assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true, `${width}px has no overflow`);
   assert.equal(await evaluate("getComputedStyle(document.querySelector('[aria-current=page]')).textDecorationLine"), "none");
  }
+ const reservedHeight = await evaluate("document.querySelector('[data-category-tabs]').getBoundingClientRect().height");
  await scroll(600);
+ assert.equal(await evaluate("document.querySelector('[data-category-tabs]').getBoundingClientRect().height"), reservedHeight, "initial pinning preserves layout height");
+ assert.equal(await evaluate("document.querySelector('.tabs-strip').getAnimations().length"), 0, "initial downward scroll does not animate a floating strip");
  assert.equal(await evaluate("document.querySelector('[data-category-tabs]').hasAttribute('data-revealed')"), false);
  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-archive-search]')).position"), "sticky");
  await scroll(596);
@@ -50,6 +53,8 @@ try {
  await scroll(600);
  assert.equal(await evaluate("document.querySelector('[data-category-tabs]').hasAttribute('data-revealed')"), false);
  await browser("focus", "main input[type=search]");
+ assert.ok(await evaluate("scrollY > 0"), "focus alone does not reset scrolling");
+ await browser("fill", "main input[type=search]", "a");
  await browser("wait", "--fn", "scrollY === 0 && !document.querySelector('[data-category-tabs]').hasAttribute('data-floating')");
  assert.equal(await evaluate("document.activeElement === document.querySelector('main input[type=search]')"), true);
  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-archive-search]')).backgroundColor"), "rgba(0, 0, 0, 0)");
