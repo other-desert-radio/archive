@@ -38,7 +38,6 @@ export function setupCategoryTabsScrollBehavior(): void {
 				distance = scrollDirectionDistance(distance, delta);
 			}
 			lastY = y;
-			const floating = y >= threshold;
 			const search = document.querySelector<HTMLElement>(
 				"[data-archive-search]",
 			);
@@ -48,11 +47,23 @@ export function setupCategoryTabsScrollBehavior(): void {
 			const searchThreshold = anchor
 				? anchor.getBoundingClientRect().top + y
 				: undefined;
+			const focused =
+				strip.contains(document.activeElement) ||
+				(window.matchMedia("(max-width: 600px)").matches &&
+					!!search?.contains(document.activeElement));
+			const returning =
+				y < threshold &&
+				tabs.hasAttribute("data-floating") &&
+				(revealed || focused);
+			const floating =
+				y >= threshold || (returning && y > threshold - strip.offsetHeight);
+			// Hand the revealed strip back to flow when its natural top reaches the viewport.
+			tabs.toggleAttribute("data-docking", y < threshold);
 			search?.toggleAttribute(
 				"data-stuck",
-				searchThreshold !== undefined && y > searchThreshold + 1,
+				(floating && (revealed || focused)) ||
+					(searchThreshold !== undefined && y > searchThreshold + 1),
 			);
-
 			root.style.setProperty(
 				"--search-mask-height",
 				`${search?.hasAttribute("data-stuck") ? search.offsetHeight : 0}px`,
@@ -62,10 +73,6 @@ export function setupCategoryTabsScrollBehavior(): void {
 			} else if (distance <= -8) {
 				revealed = true;
 			}
-			const focused =
-				strip.contains(document.activeElement) ||
-				(window.matchMedia("(max-width: 600px)").matches &&
-					!!search?.contains(document.activeElement));
 			tabs.toggleAttribute(
 				"data-animated",
 				floating && (tabs.hasAttribute("data-animated") || revealed || focused),
@@ -76,6 +83,12 @@ export function setupCategoryTabsScrollBehavior(): void {
 			root.style.setProperty(
 				"--revealed-tabs-height",
 				floating && (revealed || focused) ? `${strip.offsetHeight}px` : "0px",
+			);
+			search?.style.setProperty(
+				"--search-reveal-offset",
+				floating && (revealed || focused)
+					? `${Math.max(0, strip.offsetHeight - Math.max(0, (searchThreshold ?? threshold) - y))}px`
+					: "0px",
 			);
 		};
 		function schedule() {

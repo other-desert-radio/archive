@@ -153,6 +153,9 @@ const { active } = Astro.props;
     visibility: visible;
     transition-delay: 0s;
   }
+  .category-tabs[data-docking] .tabs-strip {
+    transition: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     .category-tabs[data-floating][data-animated] .tabs-strip {
       transition: none;

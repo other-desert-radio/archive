@@ -59,6 +59,35 @@ try {
  await browser("open", new URL("djs", server.url).href);
  await browser("wait", "--fn", "!!document.querySelector('[data-archive-search]') && !document.querySelector('main astro-island[ssr]') && !document.querySelector('main [role=status]')");
  await browser("set", "viewport", "390", "844");
+ await evaluate("document.activeElement?.blur(); window.scrollTo(0, 600); true");
+ await browser("wait", "[data-category-tabs][data-floating]");
+ await evaluate("window.scrollTo(0, 580); true");
+ await browser("wait", "[data-category-tabs][data-revealed]");
+ await browser("wait", "--fn", "document.querySelector('[data-archive-search]').getAnimations().length === 0");
+ const geometry = await evaluate(`(() => {
+  const tabs = document.querySelector('[data-category-tabs]');
+  return { height: tabs.offsetHeight, bottom: tabs.getBoundingClientRect().bottom + scrollY,
+   searchAnchor: document.querySelector('[data-search-anchor]').getBoundingClientRect().top + scrollY };
+ })()`);
+ for (const y of [geometry.bottom + 1, geometry.bottom - 1, geometry.bottom - geometry.height / 2, geometry.bottom - geometry.height, geometry.bottom - geometry.height - 1, 0]) {
+  await evaluate(`window.scrollTo(0, ${y}); true`);
+  await evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))");
+  const position = await evaluate(`(() => {
+   const search = document.querySelector('[data-archive-search]');
+   return { y:scrollY, top:search.getBoundingClientRect().top,
+    animations:search.getAnimations().length,
+    background:getComputedStyle(search.querySelector('input')).backgroundColor,
+    maskAnimations:document.querySelector('main').getAnimations().length };
+  })()`);
+  const expected = Math.max(geometry.height, geometry.searchAnchor - position.y);
+  assert.ok(Math.abs(position.top - expected) <= 2, JSON.stringify({position, expected, geometry}));
+  if (y < geometry.bottom) {
+   assert.equal(position.animations, 0, "search handoff follows scroll without trailing animation");
+   assert.equal(position.maskAnimations, 0, "background does not wipe during handoff");
+  }
+  if (y === 0) assert.equal(position.background, "rgba(0, 0, 0, 0)", "resting search is transparent");
+ }
+ console.log("Return-to-top handoff preserves search position without trailing animations.");
  await evaluate("document.activeElement?.blur(); window.scrollTo(0, document.documentElement.scrollHeight); true");
  await browser("wait", "--fn", "document.querySelector('[data-category-tabs]').hasAttribute('data-floating') && !document.querySelector('[data-category-tabs]').hasAttribute('data-revealed')");
  await evaluate(`(async () => {

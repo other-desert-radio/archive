@@ -68,7 +68,8 @@ touch input does not. Mobile overscroll beyond the page edges is ignored. A stat
 background masks content behind the reveal. Tab height is reserved in flow and
 measured on resize; search retains its flow height when floating. Safe-area insets
 apply to both. Hidden tabs are inert, and reduced motion disables the 240ms
-transitions. At 600px and below, tapping the floating search input focuses it
+transitions. Returning to the top hands revealed tabs back to normal flow and
+removes the search offset without a trailing animation or background wipe. At 600px and below, tapping the floating search input focuses it
 and reveals the tabs without scrolling the page. Search and tabs stay pinned
 while search has focus; after blur, normal directional hiding resumes. Astro navigation rebinds the controller and clears reveal offsets.
 Navigation items wrap naturally when
