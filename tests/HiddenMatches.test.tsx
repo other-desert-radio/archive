@@ -67,7 +67,7 @@ test("shows surface the first track entry once and preserve matching description
 	assert.doesNotMatch(cleared, /data-hidden-matches/);
 });
 
-test("DJ cards surface show titles, socials and tags beyond the displayed limit", () => {
+test("DJ cards hide tag chips and surface matching tags in search", () => {
 	const dj = {
 		id: 1,
 		title: "Test DJ",
@@ -88,7 +88,7 @@ test("DJ cards surface show titles, socials and tags beyond the displayed limit"
 		),
 	)[0]?.matches;
 	const html = renderToStaticMarkup(
-		<DJCard base="" dj={dj} tags={tags} matches={matches} />,
+		<DJCard showCount={0} base="" dj={dj} matches={matches} />,
 	);
 	assert.match(
 		html,
@@ -104,7 +104,10 @@ test("DJ cards surface show titles, socials and tags beyond the displayed limit"
 		djSearchFields(item, tags, [], []),
 	)[0]?.matches;
 	const visible = renderToStaticMarkup(
-		<DJCard base="" dj={dj} tags={tags} matches={visibleTagMatches} />,
+		<DJCard showCount={0} base="" dj={dj} matches={visibleTagMatches} />,
 	);
-	assert.doesNotMatch(visible, /data-hidden-matches/);
+	assert.match(visible, /<strong>Tag<\/strong>/);
+	assert.doesNotMatch(visible, /class="tag|href="[^"]*\/tags\//);
+	const idle = renderToStaticMarkup(<DJCard showCount={0} base="" dj={dj} />);
+	assert.doesNotMatch(idle, /Tag 1|data-hidden-matches|\/tags\//);
 });
