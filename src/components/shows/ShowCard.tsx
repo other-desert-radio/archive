@@ -4,21 +4,27 @@ import type { PlaylistSave } from "../../stores/playlists/types";
 import { formatDate } from "../../utils/format-date";
 import { getBasePath } from "../../utils/get-base-path";
 import { SaveToPlaylistButton } from "../playlists/SaveToPlaylist";
+import HighlightedText from "../search/HighlightedText";
+import type { SearchMatch } from "../search/matchSearch";
 import TagContainer from "../TagContainer";
 import styles from "./ShowCard.module.css";
 import SquareShowCard from "./SquareShowCard";
+import type { showSearchFields } from "./utils/show-search-fields";
+
+type ShowMatches = SearchMatch<ReturnType<typeof showSearchFields>[number]>[];
 
 type Props = {
 	show: Show;
 	tags: TagMap;
 	playlistSaves: readonly PlaylistSave[];
+	matches?: ShowMatches | undefined;
 	record?: Pick<PlaybackRecord, "positionInSeconds" | "inProgress"> | undefined;
 };
 
 /**
  * Renders the compact DJ links associated with a show.
  */
-const renderDJs = (djs: Show["djs"], base: string) =>
+const renderDJs = (djs: Show["djs"], base: string, matches: ShowMatches) =>
 	djs.map((dj) => (
 		<a
 			key={dj.id}
@@ -26,14 +32,29 @@ const renderDJs = (djs: Show["djs"], base: string) =>
 			className={styles["dj-container"]}
 			aria-label={`View ${dj.title}`}
 		>
-			<span className={styles["dj-name-title"]}>{dj.title}</span>
+			<span className={styles["dj-name-title"]}>
+				<HighlightedText
+					text={dj.title}
+					ranges={
+						matches.find(
+							(match) => match.field === "djName" && match.text === dj.title,
+						)?.ranges
+					}
+				/>
+			</span>
 		</a>
 	));
 
 /**
  * Renders one archive show with its date, tags, and associated DJs.
  */
-export default function ShowCard({ show, tags, record, playlistSaves }: Props) {
+export default function ShowCard({
+	show,
+	tags,
+	record,
+	playlistSaves,
+	matches = [],
+}: Props) {
 	const detailBase = getBasePath();
 
 	return (
@@ -47,15 +68,25 @@ export default function ShowCard({ show, tags, record, playlistSaves }: Props) {
 					className={styles["show-title"]}
 					aria-label={`View ${show.title}`}
 				>
-					{show.title}
+					<HighlightedText
+						text={show.title}
+						ranges={matches.find((match) => match.field === "title")?.ranges}
+					/>
 				</a>
 				<time className={styles["show-date"]} dateTime={show.date}>
 					{formatDate(show.date)}
 				</time>
 				{show.tagIds.length > 0 && (
-					<TagContainer tagIds={show.tagIds} tags={tags} size="large" />
+					<TagContainer
+						tagIds={show.tagIds}
+						tags={tags}
+						size="large"
+						matchingTagIds={matches.flatMap((match) =>
+							"tagId" in match ? [match.tagId] : [],
+						)}
+					/>
 				)}
-				{renderDJs(show.djs, detailBase)}
+				{renderDJs(show.djs, detailBase, matches)}
 				{playlistSaves.length > 0 && (
 					<SaveToPlaylistButton
 						showId={show.id}

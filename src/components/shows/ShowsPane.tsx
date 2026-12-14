@@ -236,10 +236,11 @@ export default function ShowsPane({
 			<SearchBar historyCategory="shows" value={query} onChange={changeQuery} />
 			{!loading && !failed && resultCount === 0 && <p>No shows found.</p>}
 			<div className={styles["show-container-grid"]}>
-				{visible.map(({ item: show }) => (
+				{visible.map(({ item: show, matches }) => (
 					<ShowCard
 						key={show.id}
 						show={show}
+						matches={matches}
 						tags={visibleTags}
 						playlistSaves={
 							playlistSavesByShowId.get(show.id) ?? emptyPlaylistSaves
