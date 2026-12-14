@@ -2,6 +2,53 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { filterSearch } from "../src/components/search/filterSearch";
 import { matchSearch } from "../src/components/search/matchSearch";
+import { showSearchFields } from "../src/components/shows/utils/show-search-fields";
+
+test("show search distinguishes billed DJs from artists and keeps track context", () => {
+	const show = {
+		id: 1,
+		title: "Night Drive",
+		date: "2026-12-01T00:00:00Z",
+		duration: 100,
+		image_small: "small.jpg",
+		image_large: "large.jpg",
+		djs: [{ id: 1, title: "DJ Desert" }],
+		tagIds: [1],
+		url: "https://example.com/show",
+	};
+	const tags = new Map([[1, { id: 1, title: "Ambient", color: "#fff" }]]);
+	const detail = {
+		id: 1,
+		tracklist: [
+			{ artist: "Harold Budd", song: "The Pearl" },
+			{ chapter: "Intro" },
+		],
+	};
+	const search = (query: string) =>
+		matchSearch([show], query, (item) =>
+			showSearchFields(item, tags, detail, "Late night broadcast"),
+		)[0]?.matches;
+	assert.deepEqual(
+		search("DJ Desert")?.map(({ field }) => field),
+		["djName"],
+	);
+	assert.deepEqual(
+		search("Harold")?.map(({ field }) => field),
+		["tracklist", "trackArtist"],
+	);
+	assert.deepEqual(search("pearl")?.[0], {
+		field: "tracklist",
+		text: "Harold Budd — The Pearl",
+		entryIndex: 0,
+		entryText: "Harold Budd — The Pearl",
+		ranges: [{ start: 18, end: 23 }],
+	});
+	assert.equal(search("intro")?.[0]?.field, "tracklist");
+	assert.equal(search("2026-12-01")?.[0]?.field, "isoDate");
+	assert.equal(search("December 1")?.[0]?.field, "date");
+	assert.equal(search("ambient")?.[0]?.field, "tagName");
+	assert.equal(search("broadcast")?.[0]?.field, "description");
+});
 
 test("field search preserves original text and literal match ranges", () => {
 	const items = ["İ + Jazz + JAZZ", "Jazz"];

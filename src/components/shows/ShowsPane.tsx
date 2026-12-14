@@ -9,18 +9,19 @@ import {
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { useInitialization } from "../../hooks/useInitialization";
-import type { Show, TagMap } from "../../patterns";
+import type { Show, ShowDetail, TagMap } from "../../patterns";
 import { useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistSave } from "../../stores/playlists/types";
 import LoadingState from "../LoadingState";
 import { usePlaylists } from "../playlists/usePlaylists";
-import { filterSearch } from "../search/filterSearch";
+import { matchSearch } from "../search/matchSearch";
 import SearchBar from "../search/SearchBar";
 import { useSearchQuery } from "../search/useSearchQuery";
 import ShowCard from "./ShowCard";
 import styles from "./ShowsPane.module.css";
 import { getPlaylistSavesByShowId } from "./utils/getPlaylistSavesByShowId";
+import { showSearchFields } from "./utils/show-search-fields";
 
 type Props = {
 	shows: Show[];
@@ -40,6 +41,7 @@ type Props = {
 const visits = new Map<number, Props>();
 const emptyRecords: readonly PlaybackRecord[] = [];
 const emptyPlaylistSaves: readonly PlaylistSave[] = [];
+const emptyDetails: ReadonlyMap<number, ShowDetail> = new Map();
 
 if (typeof document !== "undefined") {
 	document.addEventListener("astro:before-swap", (event) => {
@@ -103,17 +105,68 @@ export default function ShowsPane({
 	const [visibleTags, setVisibleTags] = useState(tags);
 	const [offset, setOffset] = useState(initialOffset);
 	const { status, retry: retryLoading } = useInitialization(stores);
+	const details = useSyncExternalStore(
+		stores.showDetailStore.subscribe,
+		stores.showDetailStore.getSnapshot,
+		() => emptyDetails,
+	);
+	const descriptions = useMemo(() => {
+		// Cache searchable plain text by show ID until the details snapshot changes.
+		const text = new Map<number, string>();
+		// Server rendering has no DOMParser; descriptions become searchable after hydration.
+		if (typeof DOMParser === "undefined") return text;
+		const parser = new DOMParser();
+		for (const [id, detail] of details) {
+			if (detail.description) {
+				// Parsing decodes HTML entities and exposes the description's text nodes.
+				const document = parser.parseFromString(
+					detail.description,
+					"text/html",
+				);
+				// Exclude embedded code and CSS from the searchable text.
+				document.querySelectorAll("script, style").forEach((node) => {
+					node.remove();
+				});
+				// Preserve word boundaries between paragraphs and line breaks.
+				document.querySelectorAll("br, p, div, li").forEach((node) => {
+					node.append(document.createTextNode(" "));
+				});
+				// Collapse HTML formatting whitespace into readable text for matching and snippets.
+				text.set(
+					id,
+					(document.body.textContent ?? "").replace(/\s+/g, " ").trim(),
+				);
+			}
+		}
+		return text;
+	}, [details]);
 
 	const matchingShows = useMemo(() => {
 		if (status !== "ready") {
-			return query === (initialQuery ?? "") ? shows : [];
+			return query === (initialQuery ?? "")
+				? shows.map((item) => ({ item, matches: [] }))
+				: [];
 		}
 		const allShows = stores.showStore.getPage(showIds, 0, showIds.length);
 
-		return filterSearch(allShows, query, (show) => {
-			return `${show.title} ${show.djs.map((dj) => dj.title)} ${show.date}`;
-		});
-	}, [stores, showIds, query, status, initialQuery, shows]);
+		return matchSearch(allShows, query, (show) =>
+			showSearchFields(
+				show,
+				stores.tagStore.getMap(),
+				details.get(show.id),
+				descriptions.get(show.id),
+			),
+		);
+	}, [
+		stores,
+		showIds,
+		query,
+		status,
+		initialQuery,
+		shows,
+		details,
+		descriptions,
+	]);
 
 	const searching = query.trim().length > 0;
 	const visible = matchingShows.slice(0, offset);
@@ -135,7 +188,7 @@ export default function ShowsPane({
 		const saveVisit = () => {
 			visits.set(entry, {
 				showIds,
-				shows: visible,
+				shows: visible.map(({ item }) => item),
 				tags: visibleTags,
 				initialOffset: offset,
 				initialQuery: query,
@@ -183,7 +236,7 @@ export default function ShowsPane({
 			<SearchBar historyCategory="shows" value={query} onChange={changeQuery} />
 			{!loading && !failed && resultCount === 0 && <p>No shows found.</p>}
 			<div className={styles["show-container-grid"]}>
-				{visible.map((show) => (
+				{visible.map(({ item: show }) => (
 					<ShowCard
 						key={show.id}
 						show={show}
