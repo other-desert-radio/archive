@@ -31,6 +31,8 @@ export default function DJsPane({
 	const detailBase = getBasePath(base);
 
 	const fieldsByDJ = useMemo(() => {
+		// Prepare fields once per catalog change so typing only runs the matcher.
+		// Index episode titles by each billed DJ, including shows with multiple DJs.
 		const titles = new Map<number, string[]>();
 		for (const show of shows) {
 			for (const { id } of show.djs) {
@@ -42,21 +44,26 @@ export default function DJsPane({
 		return new Map(
 			djs.map((dj) => {
 				const socials: string[] = [];
+				// DOMParser is available after browser hydration; SSR skips social HTML.
 				if (dj.socials && typeof DOMParser !== "undefined") {
-					// Search readable social text and destinations while excluding HTML markup.
+					// Parse HTML to decode entities and extract readable social text.
 					const document = new DOMParser().parseFromString(
 						dj.socials,
 						"text/html",
 					);
+					// Exclude embedded code and CSS from searchable text.
 					document.querySelectorAll("script, style").forEach((node) => {
 						node.remove();
 					});
+					// Keep words separated across paragraphs, list items, and line breaks.
 					document.querySelectorAll("br, p, div, li").forEach((node) => {
 						node.append(document.createTextNode(" "));
 					});
+					// Normalize formatting whitespace for matching and later snippets.
 					socials.push(
 						(document.body.textContent ?? "").replace(/\s+/g, " ").trim(),
 					);
+					// A link destination can match even when its label omits the URL.
 					document.querySelectorAll("a[href]").forEach((node) => {
 						socials.push(node.getAttribute("href") ?? "");
 					});
@@ -68,6 +75,7 @@ export default function DJsPane({
 			}),
 		);
 	}, [djs, tags, shows]);
+	// Reuse prepared fields and retain match evidence for the later card UI.
 	const matchingDJs = useMemo(
 		() => matchSearch(djs, query, (dj) => fieldsByDJ.get(dj.id) ?? []),
 		[djs, query, fieldsByDJ],
