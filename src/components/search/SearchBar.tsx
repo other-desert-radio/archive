@@ -195,6 +195,8 @@ export default function SearchBar({
 					id={popupId}
 					aria-label="Previous searches"
 					className={styles["history"]}
+					// Mobile buttons can blur the input without receiving focus, closing the list before click.
+					onPointerDown={(event) => event.preventDefault()}
 				>
 					{entries.map((entry) => (
 						<li key={entry.query} className={styles["entry"]}>
