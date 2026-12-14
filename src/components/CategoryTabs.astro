@@ -8,7 +8,11 @@ type Props = {
 const { active } = Astro.props;
 ---
 
-<div class="category-tabs" data-category-tabs data-scroll-reveal>
+<div
+  class:list={["category-tabs", { "explore-tabs": active === "explore" }]}
+  data-category-tabs
+  data-scroll-reveal
+>
   <div class="tabs-strip" data-scroll-reveal-strip>
     <nav class="tabs-inset" aria-label="Archive categories">
       <div class="tabs">
@@ -103,5 +107,13 @@ const { active } = Astro.props;
   a[aria-current="page"] {
     font-weight: bold;
     text-decoration-thickness: var(--border-heavy);
+  }
+
+  a:not([aria-current="page"]) {
+    color: #444;
+  }
+
+  .explore-tabs a:not([aria-current="page"]) {
+    color: black;
   }
 </style>
