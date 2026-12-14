@@ -30,8 +30,7 @@ export default function DJsPane({
 	const [query, setQuery] = useSearchQuery("djs", initialQuery);
 	const detailBase = getBasePath(base);
 
-	const fieldsByDJ = useMemo(() => {
-		// Prepare fields once per catalog change so typing only runs the matcher.
+	const titlesByDJ = useMemo(() => {
 		// Index episode titles by each billed DJ, including shows with multiple DJs.
 		const titles = new Map<number, string[]>();
 		for (const show of shows) {
@@ -41,6 +40,10 @@ export default function DJsPane({
 				titles.set(id, entries);
 			}
 		}
+		return titles;
+	}, [shows]);
+
+	const fieldsByDJ = useMemo(() => {
 		return new Map(
 			djs.map((dj) => {
 				const socials: string[] = [];
@@ -70,11 +73,11 @@ export default function DJsPane({
 				}
 				return [
 					dj.id,
-					djSearchFields(dj, tags, titles.get(dj.id) ?? [], socials),
+					djSearchFields(dj, tags, titlesByDJ.get(dj.id) ?? [], socials),
 				];
 			}),
 		);
-	}, [djs, tags, shows]);
+	}, [djs, tags, titlesByDJ]);
 	// Reuse prepared fields and retain match evidence for the later card UI.
 	const matchingDJs = useMemo(
 		() => matchSearch(djs, query, (dj) => fieldsByDJ.get(dj.id) ?? []),
@@ -91,8 +94,8 @@ export default function DJsPane({
 						key={dj.id}
 						base={detailBase}
 						dj={dj}
-						tags={tags}
 						matches={matches}
+						showCount={titlesByDJ.get(dj.id)?.length ?? 0}
 					/>
 				))}
 			</div>

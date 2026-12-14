@@ -86,10 +86,10 @@ test("renders base-aware links for supplied DJs", () => {
 	assert.doesNotMatch(markup, /\/archive\/\//);
 	assert.match(markup, />DJ AKĀSHA</);
 	assert.match(markup, />DJ Emocean</);
-	assert.match(markup, />Ambient</);
+	assert.doesNotMatch(markup, />Ambient<|\/tags\//);
 });
 
-test("logs an error and skips a missing tag", () => {
+test("renders without errors when tags are missing", () => {
 	const originalError = console.error;
 	const errors: string[] = [];
 	console.error = (message: string) => errors.push(message);
@@ -100,8 +100,50 @@ test("logs an error and skips a missing tag", () => {
 		);
 
 		assert.doesNotMatch(markup, />Ambient</);
-		assert.deepEqual(errors, ["Tag 1 does not exist."]);
+		assert.deepEqual(errors, []);
 	} finally {
 		console.error = originalError;
 	}
+});
+
+test("renders the profile show name beneath the DJ title in italics", () => {
+	const markup = renderToStaticMarkup(
+		<DJsPane
+			shows={[]}
+			base=""
+			djs={[
+				{
+					...{ id: 1, title: "Test DJ", tagIds: [] },
+					showTitle: "Desert <Sounds>",
+				},
+			]}
+			tags={tags}
+		/>,
+	);
+	assert.match(markup, /<\/h2><p[^>]*><em>Desert &lt;Sounds&gt;<\/em><\/p>/);
+	const withoutShow = renderToStaticMarkup(
+		<DJsPane shows={[]} base="" djs={djs} tags={tags} />,
+	);
+	assert.doesNotMatch(withoutShow, /<em>/);
+});
+
+test("counts billed shows and unique tags, including shared shows and zero counts", () => {
+	const markup = renderToStaticMarkup(
+		<DJsPane
+			base=""
+			tags={tags}
+			djs={[
+				{ id: 1, title: "First", tagIds: [1, 1, 2] },
+				{ id: 2, title: "Second", tagIds: [1] },
+				{ id: 3, title: "Third", tagIds: [] },
+			]}
+			shows={[
+				{ title: "Shared", djs: [{ id: 1 }, { id: 2 }] },
+				{ title: "Solo", djs: [{ id: 1 }] },
+			]}
+		/>,
+	);
+	assert.match(markup, />2 shows<br\/>2 tags<\/p>/);
+	assert.match(markup, />1 show<br\/>1 tag<\/p>/);
+	assert.match(markup, />0 shows<br\/>0 tags<\/p>/);
 });

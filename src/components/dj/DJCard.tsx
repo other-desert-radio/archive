@@ -1,23 +1,22 @@
-import type { DJ, TagMap } from "../../patterns";
+import type { DJ, HydratedDJ } from "../../patterns";
 import HiddenMatches from "../search/HiddenMatches";
 import searchStyles from "../search/HiddenMatches.module.css";
 import HighlightedText from "../search/HighlightedText";
 import type { SearchMatch } from "../search/matchSearch";
-import TagContainer from "../TagContainer";
 import styles from "./DJCard.module.css";
 import type { djSearchFields } from "./dj-search-fields";
 
 type Props = {
-	dj: DJ;
+	dj: DJ & Pick<HydratedDJ, "showTitle">;
 	base: string;
-	tags: TagMap;
+	showCount: number;
 	matches?:
 		| SearchMatch<ReturnType<typeof djSearchFields>[number]>[]
 		| undefined;
 };
 
-export default function DJCard({ dj, base, tags, matches = [] }: Props) {
-	const tagSlice = dj.tagIds.slice(0, 8);
+export default function DJCard({ dj, base, showCount, matches = [] }: Props) {
+	const tagCount = new Set(dj.tagIds).size;
 
 	return (
 		<div className={searchStyles["result"]}>
@@ -47,14 +46,16 @@ export default function DJCard({ dj, base, tags, matches = [] }: Props) {
 							/>
 						</a>
 					</h2>
-					<TagContainer
-						tagIds={tagSlice}
-						tags={tags}
-						size="normal"
-						matchingTagIds={matches.flatMap((match) =>
-							"tagId" in match ? [match.tagId] : [],
-						)}
-					/>
+					{dj.showTitle && (
+						<p className={styles["show-title"]} title={dj.showTitle}>
+							<em>{dj.showTitle}</em>
+						</p>
+					)}
+					<p className={styles["counts"]}>
+						{showCount} {showCount === 1 ? "show" : "shows"}
+						<br />
+						{tagCount} {tagCount === 1 ? "tag" : "tags"}
+					</p>
 				</div>
 			</article>
 			<HiddenMatches
@@ -69,9 +70,7 @@ export default function DJCard({ dj, base, tags, matches = [] }: Props) {
 					},
 					{
 						label: "Tag",
-						match: matches.find(
-							(match) => "tagId" in match && !tagSlice.includes(match.tagId),
-						),
+						match: matches.find((match) => "tagId" in match),
 					},
 				]}
 			/>
