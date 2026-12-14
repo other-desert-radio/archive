@@ -77,7 +77,10 @@ export default function ShowCard({
 						/>
 					</a>
 					<time className={styles["show-date"]} dateTime={show.date}>
-						{formatDate(show.date)}
+						<HighlightedText
+							text={formatDate(show.date)}
+							ranges={matches.find((match) => match.field === "date")?.ranges}
+						/>
 					</time>
 					{show.tagIds.length > 0 && (
 						<TagContainer
