@@ -144,9 +144,9 @@
 	}
 }
 
-:global(body:has([data-category-tabs])) .search {
-	width: calc(100% + var(--category-content-inset) * 2);
-	margin-inline: calc(-1 * var(--category-content-inset));
+:global(body:has([data-scroll-reveal])) .search {
+	width: calc(100% + var(--content-inline-inset) * 2);
+	margin-inline: calc(-1 * var(--content-inline-inset));
 	position: sticky;
 	top: env(safe-area-inset-top, 0px);
 	z-index: 50;
@@ -156,21 +156,21 @@
 	padding-block: var(--space-xs);
 }
 
-:global(body:has([data-category-tabs])) .search input {
+:global(body:has([data-scroll-reveal])) .search input {
 	background: transparent;
 }
 
-:global(body:has([data-category-tabs])) .search[data-stuck] input,
-:global(body:has([data-category-tabs])) .search:focus-within input,
-:global(body:has([data-category-tabs])) .search:has(.history) input {
+:global(body:has([data-scroll-reveal])) .search[data-stuck] input,
+:global(body:has([data-scroll-reveal])) .search:focus-within input,
+:global(body:has([data-scroll-reveal])) .search:has(.history) input {
 	background: white;
 }
 
-:global(body:has([data-category-tabs])) .search .clear {
+:global(body:has([data-scroll-reveal])) .search .clear {
 	top: var(--space-xs);
 }
 
-:global(body:has([data-category-tabs])) .search .history {
+:global(body:has([data-scroll-reveal])) .search .history {
 	top: calc(100% - var(--space-xs));
 }
 
@@ -181,11 +181,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	:global(body:has([data-category-tabs])) .search {
+	:global(body:has([data-scroll-reveal])) .search {
 		transition: none;
 	}
 }
 
-:global(body:has([data-category-tabs][data-docking])) .search {
+:global(body:has([data-scroll-reveal][data-docking])) .search {
 	transition: none;
 }

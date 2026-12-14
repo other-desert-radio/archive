@@ -1,0 +1,93 @@
+// Build first, then run: bun tests/mobile-search-focus.browser.mjs
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import console from "node:console";
+import { URL } from "node:url";
+import { promisify } from "node:util";
+import { file, serve } from "bun";
+
+const { Response } = globalThis;
+const exec = promisify(execFile);
+const server = serve({ hostname: "127.0.0.1", port: 0, async fetch(request) {
+ const path = new URL(request.url).pathname.replace(/^\//, "");
+ const assetPath = path && !path.split("/").at(-1).includes(".") ? `${path.replace(/\/$/, "")}/index.html` : path || "index.html";
+ const asset = file(`dist/${assetPath}`);
+ return await asset.exists() ? new Response(asset) : new Response("Missing", { status: 404 });
+}});
+async function browser(...args) {
+ const { stdout } = await exec("agent-browser", ["--session", "playlist-scroll", ...args]);
+ return stdout.trim();
+}
+async function evaluate(code) { return JSON.parse(await browser("eval", code)); }
+const input = "main input[type=search]";
+try {
+ await browser("open", new URL("history", server.url).href);
+ await browser("wait", 'a[aria-label="View playlist Liked Shows"]');
+ const ids = (await file("public/resources/shows.json").json()).data.slice(0, 30).map(show => show.id);
+ await evaluate(`(async () => {
+  const db = await new Promise((resolve, reject) => {
+   const request = indexedDB.open('odr-archive');
+   request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
+  });
+  try { await new Promise((resolve, reject) => {
+   const tx = db.transaction('playlists', 'readwrite');
+   const now = new Date().toISOString();
+   tx.objectStore('playlists').put({id:'scroll-fixture', type:'user', title:'A long playlist title with rename and delete controls', createdAt:now, updatedAt:now,
+    shows:${JSON.stringify(ids)}.map(showId => ({showId, addedAt:now, updatedAt:now}))});
+   tx.oncomplete = resolve; tx.onabort = () => reject(tx.error);
+  }); } finally { db.close(); }
+  return true;
+ })()`);
+ await browser("open", new URL("playlists/?id=scroll-fixture", server.url).href);
+ await browser("wait", 'section[aria-label="Playlist shows"]');
+ for (const width of [320, 750, 1440, 2560]) {
+  await browser("set", "viewport", String(width), "844");
+  await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
+  await browser("wait", "--fn", "!document.querySelector('[data-playlist-header]').hasAttribute('data-floating')");
+  assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+  const initial = await evaluate(`(() => {
+   const search = document.querySelector('${input}').getBoundingClientRect();
+   const grid = document.querySelector('section[aria-label="Playlist shows"]').getBoundingClientRect();
+   return {left:grid.left-search.left, right:search.right-grid.right,
+    width:search.width, height:document.querySelector('[data-playlist-header]').offsetHeight};
+  })()`);
+  assert.ok(initial.left > 0 && Math.abs(initial.left-initial.right) < 1, JSON.stringify(initial));
+  await evaluate("window.scrollTo(0,600); true");
+  await browser("wait", "[data-playlist-header][data-floating]:not([data-revealed])");
+  await evaluate("window.scrollTo(0,580); true");
+  await browser("wait", "[data-playlist-header][data-revealed]");
+  await browser("wait", "--fn", "document.querySelector('[data-archive-search]').getAnimations().length === 0");
+  const floating = await evaluate(`(() => {
+   const header = document.querySelector('[data-playlist-header]');
+   const strip = header.querySelector('[data-scroll-reveal-strip]');
+   const search = document.querySelector('[data-archive-search]');
+   return {height:header.offsetHeight, top:search.getBoundingClientRect().top,
+    bottom:strip.getBoundingClientRect().bottom, width:search.getBoundingClientRect().width};
+  })()`);
+  assert.equal(floating.height, initial.height, "header flow height is stable");
+  assert.equal(floating.width, initial.width, "floating search retains width");
+  assert.ok(Math.abs(floating.top-floating.bottom) < 2, JSON.stringify(floating));
+  await browser("click", 'button[aria-label="Rename playlist"]');
+  await browser("wait", 'textarea[aria-label="Playlist title"]');
+  await evaluate("window.scrollTo(0,650); true");
+  await browser("wait", "[data-playlist-header][data-revealed]");
+  assert.equal(await evaluate("document.activeElement.getAttribute('aria-label')"), "Playlist title");
+  await browser("press", "Escape");
+  if (width <= 600) {
+   await browser("click", input);
+   await evaluate("window.scrollTo(0,700); true");
+   await browser("wait", "[data-playlist-header][data-revealed]");
+   assert.equal(await evaluate(`document.activeElement === document.querySelector('${input}')`), true);
+  }
+ }
+ await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
+ await browser("click", 'a[aria-label="Return to history"]');
+ await browser("wait", "[data-category-tabs]");
+ await browser("back");
+ await browser("wait", "[data-playlist-header]");
+ await evaluate("document.activeElement?.blur(); window.scrollTo(0,600); true");
+ await browser("wait", "[data-playlist-header][data-floating]:not([data-revealed])");
+ await evaluate("window.scrollTo(0,580); true");
+ await browser("wait", "[data-playlist-header][data-revealed]");
+ console.log("Playlist insets, floating search, title/actions reveal, rename focus, mobile focus and navigation rebinding pass.");
+} finally { await browser("close"); server.stop(true); }

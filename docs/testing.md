@@ -123,6 +123,10 @@ and checks query restoration after detail visits, fresh search on category-tab
 navigation, and playlist query restoration. It requires `agent-browser` and does
 not verify physical iOS focus zoom.
 
+For playlist header reveal and content insets, build first, then run
+`bun tests/playlist-scroll.browser.mjs`. It checks floating search, title/action
+alignment, rename focus, mobile focus, and controller rebinding after navigation.
+
 For return-link independence from runtime catalogs, build first, then run
 `bun tests/tag-return.browser.mjs`. It verifies direct show/DJ visits with failed
 catalog requests and unavailable IndexedDB, plus invalid-tag fallback links.

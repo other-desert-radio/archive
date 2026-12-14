@@ -151,7 +151,7 @@ button {
 }
 
 /* Keep one stationary canvas behind the upward navigation reveal. */
-body:has([data-category-tabs]) main::before {
+body:has([data-scroll-reveal]) main::before {
 	content: "";
 	position: fixed;
 	inset: 0 0 auto;
@@ -164,27 +164,72 @@ body:has([data-category-tabs]) main::before {
 	clip-path: inset(0 0 100%);
 	transition: clip-path 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-body:has([data-category-tabs][data-docking]) main::before {
+body:has([data-scroll-reveal][data-docking]) main::before {
 	transition: none;
 }
-body:has([data-category-tabs][data-floating][data-revealed]) main::before {
+body:has([data-scroll-reveal][data-floating][data-revealed]) main::before {
 	clip-path: inset(
 		0 0
 			calc(
 				100% -
-				var(--revealed-tabs-height, 0px) -
+				var(--revealed-header-height, 0px) -
 				var(--search-mask-height, 0px) -
 				env(safe-area-inset-top, 0px)
 			)
 	);
 }
 @media (prefers-reduced-motion: reduce) {
-	body:has([data-category-tabs]) main::before {
+	body:has([data-scroll-reveal]) main::before {
 		transition: none;
 	}
 }
 @supports (height: 100lvh) {
-	body:has([data-category-tabs]) main::before {
+	body:has([data-scroll-reveal]) main::before {
 		height: 100lvh;
+	}
+}
+
+[data-scroll-reveal] {
+	position: relative;
+	z-index: 60;
+	height: var(--reveal-height, auto);
+	pointer-events: none;
+}
+
+[data-scroll-reveal-strip] {
+	display: flow-root;
+	pointer-events: auto;
+}
+
+[data-scroll-reveal][data-floating] > [data-scroll-reveal-strip] {
+	position: fixed;
+	inset: 0 0 auto;
+	transform: translateY(-100%);
+	visibility: hidden;
+}
+
+[data-scroll-reveal][data-floating][data-animated]
+	> [data-scroll-reveal-strip] {
+	transition:
+		transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+		visibility 0s 240ms;
+}
+
+[data-scroll-reveal][data-floating][data-revealed]
+	> [data-scroll-reveal-strip] {
+	transform: translateY(0);
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+[data-scroll-reveal][data-floating][data-animated][data-docking]
+	> [data-scroll-reveal-strip] {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-scroll-reveal][data-floating][data-animated]
+		> [data-scroll-reveal-strip] {
+		transition: none;
 	}
 }

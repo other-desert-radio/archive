@@ -56,6 +56,9 @@ const isExplorePage =
 
 <script>
   import "../utils/preserve-player-navigation";
+  import { setupScrollRevealBehavior } from "../components/scroll-reveal";
+
+  setupScrollRevealBehavior();
 
   document.addEventListener("astro:before-swap", (event) => {
     event.newDocument.documentElement.setAttribute("data-client-navigation", "");

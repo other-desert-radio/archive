@@ -11,7 +11,7 @@
   sizes at every breakpoint. Cap images at their container width; avoid fixed
   flex bases that become heights when a row stacks into a column.
 - Keep wide listing grids within the shared page container without an additional
-  width cap. Category-view content uses an extra `--space-xs` inset on both
+  width cap. Category and playlist-detail content uses an extra `--space-xs` inset on both
   sides, doubled to `--space-sm` from 1023px; tabs and search retain the outer
   page alignment.
 - `BaseLayout` constrains main width; content owns horizontal spacing through
@@ -60,6 +60,9 @@ in place. DJ detail artwork uses a bounded fluid column at 40% of the available
 width, with a single-column layout at 600px and below. Verify these layouts in the browser, including long names and
 tags, at 320px, 332px, 750px, 1440px, and wide desktop widths.
 
+Category tabs and the playlist title/actions share the scroll reveal controller
+and floating search styles. The playlist header includes its title, rename/delete
+controls and storage notice; detail navigation scrolls away above it.
 Category tabs keep their expanded size on one row, with smaller fluid text and
 reduced gaps at 750px and below and spread across the width at 600px and below.
 On category pages the title scrolls away and search sticks at the viewport top

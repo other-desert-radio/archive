@@ -91,11 +91,18 @@ try {
     }
     await approach("touch", 12);
     assert.equal((await state()).revealed, false, "touch proximity does not reveal tabs");
+    // Exercise a desktop pointer even when the browser fixture defaults to touch.
+    await evaluate(`(() => {
+     window.proximityMatchMedia = window.matchMedia;
+     window.matchMedia = query => query === '(hover: hover) and (pointer: fine)' ? {matches:true} : window.proximityMatchMedia(query);
+     return true;
+    })()`);
     await approach("mouse", 30);
     assert.equal((await state()).revealed, false, "mouse outside proximity does not reveal tabs");
     await approach("mouse", 12);
     await settled();
     assert.equal((await state()).revealed, true, "mouse near search reveals tabs");
+    await evaluate("window.matchMedia = window.proximityMatchMedia; true");
     await browser("hover", "body");
     await scroll(620);
     assert.equal((await state()).revealed, false, "downward scrolling hides hover reveal");

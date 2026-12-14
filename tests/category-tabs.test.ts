@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { scrollDirectionDistance } from "../src/components/category-tabs";
+import { scrollDirectionDistance } from "../src/components/scroll-reveal";
 
 test("scroll direction accumulates movement and resets on reversal", () => {
 	expect(scrollDirectionDistance(-4, -4)).toBe(-8);

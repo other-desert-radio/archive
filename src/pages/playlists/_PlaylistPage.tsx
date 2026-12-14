@@ -118,87 +118,100 @@ export default function PlaylistPage() {
 
 	return (
 		<div>
-			{draftTitle !== undefined ? (
-				<form
-					className={styles["title-editor"]}
-					onSubmit={rename}
-					aria-busy={saving}
-				>
-					<textarea
-						className={styles["title-input"]}
-						rows={1}
-						aria-label="Playlist title"
-						ref={focusTitle}
-						value={draftTitle}
-						required
-						disabled={saving}
-						onChange={(event) => {
-							setDraftTitle(event.currentTarget.value);
-							setRenameError(undefined);
-						}}
-						onKeyDown={(event) => {
-							if (event.key === "Enter" && !event.nativeEvent.isComposing) {
-								event.preventDefault();
-								event.currentTarget.form?.requestSubmit();
-							}
-							if (event.key === "Escape") {
-								event.preventDefault();
-								cancelRename();
-							}
-						}}
-					/>
-					<div className={styles["title-actions"]}>
-						<button
-							type="button"
-							aria-label="Cancel playlist rename"
-							disabled={saving}
-							onClick={cancelRename}
-						>
-							<svg viewBox="0 0 24 24" aria-hidden="true">
-								<use href={`${getBasePath()}/assets/icons/close.svg#close`} />
-							</svg>
-						</button>
-						<button
-							type="submit"
-							aria-label="Save playlist title"
-							disabled={saving || !draftTitle.trim()}
-						>
-							<svg viewBox="0 0 24 24" aria-hidden="true">
-								<use href={`${getBasePath()}/assets/icons/check.svg#check`} />
-							</svg>
-						</button>
+			<div data-scroll-reveal data-playlist-header>
+				<div data-scroll-reveal-strip>
+					<div className={styles["header-inset"]}>
+						{draftTitle !== undefined ? (
+							<form
+								className={styles["title-editor"]}
+								onSubmit={rename}
+								aria-busy={saving}
+							>
+								<textarea
+									className={styles["title-input"]}
+									rows={1}
+									aria-label="Playlist title"
+									ref={focusTitle}
+									value={draftTitle}
+									required
+									disabled={saving}
+									onChange={(event) => {
+										setDraftTitle(event.currentTarget.value);
+										setRenameError(undefined);
+									}}
+									onKeyDown={(event) => {
+										if (
+											event.key === "Enter" &&
+											!event.nativeEvent.isComposing
+										) {
+											event.preventDefault();
+											event.currentTarget.form?.requestSubmit();
+										}
+										if (event.key === "Escape") {
+											event.preventDefault();
+											cancelRename();
+										}
+									}}
+								/>
+								<div className={styles["title-actions"]}>
+									<button
+										type="button"
+										aria-label="Cancel playlist rename"
+										disabled={saving}
+										onClick={cancelRename}
+									>
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											<use
+												href={`${getBasePath()}/assets/icons/close.svg#close`}
+											/>
+										</svg>
+									</button>
+									<button
+										type="submit"
+										aria-label="Save playlist title"
+										disabled={saving || !draftTitle.trim()}
+									>
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											<use
+												href={`${getBasePath()}/assets/icons/check.svg#check`}
+											/>
+										</svg>
+									</button>
+								</div>
+							</form>
+						) : (
+							<div className={styles["title-flex"]}>
+								<h1>{playlist?.title ?? "Playlist"}</h1>
+								{playlist?.type === "user" && (
+									<div className={styles["title-actions"]}>
+										<button
+											ref={renameButton}
+											type="button"
+											className="button-primary"
+											aria-label="Rename playlist"
+											onClick={() => setDraftTitle(playlist.title)}
+										>
+											Rename
+										</button>
+										<button
+											type="button"
+											className="button-primary button-danger"
+											aria-label="Delete playlist"
+											onClick={() => deleteModal.current?.showModal()}
+										>
+											Delete
+										</button>
+									</div>
+								)}
+							</div>
+						)}
+						{renameError && <p role="alert">{renameError}</p>}
+						<p className={styles["disclaimer"]}>
+							Playlists are stored locally on this device.
+						</p>
 					</div>
-				</form>
-			) : (
-				<div className={styles["title-flex"]}>
-					<h1>{playlist?.title ?? "Playlist"}</h1>
-					{playlist?.type === "user" && (
-						<div className={styles["title-actions"]}>
-							<button
-								ref={renameButton}
-								type="button"
-								className="button-primary"
-								aria-label="Rename playlist"
-								onClick={() => setDraftTitle(playlist.title)}
-							>
-								Rename
-							</button>
-							<button
-								type="button"
-								className="button-primary button-danger"
-								aria-label="Delete playlist"
-								onClick={() => deleteModal.current?.showModal()}
-							>
-								Delete
-							</button>
-						</div>
-					)}
 				</div>
-			)}
-			{renameError && <p role="alert">{renameError}</p>}
-			<p className={styles["disclaimer"]}>
-				Playlists are stored locally on this device.
-			</p>
+			</div>
 			{(status === "loading" || playlist) && (
 				<SearchBar value={query} onChange={setQuery} />
 			)}

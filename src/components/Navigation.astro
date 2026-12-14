@@ -61,7 +61,7 @@ const title = (() => {
 })();
 ---
 
-<header data-site-header>
+<header data-site-header data-playlist-nav={page.name === "playlist_page" ? "" : undefined}>
   <nav
     aria-label="Navigation title"
     style={page.name === "tag_page" || page.name === "special_page"
@@ -204,7 +204,8 @@ const title = (() => {
     max-width: 100%;
   }
 
-  header:has([data-category-tabs]) {
+  header:has([data-category-tabs]),
+  header[data-playlist-nav] {
     position: relative;
   }
 

@@ -110,31 +110,31 @@ textarea {
 	margin-inline: auto;
 }
 
-body:has([data-category-tabs]) main {
-	--category-content-inset: var(--space-xs);
+body:has([data-scroll-reveal]) main {
+	--content-inline-inset: var(--space-xs);
 }
 
 @media (min-width: 1023px) {
-	body:has([data-category-tabs]) main {
-		--category-content-inset: var(--space-sm);
+	body:has([data-scroll-reveal]) main {
+		--content-inline-inset: var(--space-sm);
 	}
 }
 
-body:has([data-category-tabs]) main .page-inset {
-	padding-left: calc(var(--page-inset-left) + var(--category-content-inset));
-	padding-right: calc(var(--page-inset-right) + var(--category-content-inset));
+body:has([data-scroll-reveal]) main .page-inset {
+	padding-left: calc(var(--page-inset-left) + var(--content-inline-inset));
+	padding-right: calc(var(--page-inset-right) + var(--content-inline-inset));
 }
 
-body:has([data-category-tabs]) main .gutter-scroll {
+body:has([data-scroll-reveal]) main .gutter-scroll {
 	padding-left: calc(
 		max(0px, (100% - var(--page-max-width)) / 2) +
 		var(--page-inset-left) +
-		var(--category-content-inset)
+		var(--content-inline-inset)
 	);
 	padding-right: calc(
 		max(0px, (100% - var(--page-max-width)) / 2) +
 		var(--page-inset-right) +
-		var(--category-content-inset)
+		var(--content-inline-inset)
 	);
 }
 

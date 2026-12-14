@@ -6,16 +6,18 @@ export function scrollDirectionDistance(
 	return Math.sign(distance) === Math.sign(delta) ? distance + delta : delta;
 }
 
-export function setupCategoryTabsScrollBehavior(): void {
+export function setupScrollRevealBehavior(): void {
 	let dispose: (() => void) | undefined;
 	function initialize() {
 		dispose?.();
 		const root = document.documentElement;
-		root.style.removeProperty("--revealed-tabs-height");
+		root.style.removeProperty("--revealed-header-height");
 		root.style.removeProperty("--search-mask-height");
-		const tabs = document.querySelector<HTMLElement>("[data-category-tabs]");
-		const strip = tabs?.querySelector<HTMLElement>(".tabs-strip");
-		if (!tabs || !strip) {
+		const header = document.querySelector<HTMLElement>("[data-scroll-reveal]");
+		const strip = header?.querySelector<HTMLElement>(
+			"[data-scroll-reveal-strip]",
+		);
+		if (!header || !strip) {
 			return;
 		}
 		function scrollPosition() {
@@ -53,12 +55,12 @@ export function setupCategoryTabsScrollBehavior(): void {
 					!!search?.contains(document.activeElement));
 			const returning =
 				y < threshold &&
-				tabs.hasAttribute("data-floating") &&
+				header.hasAttribute("data-floating") &&
 				(revealed || focused);
 			const floating =
 				y >= threshold || (returning && y > threshold - strip.offsetHeight);
 			// Hand the revealed strip back to flow when its natural top reaches the viewport.
-			tabs.toggleAttribute("data-docking", y < threshold);
+			header.toggleAttribute("data-docking", y < threshold);
 			search?.toggleAttribute(
 				"data-stuck",
 				(floating && (revealed || focused)) ||
@@ -73,15 +75,16 @@ export function setupCategoryTabsScrollBehavior(): void {
 			} else if (distance <= -8) {
 				revealed = true;
 			}
-			tabs.toggleAttribute(
+			header.toggleAttribute(
 				"data-animated",
-				floating && (tabs.hasAttribute("data-animated") || revealed || focused),
+				floating &&
+					(header.hasAttribute("data-animated") || revealed || focused),
 			);
-			tabs.toggleAttribute("data-floating", floating);
-			tabs.toggleAttribute("data-revealed", revealed || focused);
+			header.toggleAttribute("data-floating", floating);
+			header.toggleAttribute("data-revealed", revealed || focused);
 			strip.inert = floating && !revealed && !focused;
 			root.style.setProperty(
-				"--revealed-tabs-height",
+				"--revealed-header-height",
 				floating && (revealed || focused) ? `${strip.offsetHeight}px` : "0px",
 			);
 			search?.style.setProperty(
@@ -101,7 +104,7 @@ export function setupCategoryTabsScrollBehavior(): void {
 				revealed ||
 				event.pointerType !== "mouse" ||
 				!window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
-				!tabs?.hasAttribute("data-floating")
+				!header?.hasAttribute("data-floating")
 			) {
 				return;
 			}
@@ -124,7 +127,7 @@ export function setupCategoryTabsScrollBehavior(): void {
 		function revealFromMobileSearch(event: MouseEvent) {
 			if (
 				window.matchMedia("(max-width: 600px)").matches &&
-				tabs?.hasAttribute("data-floating") &&
+				header?.hasAttribute("data-floating") &&
 				event.target instanceof HTMLInputElement &&
 				event.target.closest("[data-archive-search]")
 			) {
@@ -134,9 +137,11 @@ export function setupCategoryTabsScrollBehavior(): void {
 			}
 		}
 		const observer = new ResizeObserver(() => {
-			tabs.style.setProperty("--tabs-height", `${strip.offsetHeight}px`);
+			header.style.setProperty("--reveal-height", `${strip.offsetHeight}px`);
 			threshold =
-				tabs.getBoundingClientRect().top + window.scrollY + strip.offsetHeight;
+				header.getBoundingClientRect().top +
+				window.scrollY +
+				strip.offsetHeight;
 			schedule();
 		});
 		observer.observe(strip);
