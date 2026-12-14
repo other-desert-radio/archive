@@ -1,8 +1,44 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { djSearchFields } from "../src/components/dj/dj-search-fields";
 import { filterSearch } from "../src/components/search/filterSearch";
 import { matchSearch } from "../src/components/search/matchSearch";
 import { showSearchFields } from "../src/components/shows/utils/show-search-fields";
+
+test("DJ search includes hidden tags, profile and episode titles, and social destinations", () => {
+	const dj = {
+		id: 1,
+		title: "Desert DJ",
+		tagIds: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+		showTitle: "Night Shift",
+	};
+	const tags = new Map([[9, { id: 9, title: "Ambient", color: "#fff" }]]);
+	const fields = djSearchFields(
+		dj,
+		tags,
+		["Episode One"],
+		["@desert", "https://example.com/profile"],
+	);
+	for (const query of [
+		"desert dj",
+		"night shift",
+		"episode one",
+		"@desert",
+		"example.com",
+	]) {
+		assert.equal(matchSearch([dj], query, () => fields).length, 1);
+	}
+	assert.deepEqual(matchSearch([dj], "ambient", () => fields)[0]?.matches[0], {
+		field: "tagName",
+		text: "Ambient",
+		tagId: 9,
+		ranges: [{ start: 0, end: 7 }],
+	});
+	assert.deepEqual(
+		matchSearch([dj], "night episode", () => fields),
+		[],
+	);
+});
 
 test("show search distinguishes billed DJs from artists and keeps track context", () => {
 	const show = {

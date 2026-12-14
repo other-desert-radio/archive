@@ -24,7 +24,7 @@ const tags = new Map([[1, { id: 1, title: "Ambient", color: "#000000" }]]);
 
 test("renders an empty message when no DJs are supplied", () => {
 	const markup = renderToStaticMarkup(
-		<DJsPane base="/archive/" djs={[]} tags={tags} />,
+		<DJsPane shows={[]} base="/archive/" djs={[]} tags={tags} />,
 	);
 
 	assert.match(markup, /<p>No DJs found\.<\/p>/);
@@ -35,6 +35,7 @@ test("renders an empty message when no DJs are supplied", () => {
 test("search renders only matching DJ names", () => {
 	const markup = renderToStaticMarkup(
 		<DJsPane
+			shows={[]}
 			base="/archive/"
 			djs={djs}
 			tags={tags}
@@ -47,18 +48,24 @@ test("search renders only matching DJ names", () => {
 	assert.doesNotMatch(markup, /No DJs found/);
 });
 
-test("search shows an empty message when no DJ name matches", () => {
+test("search includes matching tags", () => {
 	const markup = renderToStaticMarkup(
-		<DJsPane base="/archive/" djs={djs} tags={tags} initialQuery="Ambient" />,
+		<DJsPane
+			shows={[]}
+			base="/archive/"
+			djs={djs}
+			tags={tags}
+			initialQuery="Ambient"
+		/>,
 	);
 
-	assert.match(markup, /No DJs found/);
-	assert.doesNotMatch(markup, /<article\b/);
+	assert.match(markup, /href="\/archive\/djs\/11"/);
+	assert.doesNotMatch(markup, /href="\/archive\/djs\/16"/);
 });
 
 test("renders base-aware links for supplied DJs", () => {
 	const markup = renderToStaticMarkup(
-		<DJsPane base="/archive/" djs={djs} tags={tags} />,
+		<DJsPane shows={[]} base="/archive/" djs={djs} tags={tags} />,
 	);
 
 	assert.match(markup, /href="\/archive\/djs\/11"/);
@@ -89,7 +96,7 @@ test("logs an error and skips a missing tag", () => {
 
 	try {
 		const markup = renderToStaticMarkup(
-			<DJsPane base="/archive/" djs={djs} tags={new Map()} />,
+			<DJsPane shows={[]} base="/archive/" djs={djs} tags={new Map()} />,
 		);
 
 		assert.doesNotMatch(markup, />Ambient</);
