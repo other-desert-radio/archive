@@ -130,3 +130,15 @@
 		color: white;
 	}
 }
+
+.header-inset {
+	display: flow-root;
+	padding-top: env(safe-area-inset-top, 0px);
+}
+
+:global([data-playlist-header][data-floating]) .header-inset {
+	max-width: var(--page-max-width);
+	margin-inline: auto;
+	padding-left: calc(var(--page-inset-left) + var(--content-inline-inset));
+	padding-right: calc(var(--page-inset-right) + var(--content-inline-inset));
+}

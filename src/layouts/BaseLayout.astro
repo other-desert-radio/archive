@@ -44,14 +44,6 @@ const isExplorePage =
     <ClientRouter fallback="swap" />
   </head>
   <body transition:animate="none">
-    {Astro.slots.has("category-tabs") && (
-      <script is:inline>
-        // Reserve short-page scroll range before ClientRouter restores history.
-        if (history.state?.categoryTabsCompactEntry) {
-          document.body.setAttribute("data-compact-category-entry", "");
-        }
-      </script>
-    )}
     <div class="site-background" aria-hidden="true"></div>
     <Navigation page={page} returning_page={returning_page}>
       <slot name="category-tabs" slot="category-tabs" />
@@ -64,6 +56,9 @@ const isExplorePage =
 
 <script>
   import "../utils/preserve-player-navigation";
+  import { setupScrollRevealBehavior } from "../components/scroll-reveal";
+
+  setupScrollRevealBehavior();
 
   document.addEventListener("astro:before-swap", (event) => {
     event.newDocument.documentElement.setAttribute("data-client-navigation", "");
