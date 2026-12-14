@@ -176,7 +176,7 @@ for (const [width, height] of [[320, 800], [332, 600], [600, 800], [601, 800], [
 	})()`);
 	assert.equal(layout.overflow, false, `${width}px horizontal overflow`);
 	assert.equal(layout.position, "fixed");
-	assert.ok(Math.abs(layout.headerTop) < 1, `${width}px header must remain sticky after scrolling`);
+	assert.ok(layout.headerTop < 0, `${width}px category header scrolls away`);
 	assert.equal(layout.top, 0);
 	assert.ok(layout.bottom >= layout.viewportHeight);
 	assert.equal(layout.attachment, "scroll");

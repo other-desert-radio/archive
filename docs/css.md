@@ -58,42 +58,17 @@ in place. DJ detail artwork uses a bounded fluid column at 40% of the available
 width, with a single-column layout at 600px and below. Verify these layouts in the browser, including long names and
 tags, at 320px, 332px, 750px, 1440px, and wide desktop widths.
 
-Category tabs stay on one row, with smaller fluid text and reduced gaps at
-750px and below. Expanded tabs spread across the available width at 600px and
-below; compact tabs form a left-aligned group matching the title navigation.
-`--tabs-compression-scroll-px` in `src/styles/styles.css` controls the document
-scroll distance in CSS pixels from expanded tabs to fully compact (a bare number,
-currently `40`). Increasing it makes compression take more scrolling; decreasing
-it reaches the compact state sooner. Progress clamps at the endpoint and reverses
-when scrolling back up. Beside it, `--tabs-ease-out-power` controls the curve:
-`1` is linear, `2` is a gentle ease-out (75% compressed halfway through the scroll
-distance), and `3` is stronger (87.5% halfway through). Keep it at least `1`.
-Browsers supporting scroll timelines, animation ranges, typed custom properties
-and CSS exponential math use native `animation-timeline: scroll(root block)`.
-Registered progress drives the existing styling without JavaScript scroll
-listeners. Colors follow scroll directly, with no trailing timed transition.
-The JavaScript fallback reads the same distance and curve tokens. Its black
-background follows eased progress with 120ms smoothing.
-`fastScrollPxPerMs` in `CategoryTabs.astro` controls its fling threshold in CSS pixels per
-millisecond. Fast scrolling skips color transitions and snaps to the endpoint
-in the scroll direction inside the compression zone. Hold that endpoint until
-direction reverses or scrolling leaves the zone; upward scrolling farther down
-the page stays compact. Skip unchanged progress after compression finishes.
-The fallback's fully expanded endpoint clears color transitions immediately, and unchanged
-settling frames retain the fast-scroll bypass to avoid a delayed fade on iOS.
-The text and active underline switch to white at 50% opacity so they
-remain fully opaque and readable. Reduced motion shows static compact
-tabs immediately with half the usual reserved clearance beneath the strip. The sticky header reserves the expanded tab height to keep
-document geometry stable and lets clicks through the transparent remainder.
-Compression also reduces title-row bottom padding to leave approximately `1.5rem`
-between the title text and compact tab text when the desktop player row is absent.
-Tune this with `--tabs-title-gap` in `Navigation.astro`.
-Switching categories from a compact strip starts the destination at the
-compression threshold and seeds compact styling before the swap. Reduced-motion
-category navigation starts at the top because its tabs are already static. Short compact
-entries reserve one compression distance beyond the viewport so History can
-retain that state and still scroll back to expanded. Astro history state records
-the compact entry; range reservation runs before reload scroll restoration.
+Category tabs keep their expanded size on one row, with smaller fluid text and
+reduced gaps at 750px and below and spread across the width at 600px and below.
+On category pages the title scrolls away and search sticks at the viewport top
+without changing width. After the tabs leave the viewport, 8px of upward movement
+reveals them above search; 8px downward hides them. Mouse movement within 24 CSS
+pixels of the floating search bar also reveals the tabs using the same animation;
+touch input does not. A stationary copy of the page
+background masks content behind the reveal. Tab height is reserved in flow and
+measured on resize; search retains its flow height when floating. Safe-area insets
+apply to both. Hidden tabs are inert, and reduced motion disables the 180ms
+transitions. Astro navigation rebinds the controller and clears reveal offsets.
 Navigation items wrap naturally when
 their combined widths exceed the available space. Keep the return link together, and
 allow the navigation title to wrap within its own line on tiny screens.

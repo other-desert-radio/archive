@@ -143,3 +143,43 @@
 		font-size: 0.875em;
 	}
 }
+
+:global(body:has([data-category-tabs])) .search {
+	position: sticky;
+	top: env(safe-area-inset-top, 0px);
+	z-index: 50;
+	transform: translateY(var(--revealed-tabs-height, 0px));
+	transition: transform 180ms ease;
+	/* Keep the same flow height when search starts floating. */
+	padding-block: var(--space-xs);
+}
+
+:global(body:has([data-category-tabs])) .search input {
+	background: transparent;
+}
+
+:global(body:has([data-category-tabs])) .search[data-stuck] input,
+:global(body:has([data-category-tabs])) .search:focus-within input,
+:global(body:has([data-category-tabs])) .search:has(.history) input {
+	background: white;
+}
+
+:global(body:has([data-category-tabs])) .search .clear {
+	top: var(--space-xs);
+}
+
+:global(body:has([data-category-tabs])) .search .history {
+	top: calc(100% - var(--space-xs));
+}
+
+:global([data-search-anchor]) {
+	display: block;
+	height: 0;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:global(body:has([data-category-tabs])) .search {
+		transition: none;
+	}
+}
