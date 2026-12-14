@@ -36,6 +36,10 @@ document.addEventListener("astro:before-swap", (event) => {
 		const restoreFocus = swapFunctions.saveFocus();
 
 		// Never detach the header or its iframe: Safari reloads moved iframes.
+		header.toggleAttribute(
+			"data-playlist-nav",
+			nextHeader.hasAttribute("data-playlist-nav"),
+		);
 		nav.replaceWith(nextNav);
 		header.querySelector("[data-category-tabs]")?.remove();
 		const nextTabs = nextHeader.querySelector("[data-category-tabs]");

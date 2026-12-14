@@ -38,8 +38,26 @@ try {
   }); } finally { db.close(); }
   return true;
  })()`);
- await browser("open", new URL("playlists/?id=scroll-fixture", server.url).href);
+ await browser("reload");
+ await browser("wait", 'a[href="/playlists/?id=scroll-fixture"]');
+ await evaluate(`(() => {
+  Object.defineProperty(document.documentElement, 'moveBefore', {value:undefined, configurable:true});
+  window.retainedPlaylistHeader = document.querySelector('[data-site-header]');
+  window.playlistPlayerProbe = document.createElement('iframe');
+  window.playlistPlayerProbe.srcdoc = '<p>Retained playlist player</p>';
+  window.playlistPlayerProbe.style.cssText = 'display:block;width:1px;height:1px';
+  document.querySelector('[data-miniplayer-bar]').append(window.playlistPlayerProbe);
+  return true;
+ })()`);
+ await browser("wait", "--fn", "window.playlistPlayerProbe.contentDocument?.body.textContent.includes('Retained playlist player')");
+ await evaluate("window.playlistPlayerProbe.contentWindow.playbackMarker = 123; true");
+ await browser("click", 'a[href="/playlists/?id=scroll-fixture"]');
  await browser("wait", 'section[aria-label="Playlist shows"]');
+ assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), true);
+ assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true, "retained header receives playlist navigation state");
+ assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "relative");
+ assert.equal(await evaluate("window.playlistPlayerProbe.contentWindow.playbackMarker"), 123);
+
  for (const width of [320, 750, 1440, 2560]) {
   await browser("set", "viewport", String(width), "844");
   await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
@@ -81,6 +99,16 @@ try {
   }
  }
  await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
+ await browser("click", 'main a[href*="/shows/"]');
+ await browser("wait", "[data-tag-return]");
+ assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), true);
+ assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), false, "detail navigation clears retained playlist state");
+ assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "sticky");
+ assert.equal(await evaluate("window.playlistPlayerProbe.contentWindow.playbackMarker"), 123);
+ await browser("back");
+ await browser("wait", "[data-playlist-header]");
+ assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true);
+ await evaluate("window.scrollTo(0,0); true");
  await browser("click", 'a[aria-label="Return to history"]');
  await browser("wait", "[data-category-tabs]");
  await browser("back");
