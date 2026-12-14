@@ -1,6 +1,8 @@
 .show-card {
 	display: flex;
 	flex-direction: row;
+	flex-wrap: wrap;
+	align-content: flex-start;
 	gap: clamp(var(--space-sm), 2vw, var(--space-md));
 	min-width: 0;
 }

@@ -4,6 +4,7 @@ import type { PlaylistSave } from "../../stores/playlists/types";
 import { formatDate } from "../../utils/format-date";
 import { getBasePath } from "../../utils/get-base-path";
 import { SaveToPlaylistButton } from "../playlists/SaveToPlaylist";
+import HiddenMatches from "../search/HiddenMatches";
 import HighlightedText from "../search/HighlightedText";
 import type { SearchMatch } from "../search/matchSearch";
 import TagContainer from "../TagContainer";
@@ -96,6 +97,25 @@ export default function ShowCard({
 					/>
 				)}
 			</div>
+			<HiddenMatches
+				entries={[
+					// Tracklist matches include the artist, so display a matching entry once.
+					{
+						label: "Tracklist",
+						match: matches.find((match) => match.field === "tracklist"),
+					},
+					{
+						label: "Description",
+						match: matches.find((match) => match.field === "description"),
+					},
+					{
+						label: "Date",
+						match: matches.some((match) => match.field === "date")
+							? undefined
+							: matches.find((match) => match.field === "isoDate"),
+					},
+				]}
+			/>
 		</article>
 	);
 }

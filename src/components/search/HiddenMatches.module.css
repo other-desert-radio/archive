@@ -1,0 +1,17 @@
+.matches {
+	flex: 0 0 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	background-color: #fff;
+	color: #000;
+	padding: var(--space-sm);
+	overflow-wrap: anywhere;
+}
+
+.matches p {
+	margin: 0;
+}
+
+.matches p + p {
+	margin-top: var(--space-xs);
+}

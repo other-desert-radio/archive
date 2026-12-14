@@ -1,4 +1,5 @@
 import type { DJ, TagMap } from "../../patterns";
+import HiddenMatches from "../search/HiddenMatches";
 import HighlightedText from "../search/HighlightedText";
 import type { SearchMatch } from "../search/matchSearch";
 import TagContainer from "../TagContainer";
@@ -53,6 +54,24 @@ export default function DJCard({ dj, base, tags, matches = [] }: Props) {
 					)}
 				/>
 			</div>
+			<HiddenMatches
+				entries={[
+					{
+						label: "Show",
+						match: matches.find((match) => match.field === "showTitle"),
+					},
+					{
+						label: "Socials",
+						match: matches.find((match) => match.field === "socials"),
+					},
+					{
+						label: "Tag",
+						match: matches.find(
+							(match) => "tagId" in match && !tagSlice.includes(match.tagId),
+						),
+					},
+				]}
+			/>
 		</article>
 	);
 }
