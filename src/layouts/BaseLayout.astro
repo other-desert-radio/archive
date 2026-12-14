@@ -21,7 +21,6 @@ const isExplorePage =
   page.name === "explore" ||
   page.name === "tag_page" ||
   page.name === "special_page";
-
 ---
 
 <!doctype html>
@@ -38,25 +37,27 @@ const isExplorePage =
     />
     <meta
       name="theme-color"
-      content={(page.name === "tag_page" || page.name === "special_page") ? page.color : "#000000"}
+      content={page.name === "tag_page" || page.name === "special_page"
+        ? page.color
+        : "#000000"}
     />
     <title>{title}</title>
     <ClientRouter fallback="swap" />
   </head>
   <body transition:animate="none">
-    {Astro.slots.has("category-tabs") && (
-      <script is:inline>
-        // Reserve short-page scroll range before ClientRouter restores history.
-        if (history.state?.categoryTabsCompactEntry) {
-          document.body.setAttribute("data-compact-category-entry", "");
-        }
-      </script>
-    )}
     <div class="site-background" aria-hidden="true"></div>
     <Navigation page={page} returning_page={returning_page}>
       <slot name="category-tabs" slot="category-tabs" />
     </Navigation>
-    <main class:list={{ "full-width": page.name === "history" || (page.name === "tag_page" || page.name === "special_page") || page.name === "dj_page" }}>
+    <main
+      class:list={{
+        "full-width":
+          page.name === "history" ||
+          page.name === "tag_page" ||
+          page.name === "special_page" ||
+          page.name === "dj_page",
+      }}
+    >
       <slot />
     </main>
   </body>
@@ -66,7 +67,10 @@ const isExplorePage =
   import "../utils/preserve-player-navigation";
 
   document.addEventListener("astro:before-swap", (event) => {
-    event.newDocument.documentElement.setAttribute("data-client-navigation", "");
+    event.newDocument.documentElement.setAttribute(
+      "data-client-navigation",
+      "",
+    );
   });
 </script>
 
@@ -86,5 +90,4 @@ const isExplorePage =
   main.full-width {
     max-width: none;
   }
-
 </style>

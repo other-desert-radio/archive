@@ -11,7 +11,6 @@ const { item, kind } = entry;
   data-kind={kind}
   style={{
     backgroundColor: entry.kind === "tag" ? entry.item.color : "#000000",
-    "--tag-title-length": Math.max(1, Array.from(item.title).length),
   }}
 >
   {kind === "special" && <span>special</span>}
@@ -59,18 +58,13 @@ const { item, kind } = entry;
 
   @media (max-width: 600px) {
     .large-explore-header {
-      width: 100%;
-      max-width: none;
       padding-left: max(var(--page-gutter), env(safe-area-inset-left));
       padding-right: max(var(--page-gutter), env(safe-area-inset-right));
       text-align: center;
-      container-type: inline-size;
     }
 
     h1 {
-      width: 100%;
-      font-size: calc(100cqw / var(--tag-title-length) / 0.64);
-      white-space: nowrap;
+      font-size: clamp(1.25rem, 7vw, 2rem);
     }
   }
 </style>

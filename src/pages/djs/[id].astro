@@ -98,6 +98,16 @@ const hydratedTags = hydrateTags(dj, tags);
 </BaseLayout>
 
 <style>
+  :global(main:has(.dj-tags.is-stuck))::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--detail-nav-height);
+    background: white;
+    z-index: 2;
+    pointer-events: none;
+  }
+
   .dj-photo {
     width: 100%;
     max-width: calc(var(--density-unit) * 38.75);
