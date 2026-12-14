@@ -6,10 +6,23 @@ import DJsPane from "../components/dj/DJsPane.tsx";
 import "../components/search/SearchBar.module.css";
 import { fetchDJs } from "../utils/fetch-djs";
 import { fetchTags } from "../utils/fetch-tags";
+import { fetchDJ } from "../utils/fetch-dj";
+import { fetchShows } from "../utils/fetch-shows";
 
 const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
-const djs = await fetchDJs(pathToFileURL("public/resources/djs_brief.json"));
-const djTagIds = new Set(djs.flatMap((dj) => dj.tagIds.slice(0, 8)));
+const briefDJs = await fetchDJs(
+  pathToFileURL("public/resources/djs_brief.json"),
+);
+const djs = await Promise.all(
+  briefDJs.map(async (dj) => {
+    const profile = await fetchDJ(
+      pathToFileURL(`public/resources/djs/${dj.id}.json`),
+    );
+    return { ...dj, showTitle: profile.showTitle, socials: profile.socials };
+  }),
+);
+const shows = await fetchShows(pathToFileURL("public/resources/shows.json"));
+const djTagIds = new Set(djs.flatMap((dj) => dj.tagIds));
 const djTags = new Map([...tags].filter(([id]) => djTagIds.has(id)));
 const base = import.meta.env.BASE_URL;
 ---
@@ -21,6 +34,15 @@ const base = import.meta.env.BASE_URL;
 >
   <CategoryTabs slot="category-tabs" active="djs" />
   <div class="page-inset">
-    <DJsPane client:load base={base} djs={djs} tags={djTags} />
+    <DJsPane
+      client:load
+      base={base}
+      djs={djs}
+      tags={djTags}
+      shows={shows.map(({ title, djs }) => ({
+        title,
+        djs: djs.map(({ id }) => ({ id })),
+      }))}
+    />
   </div>
 </BaseLayout>

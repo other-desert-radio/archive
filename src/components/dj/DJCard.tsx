@@ -1,42 +1,79 @@
-import type { DJ, TagMap } from "../../patterns";
-import TagContainer from "../TagContainer";
+import type { DJ, HydratedDJ } from "../../patterns";
+import HiddenMatches from "../search/HiddenMatches";
+import searchStyles from "../search/HiddenMatches.module.css";
+import HighlightedText from "../search/HighlightedText";
+import type { SearchMatch } from "../search/matchSearch";
 import styles from "./DJCard.module.css";
+import type { djSearchFields } from "./dj-search-fields";
 
 type Props = {
-	dj: DJ;
+	dj: DJ & Pick<HydratedDJ, "showTitle">;
 	base: string;
-	tags: TagMap;
+	showCount: number;
+	matches?:
+		| SearchMatch<ReturnType<typeof djSearchFields>[number]>[]
+		| undefined;
 };
 
-export default function DJCard({ dj, base, tags }: Props) {
-	const tagSlice = dj.tagIds.slice(0, 8);
+export default function DJCard({ dj, base, showCount, matches = [] }: Props) {
+	const tagCount = new Set(dj.tagIds).size;
 
 	return (
-		<article className={styles["dj-card"]}>
-			<a
-				href={`${base}/djs/${dj.id}`}
-				aria-label={`View ${dj.title}`}
-				className={styles["artwork"]}
-			>
-				{dj.image_small && (
-					<img
-						className={`${styles["image"]} image-border-primary`}
-						src={`${base}/${dj.image_small}`}
-						alt={dj.title}
-						loading="lazy"
-						decoding="async"
-					/>
-				)}
-			</a>
+		<div className={searchStyles["result"]}>
+			<article className={styles["dj-card"]}>
+				<a
+					href={`${base}/djs/${dj.id}`}
+					aria-label={`View ${dj.title}`}
+					className={styles["artwork"]}
+				>
+					{dj.image_small && (
+						<img
+							className={`${styles["image"]} image-border-primary`}
+							src={`${base}/${dj.image_small}`}
+							alt={dj.title}
+							loading="lazy"
+							decoding="async"
+						/>
+					)}
+				</a>
 
-			<div className={styles["trailing-content"]}>
-				<h2 className={styles["dj-title"]}>
-					<a href={`${base}/djs/${dj.id}`} aria-label={`View ${dj.title}`}>
-						{dj.title}
-					</a>
-				</h2>
-				<TagContainer tagIds={tagSlice} tags={tags} size="normal" />
-			</div>
-		</article>
+				<div className={styles["trailing-content"]}>
+					<h2 className={styles["dj-title"]}>
+						<a href={`${base}/djs/${dj.id}`} aria-label={`View ${dj.title}`}>
+							<HighlightedText
+								text={dj.title}
+								ranges={matches.find((match) => match.field === "name")?.ranges}
+							/>
+						</a>
+					</h2>
+					{dj.showTitle && (
+						<p className={styles["show-title"]} title={dj.showTitle}>
+							<em>{dj.showTitle}</em>
+						</p>
+					)}
+					<p className={styles["counts"]}>
+						{showCount} {showCount === 1 ? "show" : "shows"}
+						<br />
+						{tagCount} {tagCount === 1 ? "tag" : "tags"}
+					</p>
+				</div>
+			</article>
+			<HiddenMatches
+				entries={[
+					{
+						label: "Show",
+						match: matches.find((match) => match.field === "showTitle"),
+					},
+					{
+						label: "Socials",
+						match: matches.find((match) => match.field === "socials"),
+					},
+					{
+						label: "Tag",
+						match: matches.find((match) => "tagId" in match),
+					},
+				]}
+			/>
+		</div>
 	);
 }

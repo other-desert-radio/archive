@@ -1,0 +1,113 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import DJCard from "../src/components/dj/DJCard";
+import { djSearchFields } from "../src/components/dj/dj-search-fields";
+import HiddenMatches from "../src/components/search/HiddenMatches";
+import { matchSearch } from "../src/components/search/matchSearch";
+import ShowCard from "../src/components/shows/ShowCard";
+import { showSearchFields } from "../src/components/shows/utils/show-search-fields";
+import fixture from "./res/shows.json";
+
+test("description excerpts keep context around the first match and rebase highlights", () => {
+	const text =
+		"A long introduction that is omitted from the excerpt. Alongside trusted pop voices (Charli XCX, Madonna). This is a gathering of the real ones, the people worth protecting.";
+	const match = matchSearch([text], "charli", (value) => [
+		{ field: "description", text: value },
+	])[0]?.matches[0];
+	const html = renderToStaticMarkup(
+		<HiddenMatches entries={[{ label: "Description", match }]} />,
+	);
+	assert.match(
+		html,
+		/<strong>Description<\/strong><br\/>\.\.\..*pop voices \(<mark[^>]*>Charli<\/mark> XCX, Madonna\)\. This.*\.\.\./,
+	);
+	assert.doesNotMatch(html, /long introduction|worth protecting/);
+});
+
+test("shows surface the first track entry once and preserve matching description text safely", () => {
+	const fixtureShow = fixture.data[0];
+	assert.ok(fixtureShow);
+	const show = { ...fixtureShow, tagIds: [] };
+	const details = {
+		id: show.id,
+		tracklist: [
+			{ artist: "Pearl", song: "First Song" },
+			{ artist: "Other Artist", song: "Pearl Second" },
+		],
+	};
+	const matches = matchSearch([show], "pearl", (item) =>
+		showSearchFields(item, new Map(), details, "A <Pearl> broadcast"),
+	)[0]?.matches;
+	const html = renderToStaticMarkup(
+		<ShowCard
+			show={show}
+			tags={new Map()}
+			playlistSaves={[]}
+			matches={matches}
+		/>,
+	);
+	assert.equal((html.match(/Tracklist/g) ?? []).length, 1);
+	assert.match(
+		html,
+		/<strong>Tracklist<\/strong><br\/><mark[^>]*>Pearl<\/mark> — First Song/,
+	);
+	assert.doesNotMatch(html, /Pearl Second/);
+	assert.match(
+		html,
+		/<strong>Description<\/strong><br\/>A &lt;<mark[^>]*>Pearl<\/mark>&gt; broadcast/,
+	);
+	assert.match(
+		html,
+		/<\/article><div[^>]*data-hidden-matches.*<\/div><\/div>$/s,
+	);
+	const cleared = renderToStaticMarkup(
+		<ShowCard show={show} tags={new Map()} playlistSaves={[]} />,
+	);
+	assert.doesNotMatch(cleared, /data-hidden-matches/);
+});
+
+test("DJ cards hide tag chips and surface matching tags in search", () => {
+	const dj = {
+		id: 1,
+		title: "Test DJ",
+		tagIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+	};
+	const tags = new Map(
+		dj.tagIds.map((id) => [
+			id,
+			{ id, title: id >= 9 ? `Pearl ${id}` : `Tag ${id}`, color: "#fff" },
+		]),
+	);
+	const matches = matchSearch([dj], "pearl", (item) =>
+		djSearchFields(
+			item,
+			tags,
+			["Pearl Radio", "Pearl Episode"],
+			["@pearl", "https://pearl.example"],
+		),
+	)[0]?.matches;
+	const html = renderToStaticMarkup(
+		<DJCard showCount={0} base="" dj={dj} matches={matches} />,
+	);
+	assert.match(
+		html,
+		/<strong>Show<\/strong><br\/><mark[^>]*>Pearl<\/mark> Radio/,
+	);
+	assert.match(
+		html,
+		/<strong>Socials<\/strong><br\/>@<mark[^>]*>pearl<\/mark>/,
+	);
+	assert.match(html, /<strong>Tag<\/strong><br\/><mark[^>]*>Pearl<\/mark> 9/);
+	assert.doesNotMatch(html, /Pearl Episode|pearl.example|Pearl 10/);
+	const visibleTagMatches = matchSearch([dj], "Tag 1", (item) =>
+		djSearchFields(item, tags, [], []),
+	)[0]?.matches;
+	const visible = renderToStaticMarkup(
+		<DJCard showCount={0} base="" dj={dj} matches={visibleTagMatches} />,
+	);
+	assert.match(visible, /<strong>Tag<\/strong>/);
+	assert.doesNotMatch(visible, /class="tag|href="[^"]*\/tags\//);
+	const idle = renderToStaticMarkup(<DJCard showCount={0} base="" dj={dj} />);
+	assert.doesNotMatch(idle, /Tag 1|data-hidden-matches|\/tags\//);
+});

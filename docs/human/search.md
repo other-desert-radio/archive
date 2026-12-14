@@ -46,3 +46,20 @@ maybe, in that case it'd be better to have search have access to all the stores 
     getText: (item: T) => string,
   ): readonly T[]
 ```
+
+## What we search on
+
+Explore Page: Special name or tag name
+Shows Page:
+Show Name,
+Date,
+Tags,
+Arist name,
+tracklist,
+description (?)
+
+DJs Page:
+Name,
+Tags,
+Show name,
+socials

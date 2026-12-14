@@ -61,4 +61,25 @@ test("Explore renders specials alongside tags with distinct destinations", () =>
 		<ExplorePane showCounts={showCounts} tags={[]} specials={specials} />,
 	);
 	assert.match(specialsOnly, /data-explore-empty[^>]*hidden/);
+
+	const matching = renderToStaticMarkup(
+		<ExplorePane
+			showCounts={showCounts}
+			tags={tags}
+			specials={specials}
+			query=" MONDAY "
+		/>,
+	);
+	assert.match(matching, /Explore Modular Monday/);
+	assert.doesNotMatch(matching, /\/tags\//);
+
+	const empty = renderToStaticMarkup(
+		<ExplorePane
+			showCounts={showCounts}
+			tags={tags}
+			specials={specials}
+			query="special"
+		/>,
+	);
+	assert.doesNotMatch(empty, /hidden|aria-label="Explore /);
 });

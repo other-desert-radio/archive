@@ -56,6 +56,8 @@ export class ShowDetailStore {
 		return this.details.get(id);
 	}
 
+	getSnapshot = (): ReadonlyMap<number, ShowDetail> => this.details;
+
 	subscribe = (notify: () => void): (() => void) => {
 		this.listeners.add(notify);
 		return () => {
