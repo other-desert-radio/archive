@@ -136,6 +136,7 @@ export default function SearchBar({
 				aria-controls={open && entries.length > 0 ? popupId : undefined}
 				onClick={() => setOpen(true)}
 				onCompositionStart={() => {
+					setOpen(false);
 					composing.current = true;
 					cancelTimer();
 				}}
@@ -148,6 +149,7 @@ export default function SearchBar({
 					}
 				}}
 				onChange={(event) => {
+					setOpen(false);
 					const query = event.currentTarget.value;
 					cancelTimer();
 					if (query.trim() && historyCategory && !composing.current) {
@@ -180,6 +182,7 @@ export default function SearchBar({
 							setOpen(false);
 						} else {
 							input?.focus({ preventScroll: true });
+							setOpen(true);
 						}
 						onChange("");
 					}}

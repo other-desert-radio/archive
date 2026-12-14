@@ -68,6 +68,11 @@ async function historyChecks() {
 	await browser("click", 'button[aria-label="Clear search"]');
 	await browser("wait", 'button[aria-label="Search for history-clear"]');
 	await browser("fill", input, "history-idle");
+	assert.equal(await browser("eval", `!!document.querySelector('${historyList}')`), "false");
+	await browser("wait", "3100");
+	assert.equal(await browser("eval", `!!document.querySelector('${historyList}')`), "false");
+	assert.ok((await savedQueries("shows")).includes("history-idle"));
+	await browser("click", input);
 	await browser("wait", 'button[aria-label="Search for history-idle"]');
 	for (let index = 0; index < 4; index++) {
 		await browser("fill", input, `history-extra-${index}`);
