@@ -145,6 +145,8 @@
 }
 
 :global(body:has([data-category-tabs])) .search {
+	width: calc(100% + var(--category-content-inset) * 2);
+	margin-inline: calc(-1 * var(--category-content-inset));
 	position: sticky;
 	top: env(safe-area-inset-top, 0px);
 	z-index: 50;

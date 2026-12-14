@@ -10,8 +10,10 @@
 - Prefer bounded fluid sizes with `clamp()` and percentage widths over fixed
   sizes at every breakpoint. Cap images at their container width; avoid fixed
   flex bases that become heights when a row stacks into a column.
-- Keep wide listing grids aligned with the category tabs; avoid an additional
-  width cap or side inset within the shared page container.
+- Keep wide listing grids within the shared page container without an additional
+  width cap. Category-view content uses an extra `--space-xs` inset on both
+  sides, doubled to `--space-sm` from 1023px; tabs and search retain the outer
+  page alignment.
 - `BaseLayout` constrains main width; content owns horizontal spacing through
   `.page-inset`. Horizontal card rows use `.gutter-scroll` for internal padding
   so cards can scroll through both gutters while preserving first/last alignment.
