@@ -57,7 +57,10 @@ test("shows surface the first track entry once and preserve matching description
 		html,
 		/<strong>Description<\/strong> A &lt;<mark[^>]*>Pearl<\/mark>&gt; broadcast/,
 	);
-	assert.match(html, /data-hidden-matches.*<\/div><\/article>$/s);
+	assert.match(
+		html,
+		/<\/article><div[^>]*data-hidden-matches.*<\/div><\/div>$/s,
+	);
 	const cleared = renderToStaticMarkup(
 		<ShowCard show={show} tags={new Map()} playlistSaves={[]} />,
 	);

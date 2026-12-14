@@ -5,6 +5,7 @@ import { formatDate } from "../../utils/format-date";
 import { getBasePath } from "../../utils/get-base-path";
 import { SaveToPlaylistButton } from "../playlists/SaveToPlaylist";
 import HiddenMatches from "../search/HiddenMatches";
+import searchStyles from "../search/HiddenMatches.module.css";
 import HighlightedText from "../search/HighlightedText";
 import type { SearchMatch } from "../search/matchSearch";
 import TagContainer from "../TagContainer";
@@ -59,44 +60,46 @@ export default function ShowCard({
 	const detailBase = getBasePath();
 
 	return (
-		<article className={styles["show-card"]}>
-			<div className={styles["artwork"]}>
-				<SquareShowCard mode="playback" show={show} record={record} />
-			</div>
-			<div className={styles["trailing-content"]}>
-				<a
-					href={`${detailBase}/shows/${show.id}`}
-					className={styles["show-title"]}
-					aria-label={`View ${show.title}`}
-				>
-					<HighlightedText
-						text={show.title}
-						ranges={matches.find((match) => match.field === "title")?.ranges}
-					/>
-				</a>
-				<time className={styles["show-date"]} dateTime={show.date}>
-					{formatDate(show.date)}
-				</time>
-				{show.tagIds.length > 0 && (
-					<TagContainer
-						tagIds={show.tagIds}
-						tags={tags}
-						size="large"
-						matchingTagIds={matches.flatMap((match) =>
-							"tagId" in match ? [match.tagId] : [],
-						)}
-					/>
-				)}
-				{renderDJs(show.djs, detailBase, matches)}
-				{playlistSaves.length > 0 && (
-					<SaveToPlaylistButton
-						showId={show.id}
-						playlistSaves={playlistSaves}
-						showNote={false}
-						compact
-					/>
-				)}
-			</div>
+		<div className={searchStyles["result"]}>
+			<article className={styles["show-card"]}>
+				<div className={styles["artwork"]}>
+					<SquareShowCard mode="playback" show={show} record={record} />
+				</div>
+				<div className={styles["trailing-content"]}>
+					<a
+						href={`${detailBase}/shows/${show.id}`}
+						className={styles["show-title"]}
+						aria-label={`View ${show.title}`}
+					>
+						<HighlightedText
+							text={show.title}
+							ranges={matches.find((match) => match.field === "title")?.ranges}
+						/>
+					</a>
+					<time className={styles["show-date"]} dateTime={show.date}>
+						{formatDate(show.date)}
+					</time>
+					{show.tagIds.length > 0 && (
+						<TagContainer
+							tagIds={show.tagIds}
+							tags={tags}
+							size="large"
+							matchingTagIds={matches.flatMap((match) =>
+								"tagId" in match ? [match.tagId] : [],
+							)}
+						/>
+					)}
+					{renderDJs(show.djs, detailBase, matches)}
+					{playlistSaves.length > 0 && (
+						<SaveToPlaylistButton
+							showId={show.id}
+							playlistSaves={playlistSaves}
+							showNote={false}
+							compact
+						/>
+					)}
+				</div>
+			</article>
 			<HiddenMatches
 				entries={[
 					// Tracklist matches include the artist, so display a matching entry once.
@@ -116,6 +119,6 @@ export default function ShowCard({
 					},
 				]}
 			/>
-		</article>
+		</div>
 	);
 }

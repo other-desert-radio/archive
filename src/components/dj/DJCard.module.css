@@ -1,8 +1,6 @@
 .dj-card {
 	display: flex;
 	flex-direction: row;
-	flex-wrap: wrap;
-	align-content: flex-start;
 	gap: var(--space-md);
 	min-width: 0;
 	color: inherit;
