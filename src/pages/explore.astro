@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryTabs from "../components/CategoryTabs.astro";
-import ExplorePane from "../components/explore/ExplorePane";
 import ExploreSearch from "../components/explore/ExploreSearch";
 import "../components/search/SearchBar.module.css";
 import { fetchTags } from "../utils/fetch-tags";
@@ -21,17 +20,6 @@ for (const show of shows) {
     showCounts.set(tagId, (showCounts.get(tagId) ?? 0) + 1);
   }
 }
-
-// TODO: implement user sorting, maybe update tag structure to include show count
-// // this happens on the front end so its not so crazy
-const sortedTags = [...tags.values()].sort(
-  (tagA, tagB) =>
-    (showCounts.get(tagB.id) ?? 0) - (showCounts.get(tagA.id) ?? 0) ||
-    tagA.title.localeCompare(tagB.title),
-);
-const sortedSpecials = specials.sort(
-  (a, b) => b.showIds.length - a.showIds.length,
-);
 ---
 
 <BaseLayout
@@ -41,7 +29,11 @@ const sortedSpecials = specials.sort(
 >
   <CategoryTabs slot="category-tabs" active="explore" />
   <div class="page-inset">
-    <ExploreSearch client:load />
-    <ExplorePane tags={sortedTags} specials={sortedSpecials} showCounts={showCounts} />
+    <ExploreSearch
+      client:load
+      tags={[...tags.values()]}
+      specials={specials}
+      showCounts={showCounts}
+    />
   </div>
 </BaseLayout>

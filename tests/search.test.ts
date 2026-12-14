@@ -1,6 +1,48 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { filterSearch } from "../src/components/search/filterSearch";
+import { matchSearch } from "../src/components/search/matchSearch";
+
+test("field search preserves original text and literal match ranges", () => {
+	const items = ["İ + Jazz + JAZZ", "Jazz"];
+	assert.deepEqual(
+		matchSearch(items, "  + jazz ", (text) => [{ field: "tagName", text }]),
+		[
+			{
+				item: items[0],
+				matches: [
+					{
+						field: "tagName",
+						text: items[0],
+						ranges: [
+							{ start: 2, end: 8 },
+							{ start: 9, end: 15 },
+						],
+					},
+				],
+			},
+		],
+	);
+});
+
+test("field search keeps repeated fields separate and does not join values", () => {
+	const items = ["archive"];
+	const fields = () => [
+		{ field: "tagName", text: "Desert" },
+		{ field: "tagName", text: "Radio" },
+		{ field: "specialName", text: "Desert Radio" },
+	];
+	assert.deepEqual(
+		matchSearch(items, "desert radio", fields)[0]?.matches.map(
+			({ field }) => field,
+		),
+		["specialName"],
+	);
+	assert.deepEqual(matchSearch(items, "missing", fields), []);
+	assert.deepEqual(matchSearch(items, " ", fields), [
+		{ item: "archive", matches: [] },
+	]);
+});
 
 const items = Object.freeze([
 	Object.freeze({ id: 1, title: "Desert Nights", note: "Jazz" }),
