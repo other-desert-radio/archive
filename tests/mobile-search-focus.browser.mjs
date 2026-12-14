@@ -42,6 +42,17 @@ try {
    await browser("wait", "[data-category-tabs][data-revealed]");
    assert.equal(await evaluate("scrollY"), 600, "mobile search preserves scroll position");
    assert.equal(await evaluate(`document.activeElement === document.querySelector('${input}')`), true, "focus survives tab reveal");
+   await browser("wait", "--fn", "document.querySelector('[data-archive-search]').getAnimations().length === 0");
+   const pinnedTop = await evaluate("document.querySelector('[data-archive-search]').getBoundingClientRect().top");
+   for (const y of [850, 800]) {
+    await evaluate(`window.scrollTo(0, ${y}); true`);
+    await evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))");
+    assert.equal(await evaluate("document.querySelector('[data-category-tabs]').hasAttribute('data-revealed')"), true, "focused mobile search keeps tabs revealed while scrolling");
+    assert.ok(Math.abs(await evaluate("document.querySelector('[data-archive-search]').getBoundingClientRect().top") - pinnedTop) < 1, "focused search stays pinned");
+    assert.equal(await evaluate(`document.activeElement === document.querySelector('${input}')`), true);
+   }
+   await evaluate("document.activeElement.blur(); window.scrollTo(0, 850); true");
+   await browser("wait", "--fn", "!document.querySelector('[data-category-tabs]').hasAttribute('data-revealed')");
   }
 
  }

@@ -62,7 +62,10 @@ export function setupCategoryTabsScrollBehavior(): void {
 			} else if (distance <= -8) {
 				revealed = true;
 			}
-			const focused = strip.contains(document.activeElement);
+			const focused =
+				strip.contains(document.activeElement) ||
+				(window.matchMedia("(max-width: 600px)").matches &&
+					!!search?.contains(document.activeElement));
 			tabs.toggleAttribute(
 				"data-animated",
 				floating && (tabs.hasAttribute("data-animated") || revealed || focused),
@@ -126,7 +129,8 @@ export function setupCategoryTabsScrollBehavior(): void {
 		observer.observe(strip);
 		window.addEventListener("scroll", schedule, { passive: true });
 		window.addEventListener("pageshow", schedule);
-		strip.addEventListener("focusout", schedule);
+		document.addEventListener("focusin", schedule);
+		document.addEventListener("focusout", schedule);
 		document.addEventListener("pointermove", revealFromSearch);
 		document.addEventListener("click", revealFromMobileSearch);
 		dispose = () => {
@@ -134,7 +138,8 @@ export function setupCategoryTabsScrollBehavior(): void {
 			cancelAnimationFrame(frame);
 			window.removeEventListener("scroll", schedule);
 			window.removeEventListener("pageshow", schedule);
-			strip.removeEventListener("focusout", schedule);
+			document.removeEventListener("focusin", schedule);
+			document.removeEventListener("focusout", schedule);
 			document.removeEventListener("pointermove", revealFromSearch);
 			document.removeEventListener("click", revealFromMobileSearch);
 		};

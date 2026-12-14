@@ -69,7 +69,8 @@ background masks content behind the reveal. Tab height is reserved in flow and
 measured on resize; search retains its flow height when floating. Safe-area insets
 apply to both. Hidden tabs are inert, and reduced motion disables the 180ms
 transitions. At 600px and below, tapping the floating search input focuses it
-and reveals the tabs without scrolling the page. Astro navigation rebinds the controller and clears reveal offsets.
+and reveals the tabs without scrolling the page. Search and tabs stay pinned
+while search has focus; after blur, normal directional hiding resumes. Astro navigation rebinds the controller and clears reveal offsets.
 Navigation items wrap naturally when
 their combined widths exceed the available space. Keep the return link together, and
 allow the navigation title to wrap within its own line on tiny screens.
