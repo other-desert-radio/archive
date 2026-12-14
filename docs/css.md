@@ -63,8 +63,8 @@ tags, at 320px, 332px, 750px, 1440px, and wide desktop widths.
 Category tabs and the playlist title/actions share the scroll reveal controller
 and floating search styles. The playlist header includes its title, rename/delete
 controls and storage notice; detail navigation scrolls away above it.
-Category tabs keep their expanded size on one row, with smaller fluid text and
-reduced gaps at 750px and below and spread across the width at 600px and below.
+Category tabs stay on one row, with 75% of the large tab font size and reduced
+gaps at 750px and below. Tabs stay left aligned at every viewport width.
 On category pages the title scrolls away and search sticks at the viewport top
 without changing width. After the tabs leave the viewport, 8px of upward movement
 reveals them above search; 8px downward hides them. Mouse movement within 24 CSS
