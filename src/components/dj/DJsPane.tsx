@@ -86,8 +86,14 @@ export default function DJsPane({
 			<SearchBar historyCategory="djs" value={query} onChange={setQuery} />
 			{matchingDJs.length === 0 && <p>No DJs found.</p>}
 			<div className={styles["djs-container-grid"]}>
-				{matchingDJs.map(({ item: dj }) => (
-					<DJCard key={dj.id} base={detailBase} dj={dj} tags={tags} />
+				{matchingDJs.map(({ item: dj, matches }) => (
+					<DJCard
+						key={dj.id}
+						base={detailBase}
+						dj={dj}
+						tags={tags}
+						matches={matches}
+					/>
 				))}
 			</div>
 		</>

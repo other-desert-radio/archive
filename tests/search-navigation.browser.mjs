@@ -68,6 +68,11 @@ async function historyChecks() {
 	await browser("click", 'button[aria-label="Clear search"]');
 	await browser("wait", 'button[aria-label="Search for history-clear"]');
 	await browser("fill", input, "history-idle");
+	assert.equal(await browser("eval", `!!document.querySelector('${historyList}')`), "false");
+	await browser("wait", "3100");
+	assert.equal(await browser("eval", `!!document.querySelector('${historyList}')`), "false");
+	assert.ok((await savedQueries("shows")).includes("history-idle"));
+	await browser("click", input);
 	await browser("wait", 'button[aria-label="Search for history-idle"]');
 	for (let index = 0; index < 4; index++) {
 		await browser("fill", input, `history-extra-${index}`);
@@ -80,7 +85,14 @@ async function historyChecks() {
 		return list.children.length === 7 && list.scrollHeight > list.clientHeight && getComputedStyle(document.querySelector('${input}')).backgroundColor === 'rgb(255, 255, 255)';
 	})()`), "true");
 	await browser("eval", `document.querySelector('button[aria-label="Search for history-enter"]').scrollIntoView({block:'nearest'})`);
-	await browser("click", 'button[aria-label="Search for history-enter"]');
+	// Model mobile browsers that blur the input without focusing the tapped button.
+	await browser("eval", `(() => {
+		const button = document.querySelector('button[aria-label="Search for history-enter"]');
+		const press = new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerType: 'touch' });
+		button.dispatchEvent(press);
+		if (!press.defaultPrevented) document.querySelector('${input}').blur();
+		if (button.isConnected) button.click();
+	})()`);
 	await waitForQuery("history-enter");
 	assert.equal(await browser("eval", `!!document.querySelector('${historyList}')`), "false");
 	await browser("click", input);

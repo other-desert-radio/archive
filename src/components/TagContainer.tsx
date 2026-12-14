@@ -5,9 +5,15 @@ type Props = {
 	tagIds: number[];
 	tags: TagMap;
 	size: "normal" | "large";
+	matchingTagIds?: readonly number[] | undefined;
 };
 
-export default function TagContainer({ tagIds, tags, size }: Props) {
+export default function TagContainer({
+	tagIds,
+	tags,
+	size,
+	matchingTagIds,
+}: Props) {
 	return (
 		<div className="tag-container">
 			{tagIds.map((id) => {
@@ -18,7 +24,14 @@ export default function TagContainer({ tagIds, tags, size }: Props) {
 					return null;
 				}
 
-				return <TagView key={tag.id} tag={tag} size={size} />;
+				return (
+					<TagView
+						key={tag.id}
+						tag={tag}
+						size={size}
+						dimmed={!!matchingTagIds?.length && !matchingTagIds.includes(id)}
+					/>
+				);
 			})}
 		</div>
 	);

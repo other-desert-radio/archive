@@ -1,0 +1,6 @@
+.match {
+	/* Inset the highlight by 2px vertically to avoid a tall block around the text. */
+	background:
+		linear-gradient(#ffd415, #ffd415) center / 100% calc(100% - 4px) no-repeat;
+	color: #000;
+}
