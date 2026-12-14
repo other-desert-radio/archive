@@ -51,7 +51,8 @@ export default function HiddenMatches({ entries }: Props) {
 				({ label, match }) =>
 					match && (
 						<p key={label}>
-							<strong>{label}</strong>{" "}
+							<strong>{label}</strong>
+							<br />
 							<HighlightedText text={match.text} ranges={match.ranges} />
 						</p>
 					),

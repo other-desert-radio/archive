@@ -20,7 +20,7 @@ test("description excerpts keep context around the first match and rebase highli
 	);
 	assert.match(
 		html,
-		/<strong>Description<\/strong> \.\.\..*pop voices \(<mark[^>]*>Charli<\/mark> XCX, Madonna\)\. This.*\.\.\./,
+		/<strong>Description<\/strong><br\/>\.\.\..*pop voices \(<mark[^>]*>Charli<\/mark> XCX, Madonna\)\. This.*\.\.\./,
 	);
 	assert.doesNotMatch(html, /long introduction|worth protecting/);
 });
@@ -50,12 +50,12 @@ test("shows surface the first track entry once and preserve matching description
 	assert.equal((html.match(/Tracklist/g) ?? []).length, 1);
 	assert.match(
 		html,
-		/<strong>Tracklist<\/strong> <mark[^>]*>Pearl<\/mark> — First Song/,
+		/<strong>Tracklist<\/strong><br\/><mark[^>]*>Pearl<\/mark> — First Song/,
 	);
 	assert.doesNotMatch(html, /Pearl Second/);
 	assert.match(
 		html,
-		/<strong>Description<\/strong> A &lt;<mark[^>]*>Pearl<\/mark>&gt; broadcast/,
+		/<strong>Description<\/strong><br\/>A &lt;<mark[^>]*>Pearl<\/mark>&gt; broadcast/,
 	);
 	assert.match(
 		html,
@@ -90,9 +90,15 @@ test("DJ cards surface show titles, socials and tags beyond the displayed limit"
 	const html = renderToStaticMarkup(
 		<DJCard base="" dj={dj} tags={tags} matches={matches} />,
 	);
-	assert.match(html, /<strong>Show<\/strong> <mark[^>]*>Pearl<\/mark> Radio/);
-	assert.match(html, /<strong>Socials<\/strong> @<mark[^>]*>pearl<\/mark>/);
-	assert.match(html, /<strong>Tag<\/strong> <mark[^>]*>Pearl<\/mark> 9/);
+	assert.match(
+		html,
+		/<strong>Show<\/strong><br\/><mark[^>]*>Pearl<\/mark> Radio/,
+	);
+	assert.match(
+		html,
+		/<strong>Socials<\/strong><br\/>@<mark[^>]*>pearl<\/mark>/,
+	);
+	assert.match(html, /<strong>Tag<\/strong><br\/><mark[^>]*>Pearl<\/mark> 9/);
 	assert.doesNotMatch(html, /Pearl Episode|pearl.example|Pearl 10/);
 	const visibleTagMatches = matchSearch([dj], "Tag 1", (item) =>
 		djSearchFields(item, tags, [], []),
