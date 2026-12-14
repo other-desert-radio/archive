@@ -137,7 +137,15 @@ export default function SearchBar({
 					placeholder="SEARCH..."
 					value={value}
 					aria-controls={open && entries.length > 0 ? popupId : undefined}
-					onClick={() => setOpen(true)}
+					onClick={(event) => {
+						setOpen(true);
+						if (
+							matchMedia("(max-width: 600px)").matches &&
+							root.current?.hasAttribute("data-stuck")
+						) {
+							event.currentTarget.focus({ preventScroll: true });
+						}
+					}}
 					onCompositionStart={() => {
 						setOpen(false);
 						composing.current = true;

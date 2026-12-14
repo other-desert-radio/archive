@@ -18,14 +18,21 @@ export function setupCategoryTabsScrollBehavior(): void {
 		if (!tabs || !strip) {
 			return;
 		}
-		let lastY = Math.max(0, window.scrollY);
+		function scrollPosition() {
+			// Ignore mobile rubber-band movement beyond either end of the document.
+			return Math.min(
+				Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+				Math.max(0, window.scrollY),
+			);
+		}
+		let lastY = scrollPosition();
 		let distance = 0;
 		let revealed = false;
 		let frame = 0;
 		let threshold = 0;
 		const update = () => {
 			frame = 0;
-			const y = Math.max(0, window.scrollY);
+			const y = scrollPosition();
 			const delta = y - lastY;
 			if (delta) {
 				distance = scrollDirectionDistance(distance, delta);
@@ -98,6 +105,18 @@ export function setupCategoryTabsScrollBehavior(): void {
 				schedule();
 			}
 		}
+		function revealFromMobileSearch(event: MouseEvent) {
+			if (
+				window.matchMedia("(max-width: 600px)").matches &&
+				tabs?.hasAttribute("data-floating") &&
+				event.target instanceof HTMLInputElement &&
+				event.target.closest("[data-archive-search]")
+			) {
+				revealed = true;
+				distance = 0;
+				schedule();
+			}
+		}
 		const observer = new ResizeObserver(() => {
 			tabs.style.setProperty("--tabs-height", `${strip.offsetHeight}px`);
 			threshold =
@@ -109,6 +128,7 @@ export function setupCategoryTabsScrollBehavior(): void {
 		window.addEventListener("pageshow", schedule);
 		strip.addEventListener("focusout", schedule);
 		document.addEventListener("pointermove", revealFromSearch);
+		document.addEventListener("click", revealFromMobileSearch);
 		dispose = () => {
 			observer.disconnect();
 			cancelAnimationFrame(frame);
@@ -116,6 +136,7 @@ export function setupCategoryTabsScrollBehavior(): void {
 			window.removeEventListener("pageshow", schedule);
 			strip.removeEventListener("focusout", schedule);
 			document.removeEventListener("pointermove", revealFromSearch);
+			document.removeEventListener("click", revealFromMobileSearch);
 		};
 	}
 	initialize();
