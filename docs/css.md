@@ -67,7 +67,7 @@ pixels of the floating search bar also reveals the tabs using the same animation
 touch input does not. Mobile overscroll beyond the page edges is ignored. A stationary copy of the page
 background masks content behind the reveal. Tab height is reserved in flow and
 measured on resize; search retains its flow height when floating. Safe-area insets
-apply to both. Hidden tabs are inert, and reduced motion disables the 180ms
+apply to both. Hidden tabs are inert, and reduced motion disables the 240ms
 transitions. At 600px and below, tapping the floating search input focuses it
 and reveals the tabs without scrolling the page. Search and tabs stay pinned
 while search has focus; after blur, normal directional hiding resumes. Astro navigation rebinds the controller and clears reveal offsets.

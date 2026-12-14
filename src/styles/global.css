@@ -162,7 +162,7 @@ body:has([data-category-tabs]) main::before {
 		var(--site-background-color) var(--site-background-image) center / cover
 		no-repeat;
 	clip-path: inset(0 0 100%);
-	transition: clip-path 180ms ease;
+	transition: clip-path 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 body:has([data-category-tabs][data-floating][data-revealed]) main::before {
 	clip-path: inset(

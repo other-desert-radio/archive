@@ -149,7 +149,7 @@
 	top: env(safe-area-inset-top, 0px);
 	z-index: 50;
 	transform: translateY(var(--revealed-tabs-height, 0px));
-	transition: transform 180ms ease;
+	transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 	/* Keep the same flow height when search starts floating. */
 	padding-block: var(--space-xs);
 }
