@@ -82,4 +82,12 @@ const isExplorePage =
     max-width: none;
   }
 
+  @media (min-width: 1023px) {
+    body:has([data-category-tabs]) main {
+      width: calc(100% - 10rem);
+      max-width: none;
+      margin-left: 10rem;
+      margin-right: 0;
+    }
+  }
 </style>

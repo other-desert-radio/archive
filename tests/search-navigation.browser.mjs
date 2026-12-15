@@ -140,6 +140,20 @@ try {
 	const tags = (await file("public/resources/tags.json").json()).data;
 	await browser("open", `http://127.0.0.1:${server.port}/`);
 	await browser("wait", "--fn", "!document.querySelector('main astro-island').hasAttribute('ssr') && !document.querySelector('main [role=status]')");
+	await browser("set", "viewport", "1440", "900");
+	await browser("eval", "window.scrollTo(0, 700)");
+	await browser("wait", "--fn", "document.querySelector('[data-archive-search]').hasAttribute('data-stuck')");
+	assert.equal(await browser("eval", `(() => {
+		const strip = document.querySelector('[data-category-tabs] [data-scroll-reveal-strip]');
+		const search = document.querySelector('[data-archive-search]');
+		return !strip.inert && strip.getBoundingClientRect().left === 32 &&
+			search.querySelector('input').getBoundingClientRect().top === 80 &&
+			getComputedStyle(strip, '::before').boxShadow !== 'none' &&
+			[...strip.querySelectorAll('a')].every(link => link.textContent === link.textContent.toLowerCase());
+	})()`), "true");
+	await browser("focus", '[data-category-tabs] a');
+	await browser("wait", "--fn", "getComputedStyle(document.querySelector('[data-category-tabs] [data-scroll-reveal-strip]'), '::before').left === '-32px'");
+	await browser("eval", "document.activeElement.blur(); window.scrollTo(0, 0)");
 	await historyChecks();
 	console.log("Search history saves, deletion focus, white background, and outside dismissal pass.");
 	if (!process.argv.includes("--history-only")) {

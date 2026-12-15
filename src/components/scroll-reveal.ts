@@ -49,6 +49,32 @@ export function setupScrollRevealBehavior(): void {
 			const searchThreshold = anchor
 				? anchor.getBoundingClientRect().top + y
 				: undefined;
+			if (
+				header.hasAttribute("data-category-tabs") &&
+				window.matchMedia("(min-width: 1023px)").matches
+			) {
+				for (const attribute of [
+					"data-floating",
+					"data-revealed",
+					"data-animated",
+					"data-docking",
+				]) {
+					header.removeAttribute(attribute);
+				}
+				strip.inert = false;
+				root.style.setProperty("--revealed-header-height", "0px");
+				root.style.setProperty("--search-mask-height", "0px");
+				search?.style.setProperty("--search-reveal-offset", "0px");
+				search?.toggleAttribute(
+					"data-stuck",
+					searchThreshold !== undefined &&
+						y >
+							searchThreshold -
+								(search ? Number.parseFloat(getComputedStyle(search).top) : 0) +
+								1,
+				);
+				return;
+			}
 			const focused =
 				strip.contains(document.activeElement) ||
 				(window.matchMedia("(max-width: 600px)").matches &&

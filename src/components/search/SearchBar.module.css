@@ -203,3 +203,9 @@
 :global(body:has([data-scroll-reveal][data-docking])) .search {
 	transition: none;
 }
+
+@media (min-width: 1023px) {
+	:global(body:has([data-category-tabs])) .search {
+		top: calc(5rem - var(--space-xs));
+	}
+}

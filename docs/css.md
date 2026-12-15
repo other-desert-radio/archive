@@ -65,7 +65,12 @@ and floating search styles. The playlist header includes its title, rename/delet
 controls and storage notice; detail navigation scrolls away above it.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
-On category pages the title scrolls away and search sticks at the viewport top
+From 1023px, category navigation floats on the left with a shadow; its white
+background expands to the viewport edges on hover or keyboard focus using the
+backend pane’s 180ms animation. Content reserves space beside it, and floating
+search aligns with its top edge. Below 1023px, category tabs retain their horizontal
+scroll reveal behavior.
+On mobile category pages the title scrolls away and search sticks at the viewport top
 without changing width. After the tabs leave the viewport, 8px of upward movement
 reveals them above search; 8px downward hides them. Mouse movement within 24 CSS
 pixels of the floating search bar also reveals the tabs using the same animation;

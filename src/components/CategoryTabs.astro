@@ -22,26 +22,26 @@ const { active } = Astro.props;
           data-astro-prefetch="viewport"
           aria-label="Explore archive"
           href={`${base}explore`}
-          aria-current={active === "explore" ? "page" : undefined}>EXPLORE</a
+          aria-current={active === "explore" ? "page" : undefined}>explore</a
         >
         <!--- TODO: have explore be the base -->
         <a
           data-astro-prefetch="viewport"
           aria-label="Browse shows"
           href={base}
-          aria-current={active === "shows" ? "page" : undefined}>SHOWS</a
+          aria-current={active === "shows" ? "page" : undefined}>shows</a
         >
         <a
           data-astro-prefetch="viewport"
           aria-label="Browse DJs"
           href={`${base}djs`}
-          aria-current={active === "djs" ? "page" : undefined}>DJs</a
+          aria-current={active === "djs" ? "page" : undefined}>djs</a
         >
         <a
           data-astro-prefetch="viewport"
           aria-label="View listening history"
           href={`${base}history`}
-          aria-current={active === "history" ? "page" : undefined}>SAVED</a
+          aria-current={active === "history" ? "page" : undefined}>saved</a
         >
       </div>
     </nav>
@@ -115,5 +115,63 @@ const { active } = Astro.props;
 
   .explore-tabs a:not([aria-current="page"]) {
     color: black;
+  }
+  @media (min-width: 1023px) {
+    .category-tabs {
+      height: 0;
+    }
+
+    .tabs-strip {
+      position: fixed;
+      top: 5rem;
+      left: 2rem;
+      padding: 1.25rem;
+      isolation: isolate;
+    }
+
+    .tabs-strip::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 20%);
+      transition: top 180ms ease, left 180ms ease, width 180ms ease, height 180ms ease;
+    }
+
+    .tabs-strip:has(a:focus-visible)::before {
+      top: -5rem;
+      left: -2rem;
+      width: calc(100% + 2rem);
+      height: 100vh;
+    }
+
+    .tabs-inset {
+      padding: 0;
+    }
+
+    .tabs {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tabs-strip:hover::before {
+        top: -5rem;
+        left: -2rem;
+        width: calc(100% + 2rem);
+        height: 100vh;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tabs-strip::before {
+      transition: none;
+    }
   }
 </style>
