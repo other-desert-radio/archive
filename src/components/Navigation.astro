@@ -204,6 +204,10 @@ const title = (() => {
     max-width: 100%;
   }
 
+  header:has([data-category-tabs]) > nav {
+    display: none;
+  }
+
   header:has([data-category-tabs]),
   header[data-playlist-nav] {
     position: relative;

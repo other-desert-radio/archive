@@ -99,31 +99,6 @@ export function setupScrollRevealBehavior(): void {
 				frame = requestAnimationFrame(update);
 			}
 		}
-		function revealFromSearch(event: PointerEvent) {
-			if (
-				revealed ||
-				event.pointerType !== "mouse" ||
-				!window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
-				!header?.hasAttribute("data-floating")
-			) {
-				return;
-			}
-			const bounds = document
-				.querySelector<HTMLElement>("[data-archive-search]")
-				?.getBoundingClientRect();
-			const proximity = 24;
-			if (
-				bounds &&
-				event.clientX >= bounds.left - proximity &&
-				event.clientX <= bounds.right + proximity &&
-				event.clientY >= bounds.top - proximity &&
-				event.clientY <= bounds.bottom + proximity
-			) {
-				revealed = true;
-				distance = 0;
-				schedule();
-			}
-		}
 		function revealFromMobileSearch(event: MouseEvent) {
 			if (
 				window.matchMedia("(max-width: 600px)").matches &&
@@ -149,7 +124,6 @@ export function setupScrollRevealBehavior(): void {
 		window.addEventListener("pageshow", schedule);
 		document.addEventListener("focusin", schedule);
 		document.addEventListener("focusout", schedule);
-		document.addEventListener("pointermove", revealFromSearch);
 		document.addEventListener("click", revealFromMobileSearch);
 		dispose = () => {
 			observer.disconnect();
@@ -158,7 +132,6 @@ export function setupScrollRevealBehavior(): void {
 			window.removeEventListener("pageshow", schedule);
 			document.removeEventListener("focusin", schedule);
 			document.removeEventListener("focusout", schedule);
-			document.removeEventListener("pointermove", revealFromSearch);
 			document.removeEventListener("click", revealFromMobileSearch);
 		};
 	}

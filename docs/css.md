@@ -65,11 +65,10 @@ and floating search styles. The playlist header includes its title, rename/delet
 controls and storage notice; detail navigation scrolls away above it.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
-On category pages the title scrolls away and search sticks at the viewport top
+Category pages omit the black detail navbar and place the archive title inside the
+tab strip at the top of the page. The title reveals with the tabs, and search sticks at the viewport top
 without changing width. After the tabs leave the viewport, 8px of upward movement
-reveals them above search; 8px downward hides them. Mouse movement within 24 CSS
-pixels of the floating search bar also reveals the tabs using the same animation;
-touch input does not. Mobile overscroll beyond the page edges is ignored. A stationary copy of the page
+reveals them above search; 8px downward hides them. Pointer movement does not reveal the tabs. Mobile overscroll beyond the page edges is ignored. A stationary copy of the page
 background masks content behind the reveal. Tab height is reserved in flow and
 measured on resize; search retains its flow height when floating. Safe-area insets
 apply to both. Hidden tabs are inert, and reduced motion disables the 240ms
