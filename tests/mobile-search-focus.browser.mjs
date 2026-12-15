@@ -55,6 +55,11 @@ try {
    await browser("wait", "--fn", "!document.querySelector('[data-category-tabs]').hasAttribute('data-revealed')");
   }
 
+  await browser("fill", input, "a");
+  await browser("wait", "--fn", "scrollY === 0");
+  assert.equal(await evaluate(`document.activeElement === document.querySelector('${input}')`), true, "typing scrolls to top without losing focus");
+  await browser("fill", input, "");
+
  }
  await browser("open", new URL("djs", server.url).href);
  await browser("wait", "--fn", "!!document.querySelector('[data-archive-search]') && !document.querySelector('main astro-island[ssr]') && !document.querySelector('main [role=status]')");
