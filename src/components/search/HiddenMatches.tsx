@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import styles from "./HiddenMatches.module.css";
 import HighlightedText from "./HighlightedText";
 import type { SearchField, SearchMatch } from "./matchSearch";
 
 type Props = {
+	children?: ReactNode;
 	entries: {
 		label: string;
 		match: SearchMatch<SearchField<string>> | undefined;
@@ -35,14 +37,14 @@ function descriptionExcerpt(match: SearchMatch<SearchField<string>>) {
 }
 
 /** Callers select the first match per hidden field; ranges refer to its original text. */
-export default function HiddenMatches({ entries }: Props) {
+export default function HiddenMatches({ entries, children }: Props) {
 	const matchingEntries = entries
 		.filter((entry) => entry.match !== undefined)
 		.map(({ label, match }) => ({
 			label,
 			match: match?.field === "description" ? descriptionExcerpt(match) : match,
 		}));
-	if (matchingEntries.length === 0) {
+	if (matchingEntries.length === 0 && !children) {
 		return null;
 	}
 	return (
@@ -57,6 +59,7 @@ export default function HiddenMatches({ entries }: Props) {
 						</p>
 					),
 			)}
+			{children}
 		</div>
 	);
 }

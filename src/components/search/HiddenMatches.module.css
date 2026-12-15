@@ -6,12 +6,15 @@
 }
 
 .matches {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
 	width: 100%;
 	min-width: 0;
 	box-sizing: border-box;
 	background-color: #fff;
 	color: #000;
-	padding: var(--space-sm);
+	padding: var(--space-md);
 	overflow-wrap: anywhere;
 }
 
@@ -19,6 +22,8 @@
 	margin: 0;
 }
 
-.matches p + p {
-	margin-top: var(--space-xs);
+.tag-matches {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
 }

@@ -91,6 +91,7 @@ export default function DJsPane({
 			<div className={styles["djs-container-grid"]}>
 				{matchingDJs.map(({ item: dj, matches }) => (
 					<DJCard
+						tags={tags}
 						key={dj.id}
 						base={detailBase}
 						dj={dj}

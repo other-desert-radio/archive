@@ -1,22 +1,32 @@
-import type { DJ, HydratedDJ } from "../../patterns";
+import type { DJ, HydratedDJ, TagMap } from "../../patterns";
 import HiddenMatches from "../search/HiddenMatches";
 import searchStyles from "../search/HiddenMatches.module.css";
 import HighlightedText from "../search/HighlightedText";
 import type { SearchMatch } from "../search/matchSearch";
+import TagContainer from "../TagContainer";
 import styles from "./DJCard.module.css";
 import type { djSearchFields } from "./dj-search-fields";
 
 type Props = {
 	dj: DJ & Pick<HydratedDJ, "showTitle">;
 	base: string;
+	tags: TagMap;
 	showCount: number;
 	matches?:
 		| SearchMatch<ReturnType<typeof djSearchFields>[number]>[]
 		| undefined;
 };
 
-export default function DJCard({ dj, base, showCount, matches = [] }: Props) {
-	const tagCount = new Set(dj.tagIds).size;
+export default function DJCard({
+	dj,
+	base,
+	tags,
+	showCount,
+	matches = [],
+}: Props) {
+	const matchingTagIds = matches.flatMap((match) =>
+		"tagId" in match ? [match.tagId] : [],
+	);
 
 	return (
 		<div className={searchStyles["result"]}>
@@ -53,27 +63,30 @@ export default function DJCard({ dj, base, showCount, matches = [] }: Props) {
 					)}
 					<p className={styles["counts"]}>
 						{showCount} {showCount === 1 ? "show" : "shows"}
-						<br />
-						{tagCount} {tagCount === 1 ? "tag" : "tags"}
 					</p>
 				</div>
 			</article>
 			<HiddenMatches
 				entries={[
 					{
-						label: "Show",
+						label: "Show Title",
 						match: matches.find((match) => match.field === "showTitle"),
 					},
 					{
 						label: "Socials",
 						match: matches.find((match) => match.field === "socials"),
 					},
-					{
-						label: "Tag",
-						match: matches.find((match) => "tagId" in match),
-					},
 				]}
-			/>
+			>
+				{matchingTagIds.length > 0 && (
+					<div className={searchStyles["tag-matches"]}>
+						<p>
+							<strong>Tags</strong>
+						</p>
+						<TagContainer tagIds={matchingTagIds} tags={tags} size="large" />
+					</div>
+				)}
+			</HiddenMatches>
 		</div>
 	);
 }

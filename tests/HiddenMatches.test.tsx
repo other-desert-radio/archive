@@ -88,26 +88,39 @@ test("DJ cards hide tag chips and surface matching tags in search", () => {
 		),
 	)[0]?.matches;
 	const html = renderToStaticMarkup(
-		<DJCard showCount={0} base="" dj={dj} matches={matches} />,
+		<DJCard tags={tags} showCount={0} base="" dj={dj} matches={matches} />,
 	);
 	assert.match(
 		html,
-		/<strong>Show<\/strong><br\/><mark[^>]*>Pearl<\/mark> Radio/,
+		/<strong>Show Title<\/strong><br\/><mark[^>]*>Pearl<\/mark> Radio/,
 	);
 	assert.match(
 		html,
 		/<strong>Socials<\/strong><br\/>@<mark[^>]*>pearl<\/mark>/,
 	);
-	assert.match(html, /<strong>Tag<\/strong><br\/><mark[^>]*>Pearl<\/mark> 9/);
-	assert.doesNotMatch(html, /Pearl Episode|pearl.example|Pearl 10/);
+	assert.match(html, /class="tag tag-large"[^>]*>Pearl 9<\/a>/);
+	assert.match(html, /class="tag tag-large"[^>]*>Pearl 10<\/a>/);
+	assert.match(html, /<strong>Tags<\/strong>/);
+	assert.doesNotMatch(html, /Pearl Episode|pearl.example/);
 	const visibleTagMatches = matchSearch([dj], "Tag 1", (item) =>
 		djSearchFields(item, tags, [], []),
 	)[0]?.matches;
 	const visible = renderToStaticMarkup(
-		<DJCard showCount={0} base="" dj={dj} matches={visibleTagMatches} />,
+		<DJCard
+			tags={tags}
+			showCount={0}
+			base=""
+			dj={dj}
+			matches={visibleTagMatches}
+		/>,
 	);
-	assert.match(visible, /<strong>Tag<\/strong>/);
-	assert.doesNotMatch(visible, /class="tag|href="[^"]*\/tags\//);
-	const idle = renderToStaticMarkup(<DJCard showCount={0} base="" dj={dj} />);
-	assert.doesNotMatch(idle, /Tag 1|data-hidden-matches|\/tags\//);
+	assert.match(visible, /class="tag tag-large"[^>]*>Tag 1<\/a>/);
+	assert.match(visible, /<strong>Tags<\/strong>/);
+	const idle = renderToStaticMarkup(
+		<DJCard tags={tags} showCount={0} base="" dj={dj} />,
+	);
+	assert.doesNotMatch(
+		idle,
+		/Tag 1|<strong>Tags|data-hidden-matches|\/tags\/|10 tags/,
+	);
 });
