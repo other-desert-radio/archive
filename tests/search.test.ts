@@ -1,32 +1,34 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { djSearchFields } from "../src/components/dj/dj-search-fields";
+import {
+	djRanking,
+	djSearchFields,
+} from "../src/components/dj/dj-search-fields";
 import { filterSearch } from "../src/components/search/filterSearch";
 import { matchSearch } from "../src/components/search/matchSearch";
-import { showSearchFields } from "../src/components/shows/utils/show-search-fields";
+import {
+	showRanking,
+	showSearchFields,
+} from "../src/components/shows/utils/show-search-fields";
 
-test("DJ search includes hidden tags, profile and episode titles, and social destinations", () => {
+test("DJ search includes hidden tags and profile and episode titles, excluding socials", () => {
 	const dj = {
 		id: 1,
 		title: "Desert DJ",
 		tagIds: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 		showTitle: "Night Shift",
+		socials: '<a href="https://example.com/profile">@handle</a>',
 	};
 	const tags = new Map([[9, { id: 9, title: "Ambient", color: "#fff" }]]);
-	const fields = djSearchFields(
-		dj,
-		tags,
-		["Episode One"],
-		["@desert", "https://example.com/profile"],
-	);
-	for (const query of [
-		"desert dj",
-		"night shift",
-		"episode one",
-		"@desert",
-		"example.com",
-	]) {
+	const fields = djSearchFields(dj, tags, ["Episode One"]);
+	for (const query of ["desert dj", "night shift", "episode one"]) {
 		assert.equal(matchSearch([dj], query, () => fields).length, 1);
+	}
+	for (const query of ["@handle", "example.com"]) {
+		assert.deepEqual(
+			matchSearch([dj], query, () => fields),
+			[],
+		);
 	}
 	assert.deepEqual(matchSearch([dj], "ambient", () => fields)[0]?.matches[0], {
 		field: "tagName",
@@ -158,4 +160,65 @@ test("search uses only caller-selected fields", () => {
 test("unmatched queries and empty datasets return no results", () => {
 	assert.deepEqual(filterSearch(items, "ocean", stringify), []);
 	assert.deepEqual(filterSearch([], "desert", stringify), []);
+});
+
+test("ranked search uses the best field and preserves ties, highlights, and blank order", () => {
+	const checkRanking = <Key extends string>(
+		ranking: readonly Key[],
+		expected: Key[],
+	) => {
+		const fields = ranking;
+		const items = [...fields, fields[0]]
+			.filter((field): field is Key => field !== undefined)
+			.map((field) => ({
+				field,
+				text: "match",
+			}))
+			.reverse();
+
+		const results = matchSearch(items, "match", (item) => [item], ranking);
+		assert.deepEqual(
+			results.map(({ item }) => item.field),
+			[expected[0], ...expected],
+		);
+		assert.deepEqual(
+			matchSearch(items, " ", (item) => [item], ranking).map(
+				({ item }) => item,
+			),
+			items,
+		);
+		assert.deepEqual(
+			matchSearch(items, "match", (item) => [item]).map(({ item }) => item),
+			items,
+		);
+	};
+	checkRanking(showRanking, [
+		"title",
+		"date",
+		"isoDate",
+		"djName",
+		"description",
+		"tagName",
+		"tracklist",
+		"trackArtist",
+	]);
+	checkRanking(djRanking, ["name", "showTitle", "tagName"]);
+	const items = [
+		[
+			{ field: "description" as const, text: "match" },
+			{ field: "title" as const, text: "match" },
+		],
+		[{ field: "djName" as const, text: "match" }],
+	];
+	const results = matchSearch(items, "match", (fields) => fields, showRanking);
+	assert.equal(results[0]?.item, items[0]);
+	assert.deepEqual(
+		results[0]?.matches.map(({ field }) => field),
+		["description", "title"],
+	);
+	assert.deepEqual(results[0]?.matches[0]?.ranges, [{ start: 0, end: 5 }]);
+	assert.deepEqual(
+		matchSearch(items, "missing", (fields) => fields, showRanking),
+		[],
+	);
 });

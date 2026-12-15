@@ -72,10 +72,6 @@ export default function DJCard({
 						label: "Show Title",
 						match: matches.find((match) => match.field === "showTitle"),
 					},
-					{
-						label: "Socials",
-						match: matches.find((match) => match.field === "socials"),
-					},
 				]}
 			>
 				{matchingTagIds.length > 0 && (

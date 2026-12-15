@@ -8,6 +8,7 @@ import DJCard from "./DJCard";
 import styles from "./DJsPane.module.css";
 import {
 	type DJShow,
+	djRanking,
 	djSearchFields,
 	type SearchableDJ,
 } from "./dj-search-fields";
@@ -45,42 +46,16 @@ export default function DJsPane({
 
 	const fieldsByDJ = useMemo(() => {
 		return new Map(
-			djs.map((dj) => {
-				const socials: string[] = [];
-				// DOMParser is available after browser hydration; SSR skips social HTML.
-				if (dj.socials && typeof DOMParser !== "undefined") {
-					// Parse HTML to decode entities and extract readable social text.
-					const document = new DOMParser().parseFromString(
-						dj.socials,
-						"text/html",
-					);
-					// Exclude embedded code and CSS from searchable text.
-					document.querySelectorAll("script, style").forEach((node) => {
-						node.remove();
-					});
-					// Keep words separated across paragraphs, list items, and line breaks.
-					document.querySelectorAll("br, p, div, li").forEach((node) => {
-						node.append(document.createTextNode(" "));
-					});
-					// Normalize formatting whitespace for matching and later snippets.
-					socials.push(
-						(document.body.textContent ?? "").replace(/\s+/g, " ").trim(),
-					);
-					// A link destination can match even when its label omits the URL.
-					document.querySelectorAll("a[href]").forEach((node) => {
-						socials.push(node.getAttribute("href") ?? "");
-					});
-				}
-				return [
-					dj.id,
-					djSearchFields(dj, tags, titlesByDJ.get(dj.id) ?? [], socials),
-				];
-			}),
+			djs.map((dj) => [
+				dj.id,
+				djSearchFields(dj, tags, titlesByDJ.get(dj.id) ?? []),
+			]),
 		);
 	}, [djs, tags, titlesByDJ]);
 	// Reuse prepared fields and retain match evidence for the later card UI.
 	const matchingDJs = useMemo(
-		() => matchSearch(djs, query, (dj) => fieldsByDJ.get(dj.id) ?? []),
+		() =>
+			matchSearch(djs, query, (dj) => fieldsByDJ.get(dj.id) ?? [], djRanking),
 		[djs, query, fieldsByDJ],
 	);
 

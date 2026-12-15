@@ -12,10 +12,17 @@ export type SearchResult<Item, Field extends SearchField<string>> = {
 	matches: SearchMatch<Field>[];
 };
 
+export function rankingFor<Key extends string>() {
+	return <const Order extends readonly Key[]>(
+		order: Order & ([Key] extends [Order[number]] ? unknown : never),
+	): Order => order;
+}
+
 export function matchSearch<Item, Field extends SearchField<string>>(
 	items: readonly Item[],
 	query: string,
 	fieldsFor: (item: Item) => readonly Field[],
+	ranking?: readonly Field["field"][],
 ): SearchResult<Item, Field>[] {
 	const term = query.trim();
 	// A blank query includes every item and has no text to highlight.
@@ -37,6 +44,15 @@ export function matchSearch<Item, Field extends SearchField<string>>(
 			if (ranges.length) matches.push({ ...field, ranges });
 		}
 		if (matches.length) results.push({ item, matches });
+	}
+	if (ranking) {
+		const priority = (result: SearchResult<Item, Field>) =>
+			result.matches.reduce(
+				(best, { field }: { field: Field["field"] }) =>
+					Math.min(best, ranking.indexOf(field)),
+				Infinity,
+			);
+		results.sort((a, b) => priority(a) - priority(b));
 	}
 	return results;
 }
