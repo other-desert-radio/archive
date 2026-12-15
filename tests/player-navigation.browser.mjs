@@ -357,6 +357,11 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
 	assert.equal(evaluate("window.scrollY"), savedScrollY, "Opening must preserve the background scroll timeline");
 	assert.equal(evaluate("document.querySelector('[data-site-header] nav').getBoundingClientRect().top"), savedNavTop);
 	assert.equal(evaluate("document.querySelector('[data-category-tabs]').getBoundingClientRect().top"), savedTabsTop);
+	assert.equal(evaluate(`(() => {
+		const tabs = document.querySelector('[data-category-tabs]').getBoundingClientRect();
+		const y = Math.max(0, Math.min(innerHeight - 1, tabs.top + tabs.height / 2));
+		return !!document.elementFromPoint(innerWidth / 2, y)?.closest('[data-miniplayer]');
+	})()`), true, "Fullscreen player covers the category tabs");
 	const lockedTop = evaluate("document.body.getBoundingClientRect().top");
 	browser("scroll", "down", "400");
 	assert.equal(evaluate("document.body.getBoundingClientRect().top"), lockedTop);

@@ -127,7 +127,7 @@ test("renders the profile show name beneath the DJ title in italics", () => {
 	assert.doesNotMatch(withoutShow, /<em>/);
 });
 
-test("counts billed shows and unique tags, including shared shows and zero counts", () => {
+test("counts billed shows, including shared shows and zero counts, without tag counts", () => {
 	const markup = renderToStaticMarkup(
 		<DJsPane
 			base=""
@@ -143,7 +143,8 @@ test("counts billed shows and unique tags, including shared shows and zero count
 			]}
 		/>,
 	);
-	assert.match(markup, />2 shows<br\/>2 tags<\/p>/);
-	assert.match(markup, />1 show<br\/>1 tag<\/p>/);
-	assert.match(markup, />0 shows<br\/>0 tags<\/p>/);
+	assert.match(markup, />2 shows<\/p>/);
+	assert.match(markup, />1 show<\/p>/);
+	assert.match(markup, />0 shows<\/p>/);
+	assert.doesNotMatch(markup, /\d+ tags?\b/);
 });
