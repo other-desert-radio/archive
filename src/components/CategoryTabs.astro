@@ -15,7 +15,12 @@ const { active } = Astro.props;
 >
   <div class="tabs-strip" data-scroll-reveal-strip>
     <div class="tabs-inset">
-      <h1><a href="https://otherdesertradio.com" aria-label="Visit Other Desert Radio">OTHER DESERT RADIO</a> / ARCHIVE</h1>
+      <h1>
+        <a
+          href="https://otherdesertradio.com"
+          aria-label="Visit Other Desert Radio">OTHER DESERT RADIO</a
+        > / ARCHIVE
+      </h1>
       <nav aria-label="Archive categories">
         <div class="tabs">
           <!-- Warm visible destinations before a touch user taps, without preloading
@@ -26,7 +31,6 @@ const { active } = Astro.props;
             href={`${base}explore`}
             aria-current={active === "explore" ? "page" : undefined}>EXPLORE</a
           >
-          <!--- TODO: have explore be the base -->
           <a
             data-astro-prefetch="viewport"
             aria-label="Browse shows"
