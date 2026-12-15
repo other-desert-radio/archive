@@ -52,6 +52,9 @@ try {
    const initial = await state();
    assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true, `${path} at ${width}px has no overflow`);
    assert.equal(initial.floating, false);
+   assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header] > nav')).display"), "none", "category pages hide the navbar");
+   assert.equal(await evaluate("document.querySelector('[data-category-tabs] h1').textContent"), "OTHER DESERT RADIO / ARCHIVE");
+   assert.equal(await evaluate("document.querySelector('[data-category-tabs]').getBoundingClientRect().top"), 0, "category header starts at the viewport top");
    // Give the short Saved page enough content to exercise its reveal too.
    await evaluate("document.querySelector('main').style.minHeight = '2000px'; true");
    await scroll(600);
@@ -91,21 +94,16 @@ try {
     }
     await approach("touch", 12);
     assert.equal((await state()).revealed, false, "touch proximity does not reveal tabs");
-    // Exercise a desktop pointer even when the browser fixture defaults to touch.
-    await evaluate(`(() => {
-     window.proximityMatchMedia = window.matchMedia;
-     window.matchMedia = query => query === '(hover: hover) and (pointer: fine)' ? {matches:true} : window.proximityMatchMedia(query);
-     return true;
-    })()`);
     await approach("mouse", 30);
-    assert.equal((await state()).revealed, false, "mouse outside proximity does not reveal tabs");
+    assert.equal((await state()).revealed, false, "mouse outside search does not reveal tabs");
     await approach("mouse", 12);
     await settled();
-    assert.equal((await state()).revealed, true, "mouse near search reveals tabs");
-    await evaluate("window.matchMedia = window.proximityMatchMedia; true");
-    await browser("hover", "body");
+    assert.equal((await state()).revealed, false, "mouse near search does not reveal tabs");
+    await approach("mouse", -12);
+    await settled();
+    assert.equal((await state()).revealed, false, "mouse inside search does not reveal tabs");
     await scroll(620);
-    assert.equal((await state()).revealed, false, "downward scrolling hides hover reveal");
+    assert.equal((await state()).revealed, false, "downward scrolling keeps tabs hidden");
    }
    await scroll(0);
    assert.equal((await state()).floating, false);

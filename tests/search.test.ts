@@ -5,7 +5,10 @@ import {
 	djSearchFields,
 } from "../src/components/dj/dj-search-fields";
 import { filterSearch } from "../src/components/search/filterSearch";
-import { matchSearch } from "../src/components/search/matchSearch";
+import {
+	matchSearch,
+	type SearchField,
+} from "../src/components/search/matchSearch";
 import {
 	showRanking,
 	showSearchFields,
@@ -203,12 +206,12 @@ test("ranked search uses the best field and preserves ties, highlights, and blan
 		"trackArtist",
 	]);
 	checkRanking(djRanking, ["name", "showTitle", "tagName"]);
-	const items = [
+	const items: SearchField<(typeof showRanking)[number]>[][] = [
 		[
-			{ field: "description" as const, text: "match" },
-			{ field: "title" as const, text: "match" },
+			{ field: "description", text: "match" },
+			{ field: "title", text: "match" },
 		],
-		[{ field: "djName" as const, text: "match" }],
+		[{ field: "djName", text: "match" }],
 	];
 	const results = matchSearch(items, "match", (fields) => fields, showRanking);
 	assert.equal(results[0]?.item, items[0]);

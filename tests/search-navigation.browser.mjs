@@ -104,7 +104,7 @@ async function historyChecks() {
 	await browser("press", "Enter");
 	await browser("wait", "--fn", `!document.querySelector('button[aria-label="Remove search history-extra-3"]')`);
 	assert.equal(await browser("eval", `document.activeElement === document.querySelector('${input}') && !!document.querySelector('${historyList}') && getComputedStyle(document.querySelector('${input}')).backgroundColor === 'rgb(255, 255, 255)'`), "true");
-	await browser("click", 'nav[aria-label="Navigation title"] > span');
+	await browser("click", '[data-category-tabs] h1');
 	assert.equal(await browser("eval", `!!document.querySelector('${historyList}')`), "false");
 	await browser("click", input);
 	await browser("wait", historyList);
