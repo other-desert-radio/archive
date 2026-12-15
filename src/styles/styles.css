@@ -16,7 +16,8 @@
 	--font-small: calc(var(--density-unit) * 0.875);
 	--font-title: calc(var(--density-unit) * 2.5);
 	--font-small-title: calc(var(--density-unit) * 1.75);
-	--tabs-font-size: var(--space-lg);
+	--tabs-font-size: calc(var(--density-unit) * 2.5);
+	--tabs-font-size-small: calc(var(--tabs-font-size) * 0.75);
 	--tag-font-size: calc(var(--density-unit) * 0.85);
 	--tag-large-font-size: calc(var(--density-unit) * 1.2);
 	--border-secondary: calc(var(--density-unit) * 0.125);

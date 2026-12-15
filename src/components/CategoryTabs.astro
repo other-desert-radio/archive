@@ -8,7 +8,11 @@ type Props = {
 const { active } = Astro.props;
 ---
 
-<div class="category-tabs" data-category-tabs data-scroll-reveal>
+<div
+  class:list={["category-tabs", { "explore-tabs": active === "explore" }]}
+  data-category-tabs
+  data-scroll-reveal
+>
   <div class="tabs-strip" data-scroll-reveal-strip>
     <nav class="tabs-inset" aria-label="Archive categories">
       <div class="tabs">
@@ -20,7 +24,6 @@ const { active } = Astro.props;
           href={`${base}explore`}
           aria-current={active === "explore" ? "page" : undefined}>EXPLORE</a
         >
-        <span aria-hidden="true"></span>
         <!--- TODO: have explore be the base -->
         <a
           data-astro-prefetch="viewport"
@@ -28,14 +31,12 @@ const { active } = Astro.props;
           href={base}
           aria-current={active === "shows" ? "page" : undefined}>SHOWS</a
         >
-        <span aria-hidden="true"></span>
         <a
           data-astro-prefetch="viewport"
           aria-label="Browse DJs"
           href={`${base}djs`}
           aria-current={active === "djs" ? "page" : undefined}>DJs</a
         >
-        <span aria-hidden="true"></span>
         <a
           data-astro-prefetch="viewport"
           aria-label="View listening history"
@@ -50,15 +51,14 @@ const { active } = Astro.props;
 <style>
   .category-tabs {
     --tabs-expanded-font: var(--tabs-font-size);
-    --tabs-expanded-gap: var(--space-lg);
-    --tabs-bottom-padding: var(--space-md);
+    --tabs-expanded-gap: var(--space-md);
     --tabs-expanded-left: var(--page-inset-left);
     --tabs-expanded-right: var(--page-inset-right);
   }
 
   .tabs-strip {
     padding-top: max(var(--space-sm), env(safe-area-inset-top));
-    padding-bottom: var(--tabs-bottom-padding);
+    padding-bottom: calc(max(var(--space-sm), env(safe-area-inset-top)) / 2);
     color: black;
     pointer-events: auto;
   }
@@ -72,14 +72,10 @@ const { active } = Astro.props;
 
   .tabs {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: flex-start;
     gap: var(--tabs-expanded-gap);
     font-size: var(--tabs-expanded-font);
-  }
-
-  .tabs > span {
-    display: none;
   }
 
   a {
@@ -97,37 +93,27 @@ const { active } = Astro.props;
 
   @media (max-width: 750px) {
     .category-tabs {
-      --tabs-expanded-font: clamp(0.875rem, 3.5vw, var(--tabs-font-size));
-      --tabs-expanded-gap: clamp(var(--space-sm), 4vw, var(--space-lg));
-    }
-  }
-
-  @media (max-width: 600px) {
-    .category-tabs {
-      --tabs-bottom-padding: var(--space-sm);
-      --tabs-expanded-left: calc(var(--page-inset-left) + var(--space-md));
-      --tabs-expanded-right: calc(var(--page-inset-right) + var(--space-md));
-    }
-    .tabs {
-      gap: 0;
-    }
-    .tabs > span {
-      display: block;
-      flex: 1 1 0;
-      margin-left: var(--tabs-expanded-gap);
+      --tabs-expanded-font: var(--tabs-font-size-small);
+      --tabs-expanded-gap: clamp(var(--space-sm), 3.5vw, var(--space-md));
     }
   }
 
   @media (hover: hover) and (pointer: fine) {
     a:hover {
-      text-decoration: underline;
+      font-style: italic;
     }
   }
 
   a[aria-current="page"] {
     font-weight: bold;
-    text-decoration: underline;
     text-decoration-thickness: var(--border-heavy);
   }
 
+  a:not([aria-current="page"]) {
+    color: #444;
+  }
+
+  .explore-tabs a:not([aria-current="page"]) {
+    color: black;
+  }
 </style>
