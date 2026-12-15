@@ -21,7 +21,7 @@ import { useSearchQuery } from "../search/useSearchQuery";
 import ShowCard from "./ShowCard";
 import styles from "./ShowsPane.module.css";
 import { getPlaylistSavesByShowId } from "./utils/getPlaylistSavesByShowId";
-import { showSearchFields } from "./utils/show-search-fields";
+import { showRanking, showSearchFields } from "./utils/show-search-fields";
 
 type Props = {
 	shows: Show[];
@@ -149,13 +149,17 @@ export default function ShowsPane({
 		}
 		const allShows = stores.showStore.getPage(showIds, 0, showIds.length);
 
-		return matchSearch(allShows, query, (show) =>
-			showSearchFields(
-				show,
-				stores.tagStore.getMap(),
-				details.get(show.id),
-				descriptions.get(show.id),
-			),
+		return matchSearch(
+			allShows,
+			query,
+			(show) =>
+				showSearchFields(
+					show,
+					stores.tagStore.getMap(),
+					details.get(show.id),
+					descriptions.get(show.id),
+				),
+			showRanking,
 		);
 	}, [
 		stores,

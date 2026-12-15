@@ -1,6 +1,6 @@
 import type { Show, ShowDetail, TagMap } from "../../../patterns";
 import { formatDate } from "../../../utils/format-date";
-import type { SearchField } from "../../search/matchSearch";
+import { rankingFor, type SearchField } from "../../search/matchSearch";
 
 type ShowSearchField =
 	| SearchField<"title" | "date" | "isoDate" | "djName" | "description">
@@ -48,3 +48,14 @@ export function showSearchFields(
 
 	return fields;
 }
+
+export const showRanking = rankingFor<ShowSearchField["field"]>()([
+	"title",
+	"date",
+	"isoDate",
+	"djName",
+	"description",
+	"tagName",
+	"tracklist",
+	"trackArtist",
+]);

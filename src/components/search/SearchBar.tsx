@@ -160,6 +160,7 @@ export default function SearchBar({
 						}
 					}}
 					onChange={(event) => {
+						window.scrollTo({ top: 0, behavior: "instant" });
 						setOpen(false);
 						const query = event.currentTarget.value;
 						cancelTimer();
