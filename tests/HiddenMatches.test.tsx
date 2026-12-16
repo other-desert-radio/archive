@@ -115,3 +115,50 @@ test("DJ cards hide tag chips and surface matching tags in search", () => {
 		/Tag 1|<strong>Tags|data-hidden-matches|\/tags\/|10 tags/,
 	);
 });
+
+test("DJ alternate names can match alone or alongside primary names on both listings", () => {
+	const fixtureShow = fixture.data[0];
+	assert.ok(fixtureShow);
+	const dj = { id: 1, title: "Pearl Radio", alt_title: "DJ Pearl", tagIds: [] };
+	const show = {
+		...fixtureShow,
+		tagIds: [],
+		djs: [{ id: dj.id, title: dj.title }],
+	};
+	const tags = new Map();
+	const altTitles = new Map([[dj.id, dj.alt_title]]);
+
+	for (const query of ["pearl", "dj pe"]) {
+		const [djResult] = matchSearch([dj], query, (item) =>
+			djSearchFields(item, tags, []),
+		);
+		const [showResult] = matchSearch([show], query, (item) =>
+			showSearchFields(item, tags, undefined, undefined, altTitles),
+		);
+		assert.ok(djResult);
+		assert.ok(showResult);
+		const djHtml = renderToStaticMarkup(
+			<DJCard
+				tags={tags}
+				showCount={1}
+				base=""
+				dj={dj}
+				matches={djResult.matches}
+			/>,
+		);
+		const showHtml = renderToStaticMarkup(
+			<ShowCard
+				show={show}
+				tags={tags}
+				playlistSaves={[]}
+				matches={showResult.matches}
+			/>,
+		);
+		assert.match(djHtml, /<strong>Alternative Name<\/strong><br\/>/);
+		assert.match(showHtml, /<strong>DJ Alt Name<\/strong><br\/>/);
+		if (query === "pearl") {
+			assert.match(djHtml, /<mark[^>]*>Pearl<\/mark> Radio/);
+			assert.match(showHtml, /<mark[^>]*>Pearl<\/mark> Radio/);
+		}
+	}
+});

@@ -105,6 +105,9 @@ export default function ShowCard({
 			</article>
 			<HiddenMatches
 				entries={[
+					...matches
+						.filter((match) => match.field === "djAltName")
+						.map((match) => ({ label: "DJ Alt Name", match })),
 					// Tracklist matches include the artist, so display a matching entry once.
 					{
 						label: "Tracklist",

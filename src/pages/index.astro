@@ -5,11 +5,17 @@ import CategoryTabs from "../components/CategoryTabs.astro";
 // Keep search styles present when history restoration mounts ShowsPane manually.
 import "../components/search/SearchBar.module.css";
 import { ShowsPane } from "../components/shows";
+import { fetchDJs } from "../utils/fetch-djs";
 import { fetchShows } from "../utils/fetch-shows";
 import { fetchTags } from "../utils/fetch-tags";
 
 const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 const shows = await fetchShows(pathToFileURL("public/resources/shows.json"));
+const djs = await fetchDJs(pathToFileURL("public/resources/djs_brief.json"));
+const djAltTitles = new Map<number, string>();
+for (const { id, alt_title } of djs) {
+  if (alt_title) djAltTitles.set(id, alt_title);
+}
 const initialShows = shows.slice(0, 20);
 const initialTagIds = new Set(initialShows.flatMap((show) => show.tagIds));
 const initialTags = new Map([...tags].filter(([id]) => initialTagIds.has(id)));
@@ -28,6 +34,7 @@ const initialTags = new Map([...tags].filter(([id]) => initialTagIds.has(id)));
       shows={initialShows}
       showIds={shows.map((show) => show.id)}
       tags={initialTags}
+      djAltTitles={djAltTitles}
     />
   </div>
 </BaseLayout>

@@ -154,6 +154,8 @@ case-insensitive substrings in caller-selected text, and preserves result order
 and object references. Empty queries return all input items. Shows filters the
 complete initialized catalog in listing order before pagination and saves its
 query in history snapshots. DJs hydrate their build-time props and search names.
+Both listings search DJ alternate names from the brief DJ catalog. The Shows
+listing looks up alternate names by billed DJ ID.
 Explore keeps its tag links static; a small search island filters their rendered
 text without serializing the catalog again. Playlist search filters
 resolved entries by show title or user note, keeping playback metadata attached;

@@ -69,6 +69,10 @@ export default function DJCard({
 			<HiddenMatches
 				entries={[
 					{
+						label: "Alternative Name",
+						match: matches.find((match) => match.field === "altName"),
+					},
+					{
 						label: "Show Title",
 						match: matches.find((match) => match.field === "showTitle"),
 					},

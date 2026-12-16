@@ -27,6 +27,7 @@ type Props = {
 	shows: Show[];
 	showIds: number[];
 	tags: TagMap;
+	djAltTitles?: ReadonlyMap<number, string>;
 	initialOffset?: number;
 	initialQuery?: string;
 };
@@ -41,6 +42,7 @@ type Props = {
 const visits = new Map<number, Props>();
 const emptyRecords: readonly PlaybackRecord[] = [];
 const emptyPlaylistSaves: readonly PlaylistSave[] = [];
+const emptyDJAltTitles: ReadonlyMap<number, string> = new Map();
 const emptyDetails: ReadonlyMap<number, ShowDetail> = new Map();
 
 if (typeof document !== "undefined") {
@@ -76,6 +78,7 @@ export default function ShowsPane({
 	shows,
 	showIds,
 	tags,
+	djAltTitles = emptyDJAltTitles,
 	initialOffset = shows.length,
 	initialQuery,
 }: Props) {
@@ -158,6 +161,7 @@ export default function ShowsPane({
 					stores.tagStore.getMap(),
 					details.get(show.id),
 					descriptions.get(show.id),
+					djAltTitles,
 				),
 			showRanking,
 		);
@@ -170,6 +174,7 @@ export default function ShowsPane({
 		shows,
 		details,
 		descriptions,
+		djAltTitles,
 	]);
 
 	const searching = query.trim().length > 0;
@@ -194,6 +199,7 @@ export default function ShowsPane({
 				showIds,
 				shows: visible.map(({ item }) => item),
 				tags: visibleTags,
+				djAltTitles,
 				initialOffset: offset,
 				initialQuery: query,
 			});
@@ -201,7 +207,7 @@ export default function ShowsPane({
 		// Save the outgoing history entry before the router unmounts this listing.
 		document.addEventListener("astro:before-swap", saveVisit);
 		return () => document.removeEventListener("astro:before-swap", saveVisit);
-	}, [showIds, visible, visibleTags, offset, query]);
+	}, [showIds, visible, visibleTags, djAltTitles, offset, query]);
 
 	useEffect(() => {
 		if (needsCatalog && status === "ready") {
