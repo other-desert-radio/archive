@@ -3,7 +3,9 @@ import { formatDate } from "../../../utils/format-date";
 import { rankingFor, type SearchField } from "../../search/matchSearch";
 
 type ShowSearchField =
-	| SearchField<"title" | "date" | "isoDate" | "djName" | "description">
+	| SearchField<
+			"title" | "date" | "isoDate" | "djName" | "djAltName" | "description"
+	  >
 	| (SearchField<"tagName"> & { tagId: number })
 	| (SearchField<"tracklist" | "trackArtist"> & {
 			entryIndex: number;
@@ -15,6 +17,7 @@ export function showSearchFields(
 	tags: TagMap,
 	detail?: ShowDetail,
 	descriptionText?: string,
+	djAltTitles?: ReadonlyMap<number, string>,
 ): ShowSearchField[] {
 	const fields: ShowSearchField[] = [
 		{ field: "title", text: show.title },
@@ -22,6 +25,11 @@ export function showSearchFields(
 		{ field: "isoDate", text: show.date },
 		...show.djs.map(({ title }) => ({ field: "djName" as const, text: title })),
 	];
+
+	const altTitles = new Set(show.djs.map(({ id }) => djAltTitles?.get(id)));
+	for (const text of altTitles) {
+		if (text) fields.push({ field: "djAltName", text });
+	}
 
 	for (const tagId of new Set(show.tagIds)) {
 		const tag = tags.get(tagId);
@@ -54,6 +62,7 @@ export const showRanking = rankingFor<ShowSearchField["field"]>()([
 	"date",
 	"isoDate",
 	"djName",
+	"djAltName",
 	"description",
 	"tagName",
 	"tracklist",

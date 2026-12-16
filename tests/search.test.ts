@@ -200,12 +200,13 @@ test("ranked search uses the best field and preserves ties, highlights, and blan
 		"date",
 		"isoDate",
 		"djName",
+		"djAltName",
 		"description",
 		"tagName",
 		"tracklist",
 		"trackArtist",
 	]);
-	checkRanking(djRanking, ["name", "showTitle", "tagName"]);
+	checkRanking(djRanking, ["name", "altName", "showTitle", "tagName"]);
 	const items: SearchField<(typeof showRanking)[number]>[][] = [
 		[
 			{ field: "description", text: "match" },

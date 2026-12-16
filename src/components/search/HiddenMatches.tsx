@@ -36,7 +36,7 @@ function descriptionExcerpt(match: SearchMatch<SearchField<string>>) {
 	};
 }
 
-/** Callers select the first match per hidden field; ranges refer to its original text. */
+/** Highlight ranges refer to the original match text. */
 export default function HiddenMatches({ entries, children }: Props) {
 	const matchingEntries = entries
 		.filter((entry) => entry.match !== undefined)
@@ -52,7 +52,7 @@ export default function HiddenMatches({ entries, children }: Props) {
 			{matchingEntries.map(
 				({ label, match }) =>
 					match && (
-						<p key={label}>
+						<p key={JSON.stringify([label, match.text])}>
 							<strong>{label}</strong>
 							<br />
 							<HighlightedText text={match.text} ranges={match.ranges} />
