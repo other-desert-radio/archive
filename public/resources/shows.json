@@ -1,6 +1,6 @@
 {
-  "version": 13,
-  "updatedAt": "2026-12-04T00:46:35.061Z",
+  "version": 14,
+  "updatedAt": "2026-12-16T23:32:30.254Z",
   "data": [
     {
       "id": 364,
@@ -24,6 +24,182 @@
         437
       ],
       "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-commemorative-feast-of-saint-smorgasboard-1-november-23-2026/"
+    },
+    {
+      "id": 365,
+      "title": "This Week in Noise #1",
+      "date": "2026-11-18T00:00:00.000Z",
+      "duration": 3620,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/b/f/e/c/2938-9e2d-4e2b-bb13-97edbf25520b",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/b/f/e/c/2938-9e2d-4e2b-bb13-97edbf25520b",
+      "djs": [
+        {
+          "id": 13,
+          "title": "Justin Paszul",
+          "image_small": "assets/djs/13_small.webp",
+          "image_large": "assets/djs/13_large.webp"
+        }
+      ],
+      "tagIds": [
+        33,
+        231
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-this-week-in-noise-1-november-16-2026/"
+    },
+    {
+      "id": 366,
+      "title": "Dylan Thomas's Pickup Truck #2",
+      "date": "2026-11-09T00:00:00.000Z",
+      "duration": 3521,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/a/3/b/64e1-e88d-4661-938e-7b9ae767a0fb",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/a/3/b/64e1-e88d-4661-938e-7b9ae767a0fb",
+      "djs": [
+        {
+          "id": 13,
+          "title": "Justin Paszul",
+          "image_small": "assets/djs/13_small.webp",
+          "image_large": "assets/djs/13_large.webp"
+        }
+      ],
+      "tagIds": [
+        32,
+        37,
+        38,
+        42
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-dylan-thomass-pickup-truck-2-november-9-2026/"
+    },
+    {
+      "id": 367,
+      "title": "From the Mixed-Up Files of Axaxaxas Mlö #30",
+      "date": "2026-11-03T00:00:00.000Z",
+      "duration": 3583,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/4/1/f/a76f-b859-4982-9abe-cfc1bb1f07f1",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/4/1/f/a76f-b859-4982-9abe-cfc1bb1f07f1",
+      "djs": [
+        {
+          "id": 13,
+          "title": "Justin Paszul",
+          "image_small": "assets/djs/13_small.webp",
+          "image_large": "assets/djs/13_large.webp"
+        }
+      ],
+      "tagIds": [
+        33,
+        162
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-from-the-mixed-up-files-of-axaxaxas-ml%C3%B6-30-november-3-2026/"
+    },
+    {
+      "id": 368,
+      "title": "Nights of Sun Pie",
+      "date": "2026-10-26T00:00:00.000Z",
+      "duration": 896,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/c/f/9/e/6fe9-31f7-44b0-836c-d1edda9e492a",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/c/f/9/e/6fe9-31f7-44b0-836c-d1edda9e492a",
+      "djs": [
+        {
+          "id": 17,
+          "title": "Hans F. Wagner",
+          "image_small": "assets/djs/17_small.webp",
+          "image_large": "assets/djs/17_large.webp"
+        }
+      ],
+      "tagIds": [
+        98,
+        438
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/hans-f-wagner-nights-of-sun-pie-october-26-2026/"
+    },
+    {
+      "id": 369,
+      "title": "Nights of Sun Pie",
+      "date": "2026-10-26T00:00:00.000Z",
+      "duration": 896,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/7/1/c/b0b4-d0a4-4a76-a2ac-1a7a96b2a50b",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/7/1/c/b0b4-d0a4-4a76-a2ac-1a7a96b2a50b",
+      "djs": [
+        {
+          "id": 17,
+          "title": "Hans F. Wagner",
+          "image_small": "assets/djs/17_small.webp",
+          "image_large": "assets/djs/17_large.webp"
+        }
+      ],
+      "tagIds": [
+        98,
+        438
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/hans-wagner-entire-nites-of-sun-pie-october-26-2026/"
+    },
+    {
+      "id": 370,
+      "title": "Gothsomely Ghoulish Industrial, Hallow's Eve 2026",
+      "date": "2026-10-26T00:00:00.000Z",
+      "duration": 5298,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/6/9/6/c655-4f4e-4420-ac52-59b9b7c29354",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/6/9/6/c655-4f4e-4420-ac52-59b9b7c29354",
+      "djs": [
+        {
+          "id": 18,
+          "title": "DJ Nasty Nate",
+          "image_small": "assets/djs/18_small.webp",
+          "image_large": "assets/djs/18_large.webp"
+        }
+      ],
+      "tagIds": [
+        98,
+        102,
+        103
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/dj-nasty-nate-halloween-2026-october-26-2026/"
+    },
+    {
+      "id": 371,
+      "title": "Play is as it Lays Episode 8: Scorpio Season-DANCE TILL YOU'RE DEAD",
+      "date": "2026-10-26T00:00:00.000Z",
+      "duration": 4482,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/2/f/0/e/39a3-88b1-421b-b361-a6c4f0ec1c81",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/2/f/0/e/39a3-88b1-421b-b361-a6c4f0ec1c81",
+      "djs": [
+        {
+          "id": 16,
+          "title": "DJ Emocean",
+          "image_small": "assets/djs/16_small.webp",
+          "image_large": "assets/djs/16_large.webp"
+        }
+      ],
+      "tagIds": [
+        4,
+        21,
+        22,
+        64,
+        188
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/dj-emocean-play-is-as-it-lays-episode-8-dance-till-youre-dead-october-26-2026/"
+    },
+    {
+      "id": 372,
+      "title": "Folksongs of Terrestrial Skeletons #1",
+      "date": "2026-10-26T00:00:00.000Z",
+      "duration": 3617,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/b/1/0/0/9424-2742-462b-87a9-c8c0c562bdae",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/b/1/0/0/9424-2742-462b-87a9-c8c0c562bdae",
+      "djs": [
+        {
+          "id": 13,
+          "title": "Justin Paszul",
+          "image_small": "assets/djs/13_small.webp",
+          "image_large": "assets/djs/13_large.webp"
+        }
+      ],
+      "tagIds": [
+        33,
+        50,
+        98,
+        159
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-folksongs-from-terrestrial-skeletons-1/"
     },
     {
       "id": 99,
@@ -7060,6 +7236,24 @@
       "url": "https://www.mixcloud.com/otherdesertradio/lara-how-to-draw-an-outline-april-6-2020/"
     },
     {
+      "id": 377,
+      "title": "100.100 The Genius Questions",
+      "date": "2020-04-06T00:00:00.000Z",
+      "duration": 12209,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "djs": [
+        {
+          "id": 30,
+          "title": "DJ PUBLIC ROAD",
+          "image_small": "assets/djs/30_small.webp",
+          "image_large": "assets/djs/30_large.webp"
+        }
+      ],
+      "tagIds": [],
+      "url": "https://www.mixcloud.com/otherdesertradio/andy-100100-the-genius-questions/"
+    },
+    {
       "id": 262,
       "title": "From the Vault 5 - Terry Allen LIVE @ Zebulon LA",
       "date": "2020-02-01T00:00:00.000Z",
@@ -7080,6 +7274,80 @@
         333
       ],
       "url": "https://www.mixcloud.com/otherdesertradio/andrew-storrs-from-the-vault-terry-allen-live-zebulon-la-february-2020/"
+    },
+    {
+      "id": 373,
+      "title": "Tight Joints Cousin - Side B",
+      "date": "2019-12-01T00:00:00.000Z",
+      "duration": 1870,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "djs": [
+        {
+          "id": 30,
+          "title": "DJ PUBLIC ROAD",
+          "image_small": "assets/djs/30_small.webp",
+          "image_large": "assets/djs/30_large.webp"
+        }
+      ],
+      "tagIds": [],
+      "url": "https://www.mixcloud.com/otherdesertradio/apstorrs-tight-joints-cousin-side-b-2019/"
+    },
+    {
+      "id": 374,
+      "title": "Tight Joints Cousin - Side A",
+      "date": "2019-12-01T00:00:00.000Z",
+      "duration": 1873,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "djs": [
+        {
+          "id": 30,
+          "title": "DJ PUBLIC ROAD",
+          "image_small": "assets/djs/30_small.webp",
+          "image_large": "assets/djs/30_large.webp"
+        }
+      ],
+      "tagIds": [],
+      "url": "https://www.mixcloud.com/otherdesertradio/apstorrs-tight-joints-cousin-side-a-2019/"
+    },
+    {
+      "id": 375,
+      "title": "Live at Lander's Brew - Side B",
+      "date": "2019-12-01T00:00:00.000Z",
+      "duration": 2716,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "djs": [
+        {
+          "id": 30,
+          "title": "DJ PUBLIC ROAD",
+          "image_small": "assets/djs/30_small.webp",
+          "image_large": "assets/djs/30_large.webp"
+        }
+      ],
+      "tagIds": [],
+      "url": "https://www.mixcloud.com/otherdesertradio/apstorrs-live-at-landers-brew-side-b-2019/"
+    },
+    {
+      "id": 376,
+      "title": "Live at Lander's Brew - Side A",
+      "date": "2019-12-01T00:00:00.000Z",
+      "duration": 2741,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "djs": [
+        {
+          "id": 30,
+          "title": "DJ PUBLIC ROAD",
+          "image_small": "assets/djs/30_small.webp",
+          "image_large": "assets/djs/30_large.webp"
+        }
+      ],
+      "tagIds": [
+        439
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/apstorrs-live-at-landers-brew-side-a/"
     },
     {
       "id": 265,

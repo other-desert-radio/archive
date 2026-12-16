@@ -1,6 +1,6 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-16T01:52:25.479Z",
+  "version": 15,
+  "updatedAt": "2026-12-16T23:32:30.254Z",
   "data": [
     {
       "id": 4,
@@ -2866,6 +2866,20 @@
       "color": "#5ef88a",
       "mixcloud_key": "/genres/thanksgiving/",
       "mixcloud_url": "https://www.mixcloud.com/genres/thanksgiving/"
+    },
+    {
+      "id": 438,
+      "title": "poetry",
+      "color": "#9064f6",
+      "mixcloud_key": "/genres/poetry/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/poetry/"
+    },
+    {
+      "id": 439,
+      "title": "country music",
+      "color": "#f9a170",
+      "mixcloud_key": "/genres/country-music/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/country-music/"
     }
   ]
 }

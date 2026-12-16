@@ -1,6 +1,6 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-04T00:46:35.061Z",
+  "version": 15,
+  "updatedAt": "2026-12-16T23:32:30.254Z",
   "data": {
     "id": 13,
     "title": "Justin Paszul",
@@ -25,6 +25,62 @@
           437
         ],
         "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-commemorative-feast-of-saint-smorgasboard-1-november-23-2026/"
+      },
+      {
+        "id": 365,
+        "title": "This Week in Noise #1",
+        "date": "2026-11-18T00:00:00.000Z",
+        "duration": 3620,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/b/f/e/c/2938-9e2d-4e2b-bb13-97edbf25520b",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/b/f/e/c/2938-9e2d-4e2b-bb13-97edbf25520b",
+        "tagIds": [
+          33,
+          231
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-this-week-in-noise-1-november-16-2026/"
+      },
+      {
+        "id": 366,
+        "title": "Dylan Thomas's Pickup Truck #2",
+        "date": "2026-11-09T00:00:00.000Z",
+        "duration": 3521,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/a/3/b/64e1-e88d-4661-938e-7b9ae767a0fb",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/a/3/b/64e1-e88d-4661-938e-7b9ae767a0fb",
+        "tagIds": [
+          32,
+          37,
+          38,
+          42
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-dylan-thomass-pickup-truck-2-november-9-2026/"
+      },
+      {
+        "id": 367,
+        "title": "From the Mixed-Up Files of Axaxaxas Mlö #30",
+        "date": "2026-11-03T00:00:00.000Z",
+        "duration": 3583,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/4/1/f/a76f-b859-4982-9abe-cfc1bb1f07f1",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/4/1/f/a76f-b859-4982-9abe-cfc1bb1f07f1",
+        "tagIds": [
+          33,
+          162
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-from-the-mixed-up-files-of-axaxaxas-ml%C3%B6-30-november-3-2026/"
+      },
+      {
+        "id": 372,
+        "title": "Folksongs of Terrestrial Skeletons #1",
+        "date": "2026-10-26T00:00:00.000Z",
+        "duration": 3617,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/b/1/0/0/9424-2742-462b-87a9-c8c0c562bdae",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/b/1/0/0/9424-2742-462b-87a9-c8c0c562bdae",
+        "tagIds": [
+          33,
+          50,
+          98,
+          159
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-folksongs-from-terrestrial-skeletons-1/"
       },
       {
         "id": 99,
@@ -647,6 +703,7 @@
       176,
       177,
       178,
+      231,
       304,
       436,
       437

@@ -1,6 +1,6 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-04T00:46:35.061Z",
+  "version": 15,
+  "updatedAt": "2026-12-16T23:32:30.254Z",
   "data": {
     "id": 18,
     "title": "DJ Nasty Nate",
@@ -11,6 +11,20 @@
     "showTitle": "Halloween Industrial and more!",
     "showDescription": "Things that go bump in the night. Lose yourself to the electric and eclectic vibes ~",
     "shows": [
+      {
+        "id": 370,
+        "title": "Gothsomely Ghoulish Industrial, Hallow's Eve 2026",
+        "date": "2026-10-26T00:00:00.000Z",
+        "duration": 5298,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/6/9/6/c655-4f4e-4420-ac52-59b9b7c29354",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/6/9/6/c655-4f4e-4420-ac52-59b9b7c29354",
+        "tagIds": [
+          98,
+          102,
+          103
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/dj-nasty-nate-halloween-2026-october-26-2026/"
+      },
       {
         "id": 71,
         "title": "Industrial Goth Special, July 20,  2026",

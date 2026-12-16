@@ -1,6 +1,6 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-04T00:46:35.061Z",
+  "version": 15,
+  "updatedAt": "2026-12-16T23:32:30.254Z",
   "data": {
     "id": 16,
     "title": "DJ Emocean",
@@ -11,6 +11,22 @@
     "showTitle": "Play It As It Lays",
     "showDescription": "Play It As It Lays is a series of curated dance sets, each one a complete mood. DJ Emocean explores themes through carefully selected tracks—sultry grooves, pop moments, underground heat—creating immersive listening experiences designed for both the body and the heart.",
     "shows": [
+      {
+        "id": 371,
+        "title": "Play is as it Lays Episode 8: Scorpio Season-DANCE TILL YOU'RE DEAD",
+        "date": "2026-10-26T00:00:00.000Z",
+        "duration": 4482,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/2/f/0/e/39a3-88b1-421b-b361-a6c4f0ec1c81",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/2/f/0/e/39a3-88b1-421b-b361-a6c4f0ec1c81",
+        "tagIds": [
+          4,
+          21,
+          22,
+          64,
+          188
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/dj-emocean-play-is-as-it-lays-episode-8-dance-till-youre-dead-october-26-2026/"
+      },
       {
         "id": 97,
         "title": "Play is as it Lays Episode 7: PISCES LOVES VIRGO",
@@ -112,7 +128,8 @@
       47,
       64,
       160,
-      161
+      161,
+      188
     ]
   }
 }

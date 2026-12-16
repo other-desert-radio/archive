@@ -1,6 +1,6 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-04T00:46:35.061Z",
+  "version": 15,
+  "updatedAt": "2026-12-16T23:32:30.254Z",
   "data": {
     "id": 17,
     "title": "Hans F. Wagner",
@@ -11,6 +11,32 @@
     "showTitle": "Hans F. Wagner - Reading and Sound Collage: A Tale of the Ragged Mountains (Poe/Chain), John Zoon (hans f. wagner) & General Baby (jon nielsen) - The Lost Gamma Gulch Tapes",
     "showDescription": "Guitar collage, sound collage, and language.",
     "shows": [
+      {
+        "id": 368,
+        "title": "Nights of Sun Pie",
+        "date": "2026-10-26T00:00:00.000Z",
+        "duration": 896,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/c/f/9/e/6fe9-31f7-44b0-836c-d1edda9e492a",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/c/f/9/e/6fe9-31f7-44b0-836c-d1edda9e492a",
+        "tagIds": [
+          98,
+          438
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/hans-f-wagner-nights-of-sun-pie-october-26-2026/"
+      },
+      {
+        "id": 369,
+        "title": "Nights of Sun Pie",
+        "date": "2026-10-26T00:00:00.000Z",
+        "duration": 896,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/e/7/1/c/b0b4-d0a4-4a76-a2ac-1a7a96b2a50b",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/7/1/c/b0b4-d0a4-4a76-a2ac-1a7a96b2a50b",
+        "tagIds": [
+          98,
+          438
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/hans-wagner-entire-nites-of-sun-pie-october-26-2026/"
+      },
       {
         "id": 68,
         "title": "Reading and Sound Collage: A Tale of the Ragged Mountains (Poe/Chain)",
@@ -33,7 +59,8 @@
       98,
       99,
       100,
-      101
+      101,
+      438
     ]
   }
 }
