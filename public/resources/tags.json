@@ -1,6 +1,6 @@
 {
-  "version": 16,
-  "updatedAt": "2026-12-17T19:42:03.690Z",
+  "version": 17,
+  "updatedAt": "2026-12-17T23:15:53.106Z",
   "data": [
     {
       "id": 4,
@@ -584,13 +584,6 @@
       "color": "#f86c5e",
       "mixcloud_key": "/genres/psych/",
       "mixcloud_url": "https://www.mixcloud.com/genres/psych/"
-    },
-    {
-      "id": 113,
-      "title": "derek monypeny",
-      "color": "#f8955e",
-      "mixcloud_key": "/genres/derek-monypeny/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/derek-monypeny/"
     },
     {
       "id": 114,
