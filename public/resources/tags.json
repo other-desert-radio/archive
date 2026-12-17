@@ -1,6 +1,6 @@
 {
-  "version": 15,
-  "updatedAt": "2026-12-16T23:32:30.254Z",
+  "version": 16,
+  "updatedAt": "2026-12-17T19:42:03.690Z",
   "data": [
     {
       "id": 4,
@@ -304,13 +304,6 @@
       "color": "#e4fd59",
       "mixcloud_key": "/genres/minimal-trance/",
       "mixcloud_url": "https://www.mixcloud.com/genres/minimal-trance/"
-    },
-    {
-      "id": 69,
-      "title": "1970s algeria",
-      "color": "#5afcd5",
-      "mixcloud_key": "/genres/1970s-algeria/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/1970s-algeria/"
     },
     {
       "id": 70,
@@ -822,13 +815,6 @@
       "color": "#5ff78a",
       "mixcloud_key": "/genres/turkish-psych/",
       "mixcloud_url": "https://www.mixcloud.com/genres/turkish-psych/"
-    },
-    {
-      "id": 146,
-      "title": "9 to 5",
-      "color": "#5bfb5f",
-      "mixcloud_key": "/genres/9-to-5/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/9-to-5/"
     },
     {
       "id": 147,
@@ -1622,13 +1608,6 @@
       "mixcloud_url": "https://www.mixcloud.com/genres/avantgarde/"
     },
     {
-      "id": 260,
-      "title": "50's and 60's",
-      "color": "#9d57ff",
-      "mixcloud_key": "/genres/50s-and-60s/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/50s-and-60s/"
-    },
-    {
       "id": 261,
       "title": "dorothy ashby",
       "color": "#ff57a9",
@@ -2273,13 +2252,6 @@
       "mixcloud_url": "https://www.mixcloud.com/genres/r-stevie-moore/"
     },
     {
-      "id": 353,
-      "title": "#sweet lilac",
-      "color": "#c3f95d",
-      "mixcloud_key": "/genres/sweet-lilac/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/sweet-lilac/"
-    },
-    {
       "id": 354,
       "title": "landers",
       "color": "#f85e66",
@@ -2880,6 +2852,55 @@
       "color": "#f9a170",
       "mixcloud_key": "/genres/country-music/",
       "mixcloud_url": "https://www.mixcloud.com/genres/country-music/"
+    },
+    {
+      "id": 440,
+      "title": "live",
+      "color": "#f8f38b",
+      "mixcloud_key": "/genres/live/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/live/"
+    },
+    {
+      "id": 441,
+      "title": "queer",
+      "color": "#87e3f6",
+      "mixcloud_key": "/genres/queer/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/queer/"
+    },
+    {
+      "id": 442,
+      "title": "theater",
+      "color": "#79fab4",
+      "mixcloud_key": "/genres/theater/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/theater/"
+    },
+    {
+      "id": 443,
+      "title": "brian eno",
+      "color": "#f9d38b",
+      "mixcloud_key": "/genres/brian-eno/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/brian-eno/"
+    },
+    {
+      "id": 444,
+      "title": "hi-desert film institute",
+      "color": "#f465cf",
+      "mixcloud_key": "/genres/hi-desert-film-institute/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/hi-desert-film-institute/"
+    },
+    {
+      "id": 445,
+      "title": "orian williams",
+      "color": "#71f96b",
+      "mixcloud_key": "/genres/orian-williams/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/orian-williams/"
+    },
+    {
+      "id": 446,
+      "title": "patricia vernhes",
+      "color": "#6e5ffa",
+      "mixcloud_key": "/genres/patricia-vernhes/",
+      "mixcloud_url": "https://www.mixcloud.com/genres/patricia-vernhes/"
     }
   ]
 }

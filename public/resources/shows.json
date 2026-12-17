@@ -1,6 +1,6 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-16T23:32:30.254Z",
+  "version": 15,
+  "updatedAt": "2026-12-17T19:42:03.690Z",
   "data": [
     {
       "id": 364,
@@ -372,6 +372,48 @@
         162
       ],
       "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-an-evening-of-stand-up-cosmogyny-hour5-september-21-2026/"
+    },
+    {
+      "id": 378,
+      "title": "ODR LIVE from UP ON THE SUN RECORDS",
+      "date": "2026-09-13T00:00:00.000Z",
+      "duration": 10824,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/4/a/c/1/8c16-42fe-484b-ad3c-7cc8eae5c4fb",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/4/a/c/1/8c16-42fe-484b-ad3c-7cc8eae5c4fb",
+      "djs": [
+        {
+          "id": 13,
+          "title": "Justin Paszul",
+          "image_small": "assets/djs/13_small.webp",
+          "image_large": "assets/djs/13_large.webp"
+        },
+        {
+          "id": 21,
+          "title": "Pequeña Cretina",
+          "image_small": "assets/djs/21_small.webp",
+          "image_large": "assets/djs/21_large.webp"
+        },
+        {
+          "id": 22,
+          "title": "Lodi Dottie",
+          "image_small": "assets/djs/22_small.webp",
+          "image_large": "assets/djs/22_large.webp"
+        },
+        {
+          "id": 23,
+          "title": "Gabriel Valenzuela",
+          "image_small": "assets/djs/23_small.webp",
+          "image_large": "assets/djs/23_large.webp"
+        }
+      ],
+      "tagIds": [
+        21,
+        22,
+        33,
+        158,
+        440
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/odr-live-from-up-on-the-sun-records-september-13-2026/"
     },
     {
       "id": 8,
@@ -848,6 +890,33 @@
         21
       ],
       "url": "https://www.mixcloud.com/otherdesertradio/dj-emocean-play-is-as-it-lays-episode-4-a-taurus-season-journey-through-moody-disco-may-4-2026/"
+    },
+    {
+      "id": 379,
+      "title": "ODR DJ WORKSHOP AT WHITE LABEL VINYL IN 29 PALMS",
+      "date": "2026-04-26T00:00:00.000Z",
+      "duration": 2369,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/b/7/5/d/369a-5042-49e9-90c3-c0c29b0f500b",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/b/7/5/d/369a-5042-49e9-90c3-c0c29b0f500b",
+      "djs": [
+        {
+          "id": 21,
+          "title": "Pequeña Cretina",
+          "image_small": "assets/djs/21_small.webp",
+          "image_large": "assets/djs/21_large.webp"
+        },
+        {
+          "id": 22,
+          "title": "Lodi Dottie",
+          "image_small": "assets/djs/22_small.webp",
+          "image_large": "assets/djs/22_large.webp"
+        }
+      ],
+      "tagIds": [
+        21,
+        123
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/odr-dj-workshop-at-white-label-vinyl-in-29-palms-april-26-2026/"
     },
     {
       "id": 26,
@@ -1582,6 +1651,20 @@
       "url": "https://www.mixcloud.com/otherdesertradio/temporal-emissions-episode-4-september-2-2025/"
     },
     {
+      "id": 380,
+      "title": "The Play & More Live at the Beatnick Lounge, Joshua Tree",
+      "date": "2025-08-23T00:00:00.000Z",
+      "duration": 6356,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/1/a/c/d/bd59-bbe7-495d-b346-f8ab4b6353c2",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/1/a/c/d/bd59-bbe7-495d-b346-f8ab4b6353c2",
+      "djs": [],
+      "tagIds": [
+        441,
+        442
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/the-play-more-live-at-the-beatnick-lounge-joshua-tree-august-23-2025/"
+    },
+    {
       "id": 112,
       "title": "From the Mixed-Up Files of Axaxaxas Mlö #4",
       "date": "2025-08-18T00:00:00.000Z",
@@ -1821,6 +1904,22 @@
       ],
       "tagIds": [],
       "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-an-evening-of-stand-up-cosmogony-hour-4-may-19-2025/"
+    },
+    {
+      "id": 381,
+      "title": "Desert Film Institute: Interview with Orian Williams about ENO",
+      "date": "2025-04-28T00:00:00.000Z",
+      "duration": 1873,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/6/6/2/3/4aed-6924-4fe9-82f4-819935e76052",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/6/6/2/3/4aed-6924-4fe9-82f4-819935e76052",
+      "djs": [],
+      "tagIds": [
+        443,
+        444,
+        445,
+        446
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/hi-desert-film-institute-interview-with-orian-williams-about-eno-april-28-2025/"
     },
     {
       "id": 63,
@@ -2480,6 +2579,25 @@
       "url": "https://www.mixcloud.com/otherdesertradio/peque%C3%B1a-cretina-volume-xvii-may-27-2024/"
     },
     {
+      "id": 382,
+      "title": "Leafblower Lounge, Episode 1",
+      "date": "2024-05-27T00:00:00.000Z",
+      "duration": 5363,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/f/0/b/e/3e24-9b5b-4b58-afab-3b09536c0fac",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/f/0/b/e/3e24-9b5b-4b58-afab-3b09536c0fac",
+      "djs": [
+        {
+          "id": 48,
+          "title": "Galecstasy"
+        }
+      ],
+      "tagIds": [
+        33,
+        64
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/leafblower-lounge-episode-1-may-27-2024/"
+    },
+    {
       "id": 150,
       "title": "Volume XVI",
       "date": "2024-05-13T00:00:00.000Z",
@@ -2793,6 +2911,22 @@
         211
       ],
       "url": "https://www.mixcloud.com/otherdesertradio/peque%C3%B1a-cretina-volume-viii-january-22-2024/"
+    },
+    {
+      "id": 383,
+      "title": "Compound YV x asi Present: Supper with Sean Spellman with Chef Kim Herrera Cruz",
+      "date": "2024-01-21T00:00:00.000Z",
+      "duration": 8002,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/1/8/5/1/3acc-add1-4618-8168-aa02cd11f7da",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/1/8/5/1/3acc-add1-4618-8168-aa02cd11f7da",
+      "djs": [],
+      "tagIds": [
+        22,
+        36,
+        42,
+        204
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/other-desert-radio-compound-yv-x-asi-present-supper-with-sean-spellman-with-chef-kim-hererra-cruz/"
     },
     {
       "id": 161,
@@ -3377,6 +3511,17 @@
       "url": "https://www.mixcloud.com/otherdesertradio/lindsey-andersen-mojave-mouth-episode-2-boogieman-may-29-2023/"
     },
     {
+      "id": 385,
+      "title": "Other Desert Radio x Sunday Zine Swap Mixtape 1",
+      "date": "2023-05-01T00:00:00.000Z",
+      "duration": 5204,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+      "djs": [],
+      "tagIds": [],
+      "url": "https://www.mixcloud.com/otherdesertradio/other-desert-radio-x-sunday-zine-swap-mixtape-1-may-2023/"
+    },
+    {
       "id": 316,
       "title": "Mojave Mouth Episode 1: Medicine",
       "date": "2023-04-24T00:00:00.000Z",
@@ -3393,6 +3538,24 @@
       ],
       "tagIds": [],
       "url": "https://www.mixcloud.com/otherdesertradio/lindsey-anderson-mojave-mouth-episode-1-medicine-april-24-2023/"
+    },
+    {
+      "id": 384,
+      "title": "Lindsey Andersen's Mojave Mouth Episode 1",
+      "date": "2023-04-24T00:00:00.000Z",
+      "duration": 779,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/a/a/c/e/2c20-b2eb-4dca-bf71-f4a2615c30cb",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/a/a/c/e/2c20-b2eb-4dca-bf71-f4a2615c30cb",
+      "djs": [
+        {
+          "id": 27,
+          "title": "Lindsey Cooper Andersen",
+          "image_small": "assets/djs/27_small.webp",
+          "image_large": "assets/djs/27_large.webp"
+        }
+      ],
+      "tagIds": [],
+      "url": "https://www.mixcloud.com/otherdesertradio/lindsey-andersens-mojave-mouth-episode-1-april-24-2023/"
     },
     {
       "id": 173,
@@ -3497,7 +3660,6 @@
         }
       ],
       "tagIds": [
-        69,
         70
       ],
       "url": "https://www.mixcloud.com/otherdesertradio/derek-monypeny-freedom-overspill-radio-hour-episode-24-1970s-algeria-february-27-2023/"
@@ -4094,6 +4256,21 @@
       ],
       "tagIds": [],
       "url": "https://www.mixcloud.com/otherdesertradio/brad-ash-other-desert-radio-hour-4-april-11-2022/"
+    },
+    {
+      "id": 386,
+      "title": "ODR Performance for High Desert Test Sites 2022, The Searchers, at the Palms, Wonder Valley",
+      "date": "2022-04-09T00:00:00.000Z",
+      "duration": 1617,
+      "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/5/8/d/c/40e7-c254-40b3-bcf0-e93853b9ea65",
+      "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/5/8/d/c/40e7-c254-40b3-bcf0-e93853b9ea65",
+      "djs": [],
+      "tagIds": [
+        33,
+        65,
+        440
+      ],
+      "url": "https://www.mixcloud.com/otherdesertradio/odr-performance-for-high-desert-test-sites-2022-the-searchers-at-the-palms-wonder-valley-4922/"
     },
     {
       "id": 47,
@@ -5771,7 +5948,6 @@
       ],
       "tagIds": [
         204,
-        260,
         261,
         262,
         263
@@ -6179,7 +6355,6 @@
       "tagIds": [
         107,
         123,
-        146,
         147,
         148
       ],
@@ -6263,8 +6438,7 @@
       "tagIds": [
         114,
         351,
-        352,
-        353
+        352
       ],
       "url": "https://www.mixcloud.com/otherdesertradio/ethan-some-sort-of-special-august-31-2020/"
     },

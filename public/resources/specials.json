@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updatedAt": "2026-12-01T02:31:20.556Z",
+  "version": 5,
+  "updatedAt": "2026-12-17T19:42:03.690Z",
   "data": [
     {
       "id": 1,
@@ -77,6 +77,28 @@
         355,
         356,
         357
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Up on the Sun",
+      "description": "<p>ODR's monthly live broadcast from Up on the Sun Records in Yucca Valley</p>",
+      "createdAt": "2026-12-17T19:29:29.120Z",
+      "showIds": [
+        378
+      ]
+    },
+    {
+      "id": 8,
+      "title": "ODR Specials",
+      "createdAt": "2026-12-17T19:32:17.062Z",
+      "showIds": [
+        379,
+        380,
+        381,
+        383,
+        385,
+        386
       ]
     }
   ]
