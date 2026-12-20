@@ -1,6 +1,6 @@
 {
-  "version": 17,
-  "updatedAt": "2026-12-17T23:15:53.106Z",
+  "version": 18,
+  "updatedAt": "2026-12-20T21:46:26.345Z",
   "data": {
     "id": 13,
     "title": "Justin Paszul",
@@ -11,6 +11,16 @@
     "showTitle": "The Justin Paszul Radio Hour",
     "showDescription": "A weekly surprise! 10-12 rotating shows with different themes plus one-offs and the occasional gimmick.",
     "shows": [
+      {
+        "id": 387,
+        "title": "From the Mixed-Up Files of Axaxaxas Mlö #31",
+        "date": "2026-11-30T00:00:00.000Z",
+        "duration": 3642,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/f/3/7/f/a7ac-8275-400a-a6b4-e7b704ef748b",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/f/3/7/f/a7ac-8275-400a-a6b4-e7b704ef748b",
+        "tagIds": [],
+        "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-from-the-mixed-up-files-of-axaxaxas-ml%C3%B6-31-november-30-2026/"
+      },
       {
         "id": 364,
         "title": "Commemorative Feast of Saint Smörgåsbord #1",
