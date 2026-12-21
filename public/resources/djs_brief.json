@@ -1,10 +1,12 @@
 {
-  "version": 18,
-  "updatedAt": "2026-12-20T21:46:26.345Z",
+  "version": 19,
+  "updatedAt": "2026-12-21T00:08:58.664Z",
   "data": [
     {
       "id": 42,
       "title": "Andrew Storrs",
+      "image_small": "assets/djs/42_small.webp",
+      "image_large": "assets/djs/42_large.webp",
       "tagIds": [
         38,
         326,
@@ -23,6 +25,8 @@
     {
       "id": 46,
       "title": "Babyleg",
+      "image_small": "assets/djs/46_small.webp",
+      "image_large": "assets/djs/46_large.webp",
       "tagIds": [
         36,
         37,
@@ -34,6 +38,8 @@
     {
       "id": 44,
       "title": "Brad Ash",
+      "image_small": "assets/djs/44_small.webp",
+      "image_large": "assets/djs/44_large.webp",
       "tagIds": [
         33,
         35,
@@ -43,11 +49,15 @@
     {
       "id": 47,
       "title": "Bryzon Bizant",
+      "image_small": "assets/djs/47_small.webp",
+      "image_large": "assets/djs/47_large.webp",
       "tagIds": []
     },
     {
       "id": 37,
       "title": "Caroline Partamian",
+      "image_small": "assets/djs/37_small.webp",
+      "image_large": "assets/djs/37_large.webp",
       "tagIds": [
         6,
         22,
@@ -128,6 +138,8 @@
     {
       "id": 57,
       "title": "Colly Holiday",
+      "image_small": "assets/djs/57_small.webp",
+      "image_large": "assets/djs/57_large.webp",
       "tagIds": [
         40,
         264,
@@ -221,6 +233,8 @@
     {
       "id": 58,
       "title": "DRAMAFRIEND",
+      "image_small": "assets/djs/58_small.webp",
+      "image_large": "assets/djs/58_large.webp",
       "tagIds": [
         4,
         21,
@@ -231,6 +245,8 @@
     {
       "id": 40,
       "title": "Dana",
+      "image_small": "assets/djs/40_small.webp",
+      "image_large": "assets/djs/40_large.webp",
       "tagIds": [
         22,
         37,
@@ -248,6 +264,8 @@
     {
       "id": 38,
       "title": "Danielle",
+      "image_small": "assets/djs/38_small.webp",
+      "image_large": "assets/djs/38_large.webp",
       "tagIds": [
         21,
         22,
@@ -382,6 +400,8 @@
     {
       "id": 43,
       "title": "Escucha",
+      "image_small": "assets/djs/43_small.webp",
+      "image_large": "assets/djs/43_large.webp",
       "tagIds": [
         343,
         344,
@@ -395,6 +415,8 @@
     {
       "id": 45,
       "title": "Ethan Primason",
+      "image_small": "assets/djs/45_small.webp",
+      "image_large": "assets/djs/45_large.webp",
       "tagIds": [
         22,
         35,
@@ -438,6 +460,8 @@
     {
       "id": 48,
       "title": "Galecstasy",
+      "image_small": "assets/djs/48_small.webp",
+      "image_large": "assets/djs/48_large.webp",
       "tagIds": [
         33,
         61,
@@ -449,6 +473,8 @@
     {
       "id": 49,
       "title": "Genevieve D",
+      "image_small": "assets/djs/49_small.webp",
+      "image_large": "assets/djs/49_large.webp",
       "tagIds": [
         4,
         6,
@@ -642,6 +668,8 @@
     {
       "id": 51,
       "title": "Mellow and Normal",
+      "image_small": "assets/djs/51_small.webp",
+      "image_large": "assets/djs/51_large.webp",
       "tagIds": []
     },
     {
@@ -654,6 +682,8 @@
     {
       "id": 52,
       "title": "Milk Thistle Dispatches",
+      "image_small": "assets/djs/52_small.webp",
+      "image_large": "assets/djs/52_large.webp",
       "tagIds": [
         193,
         355,
@@ -675,6 +705,8 @@
     {
       "id": 41,
       "title": "Paul Quattrone",
+      "image_small": "assets/djs/41_small.webp",
+      "image_large": "assets/djs/41_large.webp",
       "tagIds": [
         296,
         297,
@@ -688,6 +720,8 @@
     {
       "id": 36,
       "title": "Peacetime Product",
+      "image_small": "assets/djs/36_small.webp",
+      "image_large": "assets/djs/36_large.webp",
       "tagIds": [
         4,
         21,
@@ -764,11 +798,15 @@
     {
       "id": 54,
       "title": "Sunny",
+      "image_small": "assets/djs/54_small.webp",
+      "image_large": "assets/djs/54_large.webp",
       "tagIds": []
     },
     {
       "id": 53,
       "title": "Syd Abady",
+      "image_small": "assets/djs/53_small.webp",
+      "image_large": "assets/djs/53_large.webp",
       "tagIds": [
         22,
         87,

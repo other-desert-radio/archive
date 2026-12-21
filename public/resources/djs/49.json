@@ -1,9 +1,11 @@
 {
-  "version": 18,
-  "updatedAt": "2026-12-20T21:46:26.345Z",
+  "version": 19,
+  "updatedAt": "2026-12-21T00:08:58.664Z",
   "data": {
     "id": 49,
     "title": "Genevieve D",
+    "image_small": "assets/djs/49_small.webp",
+    "image_large": "assets/djs/49_large.webp",
     "bio": null,
     "shows": [
       {

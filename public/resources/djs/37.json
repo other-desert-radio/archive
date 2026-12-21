@@ -1,9 +1,11 @@
 {
-  "version": 18,
-  "updatedAt": "2026-12-20T21:46:26.345Z",
+  "version": 19,
+  "updatedAt": "2026-12-21T00:08:58.664Z",
   "data": {
     "id": 37,
     "title": "Caroline Partamian",
+    "image_small": "assets/djs/37_small.webp",
+    "image_large": "assets/djs/37_large.webp",
     "bio": null,
     "shows": [
       {

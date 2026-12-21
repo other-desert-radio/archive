@@ -1,6 +1,6 @@
 {
-  "version": 17,
-  "updatedAt": "2026-12-20T21:46:26.345Z",
+  "version": 18,
+  "updatedAt": "2026-12-21T00:08:58.664Z",
   "data": [
     {
       "id": 387,
@@ -247,7 +247,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -1133,7 +1135,9 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         }
       ],
       "tagIds": [
@@ -1525,7 +1529,9 @@
       "djs": [
         {
           "id": 52,
-          "title": "Milk Thistle Dispatches"
+          "title": "Milk Thistle Dispatches",
+          "image_small": "assets/djs/52_small.webp",
+          "image_large": "assets/djs/52_large.webp"
         }
       ],
       "tagIds": [
@@ -1568,7 +1574,9 @@
       "djs": [
         {
           "id": 52,
-          "title": "Milk Thistle Dispatches"
+          "title": "Milk Thistle Dispatches",
+          "image_small": "assets/djs/52_small.webp",
+          "image_large": "assets/djs/52_large.webp"
         }
       ],
       "tagIds": [
@@ -1826,7 +1834,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [
@@ -1973,7 +1983,9 @@
         },
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [],
@@ -1989,7 +2001,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [],
@@ -2023,7 +2037,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [],
@@ -2067,7 +2083,9 @@
         },
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [],
@@ -2101,7 +2119,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [
@@ -2121,7 +2141,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [
@@ -2141,7 +2163,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [
@@ -2182,7 +2206,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [
@@ -2224,7 +2250,9 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         }
       ],
       "tagIds": [
@@ -2352,7 +2380,9 @@
       "djs": [
         {
           "id": 49,
-          "title": "Genevieve D"
+          "title": "Genevieve D",
+          "image_small": "assets/djs/49_small.webp",
+          "image_large": "assets/djs/49_large.webp"
         }
       ],
       "tagIds": [
@@ -2394,7 +2424,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [],
@@ -2564,7 +2596,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [
@@ -2606,7 +2640,9 @@
       "djs": [
         {
           "id": 48,
-          "title": "Galecstasy"
+          "title": "Galecstasy",
+          "image_small": "assets/djs/48_small.webp",
+          "image_large": "assets/djs/48_large.webp"
         }
       ],
       "tagIds": [
@@ -2781,7 +2817,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -2802,7 +2840,9 @@
       "djs": [
         {
           "id": 40,
-          "title": "Dana"
+          "title": "Dana",
+          "image_small": "assets/djs/40_small.webp",
+          "image_large": "assets/djs/40_large.webp"
         }
       ],
       "tagIds": [
@@ -2874,7 +2914,9 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         }
       ],
       "tagIds": [
@@ -3095,7 +3137,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -3160,7 +3204,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [
@@ -3271,7 +3317,9 @@
       "djs": [
         {
           "id": 49,
-          "title": "Genevieve D"
+          "title": "Genevieve D",
+          "image_small": "assets/djs/49_small.webp",
+          "image_large": "assets/djs/49_large.webp"
         }
       ],
       "tagIds": [
@@ -3336,7 +3384,9 @@
       "djs": [
         {
           "id": 36,
-          "title": "Peacetime Product"
+          "title": "Peacetime Product",
+          "image_small": "assets/djs/36_small.webp",
+          "image_large": "assets/djs/36_large.webp"
         }
       ],
       "tagIds": [
@@ -3433,7 +3483,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -3652,7 +3704,9 @@
       "djs": [
         {
           "id": 49,
-          "title": "Genevieve D"
+          "title": "Genevieve D",
+          "image_small": "assets/djs/49_small.webp",
+          "image_large": "assets/djs/49_large.webp"
         }
       ],
       "tagIds": [
@@ -3714,7 +3768,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -3735,7 +3791,9 @@
       "djs": [
         {
           "id": 46,
-          "title": "Babyleg"
+          "title": "Babyleg",
+          "image_small": "assets/djs/46_small.webp",
+          "image_large": "assets/djs/46_large.webp"
         }
       ],
       "tagIds": [
@@ -3757,7 +3815,9 @@
       "djs": [
         {
           "id": 40,
-          "title": "Dana"
+          "title": "Dana",
+          "image_small": "assets/djs/40_small.webp",
+          "image_large": "assets/djs/40_large.webp"
         }
       ],
       "tagIds": [
@@ -3778,7 +3838,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -3986,7 +4048,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -4006,7 +4070,9 @@
       "djs": [
         {
           "id": 51,
-          "title": "Mellow and Normal"
+          "title": "Mellow and Normal",
+          "image_small": "assets/djs/51_small.webp",
+          "image_large": "assets/djs/51_large.webp"
         }
       ],
       "tagIds": [],
@@ -4106,7 +4172,9 @@
       "djs": [
         {
           "id": 51,
-          "title": "Mellow and Normal"
+          "title": "Mellow and Normal",
+          "image_small": "assets/djs/51_small.webp",
+          "image_large": "assets/djs/51_large.webp"
         }
       ],
       "tagIds": [],
@@ -4122,7 +4190,9 @@
       "djs": [
         {
           "id": 44,
-          "title": "Brad Ash"
+          "title": "Brad Ash",
+          "image_small": "assets/djs/44_small.webp",
+          "image_large": "assets/djs/44_large.webp"
         }
       ],
       "tagIds": [],
@@ -4138,7 +4208,9 @@
       "djs": [
         {
           "id": 51,
-          "title": "Mellow and Normal"
+          "title": "Mellow and Normal",
+          "image_small": "assets/djs/51_small.webp",
+          "image_large": "assets/djs/51_large.webp"
         }
       ],
       "tagIds": [],
@@ -4189,7 +4261,9 @@
       "djs": [
         {
           "id": 53,
-          "title": "Syd Abady"
+          "title": "Syd Abady",
+          "image_small": "assets/djs/53_small.webp",
+          "image_large": "assets/djs/53_large.webp"
         }
       ],
       "tagIds": [
@@ -4269,7 +4343,9 @@
       "djs": [
         {
           "id": 44,
-          "title": "Brad Ash"
+          "title": "Brad Ash",
+          "image_small": "assets/djs/44_small.webp",
+          "image_large": "assets/djs/44_large.webp"
         }
       ],
       "tagIds": [],
@@ -4359,7 +4435,9 @@
       "djs": [
         {
           "id": 53,
-          "title": "Syd Abady"
+          "title": "Syd Abady",
+          "image_small": "assets/djs/53_small.webp",
+          "image_large": "assets/djs/53_large.webp"
         }
       ],
       "tagIds": [
@@ -4381,7 +4459,9 @@
       "djs": [
         {
           "id": 44,
-          "title": "Brad Ash"
+          "title": "Brad Ash",
+          "image_small": "assets/djs/44_small.webp",
+          "image_large": "assets/djs/44_large.webp"
         }
       ],
       "tagIds": [],
@@ -4397,7 +4477,9 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         }
       ],
       "tagIds": [],
@@ -4413,7 +4495,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -4475,7 +4559,9 @@
       "djs": [
         {
           "id": 44,
-          "title": "Brad Ash"
+          "title": "Brad Ash",
+          "image_small": "assets/djs/44_small.webp",
+          "image_large": "assets/djs/44_large.webp"
         }
       ],
       "tagIds": [
@@ -4533,7 +4619,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -4609,7 +4697,9 @@
       "djs": [
         {
           "id": 48,
-          "title": "Galecstasy"
+          "title": "Galecstasy",
+          "image_small": "assets/djs/48_small.webp",
+          "image_large": "assets/djs/48_large.webp"
         }
       ],
       "tagIds": [
@@ -4694,7 +4784,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -4715,7 +4807,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [],
@@ -4753,7 +4847,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -4797,7 +4893,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -4910,7 +5008,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -5101,7 +5201,9 @@
       "djs": [
         {
           "id": 40,
-          "title": "Dana"
+          "title": "Dana",
+          "image_small": "assets/djs/40_small.webp",
+          "image_large": "assets/djs/40_large.webp"
         }
       ],
       "tagIds": [],
@@ -5117,7 +5219,9 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         }
       ],
       "tagIds": [],
@@ -5133,7 +5237,9 @@
       "djs": [
         {
           "id": 54,
-          "title": "Sunny"
+          "title": "Sunny",
+          "image_small": "assets/djs/54_small.webp",
+          "image_large": "assets/djs/54_large.webp"
         }
       ],
       "tagIds": [],
@@ -5149,7 +5255,9 @@
       "djs": [
         {
           "id": 54,
-          "title": "Sunny"
+          "title": "Sunny",
+          "image_small": "assets/djs/54_small.webp",
+          "image_large": "assets/djs/54_large.webp"
         }
       ],
       "tagIds": [],
@@ -5165,7 +5273,9 @@
       "djs": [
         {
           "id": 57,
-          "title": "Colly Holiday"
+          "title": "Colly Holiday",
+          "image_small": "assets/djs/57_small.webp",
+          "image_large": "assets/djs/57_large.webp"
         }
       ],
       "tagIds": [
@@ -5216,7 +5326,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -5357,7 +5469,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -5373,7 +5487,9 @@
       "djs": [
         {
           "id": 40,
-          "title": "Dana"
+          "title": "Dana",
+          "image_small": "assets/djs/40_small.webp",
+          "image_large": "assets/djs/40_large.webp"
         }
       ],
       "tagIds": [
@@ -5456,7 +5572,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [
@@ -5477,7 +5595,9 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         }
       ],
       "tagIds": [
@@ -5497,7 +5617,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -5593,7 +5715,9 @@
       "djs": [
         {
           "id": 57,
-          "title": "Colly Holiday"
+          "title": "Colly Holiday",
+          "image_small": "assets/djs/57_small.webp",
+          "image_large": "assets/djs/57_large.webp"
         }
       ],
       "tagIds": [],
@@ -5609,11 +5733,15 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         },
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [
@@ -5635,11 +5763,15 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         },
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [
@@ -5709,7 +5841,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [],
@@ -5771,7 +5905,9 @@
       "djs": [
         {
           "id": 42,
-          "title": "Andrew Storrs"
+          "title": "Andrew Storrs",
+          "image_small": "assets/djs/42_small.webp",
+          "image_large": "assets/djs/42_large.webp"
         }
       ],
       "tagIds": [
@@ -5792,7 +5928,9 @@
       "djs": [
         {
           "id": 40,
-          "title": "Dana"
+          "title": "Dana",
+          "image_small": "assets/djs/40_small.webp",
+          "image_large": "assets/djs/40_large.webp"
         }
       ],
       "tagIds": [],
@@ -5808,7 +5946,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -5916,7 +6056,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [],
@@ -5932,7 +6074,9 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         }
       ],
       "tagIds": [],
@@ -5959,7 +6103,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6003,7 +6149,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6072,7 +6220,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [],
@@ -6190,7 +6340,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [],
@@ -6206,7 +6358,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [
@@ -6224,7 +6378,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6306,7 +6462,9 @@
       "djs": [
         {
           "id": 40,
-          "title": "Dana"
+          "title": "Dana",
+          "image_small": "assets/djs/40_small.webp",
+          "image_large": "assets/djs/40_large.webp"
         }
       ],
       "tagIds": [
@@ -6325,7 +6483,9 @@
       "djs": [
         {
           "id": 40,
-          "title": "Dana"
+          "title": "Dana",
+          "image_small": "assets/djs/40_small.webp",
+          "image_large": "assets/djs/40_large.webp"
         }
       ],
       "tagIds": [
@@ -6344,7 +6504,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [
@@ -6409,7 +6571,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6448,7 +6612,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [
@@ -6505,7 +6671,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6526,7 +6694,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [
@@ -6570,7 +6740,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [],
@@ -6626,7 +6798,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6662,7 +6836,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [],
@@ -6678,7 +6854,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [],
@@ -6694,11 +6872,15 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         },
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -6738,7 +6920,9 @@
       "djs": [
         {
           "id": 40,
-          "title": "Dana"
+          "title": "Dana",
+          "image_small": "assets/djs/40_small.webp",
+          "image_large": "assets/djs/40_large.webp"
         }
       ],
       "tagIds": [],
@@ -6754,7 +6938,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [
@@ -6776,7 +6962,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6798,7 +6986,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6835,7 +7025,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -6851,7 +7043,9 @@
       "djs": [
         {
           "id": 47,
-          "title": "Bryzon Bizant"
+          "title": "Bryzon Bizant",
+          "image_small": "assets/djs/47_small.webp",
+          "image_large": "assets/djs/47_large.webp"
         }
       ],
       "tagIds": [],
@@ -6867,7 +7061,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -6894,7 +7090,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -6916,7 +7114,9 @@
       "djs": [
         {
           "id": 43,
-          "title": "Escucha"
+          "title": "Escucha",
+          "image_small": "assets/djs/43_small.webp",
+          "image_large": "assets/djs/43_large.webp"
         }
       ],
       "tagIds": [],
@@ -6932,7 +7132,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [
@@ -6952,7 +7154,9 @@
       "djs": [
         {
           "id": 43,
-          "title": "Escucha"
+          "title": "Escucha",
+          "image_small": "assets/djs/43_small.webp",
+          "image_large": "assets/djs/43_large.webp"
         }
       ],
       "tagIds": [
@@ -6974,7 +7178,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [
@@ -7122,7 +7328,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [
@@ -7141,7 +7349,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [],
@@ -7157,7 +7367,9 @@
       "djs": [
         {
           "id": 43,
-          "title": "Escucha"
+          "title": "Escucha",
+          "image_small": "assets/djs/43_small.webp",
+          "image_large": "assets/djs/43_large.webp"
         }
       ],
       "tagIds": [
@@ -7175,11 +7387,15 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         },
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -7213,7 +7429,9 @@
       "djs": [
         {
           "id": 41,
-          "title": "Paul Quattrone"
+          "title": "Paul Quattrone",
+          "image_small": "assets/djs/41_small.webp",
+          "image_large": "assets/djs/41_large.webp"
         }
       ],
       "tagIds": [],
@@ -7229,7 +7447,9 @@
       "djs": [
         {
           "id": 43,
-          "title": "Escucha"
+          "title": "Escucha",
+          "image_small": "assets/djs/43_small.webp",
+          "image_large": "assets/djs/43_large.webp"
         }
       ],
       "tagIds": [],
@@ -7266,7 +7486,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [],
@@ -7282,7 +7504,9 @@
       "djs": [
         {
           "id": 43,
-          "title": "Escucha"
+          "title": "Escucha",
+          "image_small": "assets/djs/43_small.webp",
+          "image_large": "assets/djs/43_large.webp"
         }
       ],
       "tagIds": [
@@ -7301,11 +7525,15 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         },
         {
           "id": 57,
-          "title": "Colly Holiday"
+          "title": "Colly Holiday",
+          "image_small": "assets/djs/57_small.webp",
+          "image_large": "assets/djs/57_large.webp"
         }
       ],
       "tagIds": [
@@ -7323,7 +7551,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [],
@@ -7339,7 +7569,9 @@
       "djs": [
         {
           "id": 37,
-          "title": "Caroline Partamian"
+          "title": "Caroline Partamian",
+          "image_small": "assets/djs/37_small.webp",
+          "image_large": "assets/djs/37_large.webp"
         }
       ],
       "tagIds": [],
@@ -7355,7 +7587,9 @@
       "djs": [
         {
           "id": 38,
-          "title": "Danielle"
+          "title": "Danielle",
+          "image_small": "assets/djs/38_small.webp",
+          "image_large": "assets/djs/38_large.webp"
         }
       ],
       "tagIds": [],
@@ -7371,7 +7605,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -7387,7 +7623,9 @@
       "djs": [
         {
           "id": 45,
-          "title": "Ethan Primason"
+          "title": "Ethan Primason",
+          "image_small": "assets/djs/45_small.webp",
+          "image_large": "assets/djs/45_large.webp"
         }
       ],
       "tagIds": [],
@@ -7403,7 +7641,9 @@
       "djs": [
         {
           "id": 57,
-          "title": "Colly Holiday"
+          "title": "Colly Holiday",
+          "image_small": "assets/djs/57_small.webp",
+          "image_large": "assets/djs/57_large.webp"
         }
       ],
       "tagIds": [],
@@ -7451,7 +7691,9 @@
       "djs": [
         {
           "id": 42,
-          "title": "Andrew Storrs"
+          "title": "Andrew Storrs",
+          "image_small": "assets/djs/42_small.webp",
+          "image_large": "assets/djs/42_large.webp"
         }
       ],
       "tagIds": [
@@ -7547,7 +7789,9 @@
       "djs": [
         {
           "id": 42,
-          "title": "Andrew Storrs"
+          "title": "Andrew Storrs",
+          "image_small": "assets/djs/42_small.webp",
+          "image_large": "assets/djs/42_large.webp"
         }
       ],
       "tagIds": [
