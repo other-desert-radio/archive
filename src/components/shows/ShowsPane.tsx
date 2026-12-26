@@ -44,6 +44,7 @@ type Props = {
  */
 const visits = new Map<number, Props>();
 const sortOptions = [
+	{ value: "relevance", label: "Relevance" },
 	{ value: "az", label: "A–Z" },
 	{ value: "za", label: "Z–A" },
 	{ value: "newest", label: "Newest" },
@@ -190,7 +191,7 @@ export default function ShowsPane({
 
 	const sortedShows = useMemo(() => {
 		// Saved visit cards already have the right order before catalog initialization.
-		if (status !== "ready") {
+		if (status !== "ready" || sort === "relevance") {
 			return matchingShows;
 		}
 		const compare = getShowComparator(sort);
@@ -207,6 +208,7 @@ export default function ShowsPane({
 	const hasMore = offset < resultCount;
 	function changeQuery(nextQuery: string) {
 		setQuery(nextQuery);
+		setSort(nextQuery.trim() ? "relevance" : "newest");
 		setOffset(20);
 	}
 	function changeSort(nextSort: ShowSort) {
@@ -281,21 +283,25 @@ export default function ShowsPane({
 							);
 							if (
 								option &&
-								(option.value === "az" || option.value === "newest")
+								(option.value === "az" ||
+									option.value === "newest" ||
+									(option.value === "relevance" && searching))
 							) {
 								changeSort(option.value);
 							}
 						}}
 					>
-						{sortOptions.map(({ value, label }) => (
-							<option
-								key={value}
-								value={value}
-								disabled={value === "za" || value === "oldest"}
-							>
-								{label}
-							</option>
-						))}
+						{sortOptions
+							.filter(({ value }) => value !== "relevance" || searching)
+							.map(({ value, label }) => (
+								<option
+									key={value}
+									value={value}
+									disabled={value === "za" || value === "oldest"}
+								>
+									{label}
+								</option>
+							))}
 					</select>
 					<img
 						className={styles["sort-arrow"]}

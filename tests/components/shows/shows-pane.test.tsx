@@ -62,7 +62,22 @@ test("empty listings show an empty message without a loading status", () => {
 	assert.equal((html.match(/ disabled=""/g) ?? []).length, 3);
 	assert.match(html, /<select[^>]*disabled=""/);
 	assert.match(html, /<option value="az">/);
+	assert.ok(!html.includes('value="relevance"'));
 	assert.ok(!html.includes("Loading shows..."));
+});
+
+test("a restored search can select relevance while the catalog initializes", () => {
+	const html = renderToStaticMarkup(
+		<ShowsPane
+			shows={fixture.data}
+			showIds={fixture.data.map((show) => show.id)}
+			tags={new Map()}
+			initialQuery="Test"
+			initialSort="relevance"
+		/>,
+	);
+	assert.match(html, /value="relevance" selected=""/);
+	assert.match(html, /<select[^>]*disabled=""/);
 });
 
 test("short listings render all cards without a loading status or sentinel", () => {

@@ -165,6 +165,9 @@ async function sortChecks(shows) {
 	await browser("fill", input, "a");
 	await browser("press", "Escape");
 	await browser("wait", "main article mark");
+	assert.equal(await browser("get", "value", select), "relevance");
+	assert.deepEqual(await ids(), shows.filter(show => /a/i.test(show.title)).slice(0, 20).map(show => show.id));
+	await browser("select", select, "az");
 	const matches = await ids();
 	const byId = new Map(shows.map(show => [show.id, show]));
 	assert.deepEqual(matches, matches.map(id => byId.get(id)).sort(getShowComparator("az")).map(show => show.id));
@@ -182,8 +185,11 @@ async function sortChecks(shows) {
 	await browser("wait", "--fn", `document.querySelectorAll('${links}').length >= ${before.length} && Math.abs(scrollY - ${scroll}) < 2`);
 	assert.equal(await browser("get", "value", select), "az");
 	assert.deepEqual(await ids(), before);
+	await browser("fill", input, "the");
+	assert.equal(await browser("get", "value", select), "relevance");
 	await browser("fill", input, "");
-	assert.equal(await browser("get", "value", select), "az");
+	assert.equal(await browser("get", "value", select), "newest");
+	assert.equal(await browser("eval", `!!document.querySelector('${select} option[value="relevance"]')`), "false");
 	await browser("select", select, "newest");
 	await browser("press", "Escape");
 	console.log("Shows sort full catalog before pagination, reset to 20/top, retain search highlights, and restore sort/query/cards/scroll on Back.");

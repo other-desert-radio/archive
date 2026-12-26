@@ -1,9 +1,9 @@
 import type { Show } from "../../../patterns";
 
-export type ShowSort = "az" | "za" | "oldest" | "newest";
+export type ShowSort = "az" | "za" | "oldest" | "newest" | "relevance";
 
 export function getShowComparator(
-	sort: ShowSort,
+	sort: Exclude<ShowSort, "relevance">,
 ): (a: Show, b: Show) => number {
 	const byTitle = (a: Show, b: Show) =>
 		a.title.localeCompare(b.title) || a.id - b.id;
