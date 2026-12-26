@@ -23,7 +23,7 @@ import ShowCard from "./ShowCard";
 import styles from "./ShowsPane.module.css";
 import { getPlaylistSavesByShowId } from "./utils/getPlaylistSavesByShowId";
 import { showRanking, showSearchFields } from "./utils/show-search-fields";
-import type { ShowSort } from "./utils/sort-shows";
+import { getShowComparator, type ShowSort } from "./utils/sort-shows";
 
 type Props = {
 	shows: Show[];
@@ -188,8 +188,16 @@ export default function ShowsPane({
 		djAltTitles,
 	]);
 
+	const sortedShows = useMemo(() => {
+		// Saved visit cards already have the right order before catalog initialization.
+		if (status !== "ready") {
+			return matchingShows;
+		}
+		const compare = getShowComparator(sort);
+		return [...matchingShows].sort((a, b) => compare(a.item, b.item));
+	}, [matchingShows, sort, status]);
 	const searching = query.trim().length > 0;
-	const visible = matchingShows.slice(0, offset);
+	const visible = sortedShows.slice(0, offset);
 	const needsCatalog = searching || showIds.length > shows.length;
 	const loading = needsCatalog && status === "loading";
 	const failed = needsCatalog && status === "error";
@@ -200,6 +208,11 @@ export default function ShowsPane({
 	function changeQuery(nextQuery: string) {
 		setQuery(nextQuery);
 		setOffset(20);
+	}
+	function changeSort(nextSort: ShowSort) {
+		setSort(nextSort);
+		setOffset(20);
+		window.scrollTo({ top: 0, behavior: "instant" });
 	}
 	useEffect(() => {
 		// Capture this mount's entry: Back changes history.state before before-swap fires.
@@ -213,12 +226,13 @@ export default function ShowsPane({
 				djAltTitles,
 				initialOffset: offset,
 				initialQuery: query,
+				initialSort: sort,
 			});
 		};
 		// Save the outgoing history entry before the router unmounts this listing.
 		document.addEventListener("astro:before-swap", saveVisit);
 		return () => document.removeEventListener("astro:before-swap", saveVisit);
-	}, [showIds, visible, visibleTags, djAltTitles, offset, query]);
+	}, [showIds, visible, visibleTags, djAltTitles, offset, query, sort]);
 
 	useEffect(() => {
 		if (needsCatalog && status === "ready") {
@@ -260,17 +274,25 @@ export default function ShowsPane({
 						className={styles["sort-control"]}
 						aria-label="Sort shows"
 						value={sort}
+						disabled={status !== "ready"}
 						onChange={(event) => {
 							const option = sortOptions.find(
 								({ value }) => value === event.currentTarget.value,
 							);
-							if (option) {
-								setSort(option.value);
+							if (
+								option &&
+								(option.value === "az" || option.value === "newest")
+							) {
+								changeSort(option.value);
 							}
 						}}
 					>
 						{sortOptions.map(({ value, label }) => (
-							<option key={value} value={value} disabled={value !== "newest"}>
+							<option
+								key={value}
+								value={value}
+								disabled={value === "za" || value === "oldest"}
+							>
 								{label}
 							</option>
 						))}

@@ -6,6 +6,7 @@ import process from "node:process";
 import { URL } from "node:url";
 import { promisify } from "node:util";
 import { file, serve } from "bun";
+import { getShowComparator } from "../src/components/shows/utils/sort-shows.ts";
 
 const { Response } = globalThis;
 const exec = promisify(execFile);
@@ -13,11 +14,15 @@ async function browser(...args) {
 	const { stdout } = await exec("agent-browser", ["--session", "search-navigation", ...args]);
 	return stdout.trim();
 }
+let failCatalog = true;
 const server = serve({
 	hostname: "127.0.0.1",
 	port: 0,
 	async fetch(request) {
 		const path = new URL(request.url).pathname.replace(/^\//, "");
+		if (failCatalog && path === "resources/data_versions.json") {
+			return new Response("Catalog unavailable", { status: 503 });
+		}
 		const assetPath = path && !path.split("/").at(-1).includes(".")
 			? `${path.replace(/\/$/, "")}/index.html` : path || "index.html";
 		const asset = file(`dist/${assetPath}`);
@@ -122,6 +127,10 @@ async function historyChecks() {
 	assert.deepEqual(await savedQueries("djs"), []);
 	await category("Browse shows");
 	await browser("reload");
+	await browser("wait", 'button[aria-label="Retry loading shows"]');
+	assert.equal(await browser("is", "enabled", 'select[aria-label="Sort shows"]'), "false");
+	failCatalog = false;
+	await browser("click", 'button[aria-label="Retry loading shows"]');
 	await browser("wait", "--fn", "!document.querySelector('main astro-island').hasAttribute('ssr') && !document.querySelector('main [role=status]')");
 	await browser("click", input);
 	await browser("wait", 'button[aria-label="Search for history-idle"]');
@@ -134,12 +143,59 @@ async function historyChecks() {
 	await browser("fill", input, "");
 	await browser("press", "Escape");
 }
+async function sortChecks(shows) {
+	const select = 'select[aria-label="Sort shows"]';
+	const links = 'main article a[href*="/shows/"]';
+	const idsExpression = `Array.from(document.querySelectorAll('${links}'), link => Number(link.pathname.split('/').filter(Boolean).at(-1)))`;
+	const ids = async () => JSON.parse(await browser("eval", idsExpression));
+	await browser("set", "viewport", "750", "800");
+	assert.deepEqual(await ids(), [...shows].sort(getShowComparator("newest")).slice(0, 20).map(show => show.id));
+	await browser("select", select, "az");
+	const alphabetical = [...shows].sort(getShowComparator("az"));
+	await browser("wait", "--fn", `${idsExpression}[0] === ${alphabetical[0].id}`);
+	assert.deepEqual(await ids(), alphabetical.slice(0, 20).map(show => show.id));
+	await browser("eval", `document.querySelectorAll('${links}')[19].scrollIntoView()`);
+	await browser("wait", "--fn", `document.querySelectorAll('${links}').length >= 40`);
+	const loaded = await ids();
+	assert.deepEqual(loaded, alphabetical.slice(0, loaded.length).map(show => show.id));
+	await browser("select", select, "newest");
+	assert.equal(await browser("eval", "scrollY"), "0");
+	assert.deepEqual(await ids(), [...shows].sort(getShowComparator("newest")).slice(0, 20).map(show => show.id));
+	await browser("select", select, "az");
+	await browser("fill", input, "a");
+	await browser("press", "Escape");
+	await browser("wait", "main article mark");
+	const matches = await ids();
+	const byId = new Map(shows.map(show => [show.id, show]));
+	assert.deepEqual(matches, matches.map(id => byId.get(id)).sort(getShowComparator("az")).map(show => show.id));
+	assert.equal(await browser("get", "value", select), "az");
+	await browser("eval", `document.querySelectorAll('${links}')[19].scrollIntoView()`);
+	await browser("wait", "--fn", `document.querySelectorAll('${links}').length >= 40`);
+	await browser("eval", `document.querySelectorAll('${links}')[25].scrollIntoView({block:'center'})`);
+	const before = await ids();
+	const destination = await browser("eval", `document.querySelectorAll('${links}')[25].getAttribute('href')`);
+	const scroll = Number(await browser("eval", "scrollY"));
+	await browser("click", `main article a[href="${destination}"]`);
+	await browser("wait", 'a[data-tag-return]');
+	await browser("back");
+	await waitForQuery("a");
+	await browser("wait", "--fn", `document.querySelectorAll('${links}').length >= ${before.length} && Math.abs(scrollY - ${scroll}) < 2`);
+	assert.equal(await browser("get", "value", select), "az");
+	assert.deepEqual(await ids(), before);
+	await browser("fill", input, "");
+	assert.equal(await browser("get", "value", select), "az");
+	await browser("select", select, "newest");
+	await browser("press", "Escape");
+	console.log("Shows sort full catalog before pagination, reset to 20/top, retain search highlights, and restore sort/query/cards/scroll on Back.");
+}
 try {
 	const shows = (await file("public/resources/shows.json").json()).data;
 	const djs = (await file("public/resources/djs_brief.json").json()).data;
 	const tags = (await file("public/resources/tags.json").json()).data;
 	await browser("open", `http://127.0.0.1:${server.port}/`);
 	await browser("wait", "--fn", "!document.querySelector('main astro-island').hasAttribute('ssr') && !document.querySelector('main [role=status]')");
+	await browser("wait", "--fn", '!document.querySelector(\'select[aria-label="Sort shows"]\').disabled');
+	await sortChecks(shows);
 	await historyChecks();
 	console.log("Search history saves, deletion focus, white background, and outside dismissal pass.");
 	if (!process.argv.includes("--history-only")) {

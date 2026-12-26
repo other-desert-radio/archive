@@ -60,6 +60,8 @@ test("empty listings show an empty message without a loading status", () => {
 	assert.ok(html.includes('aria-label="Sort shows"'));
 	assert.ok(html.includes('value="newest" selected=""'));
 	assert.equal((html.match(/ disabled=""/g) ?? []).length, 3);
+	assert.match(html, /<select[^>]*disabled=""/);
+	assert.match(html, /<option value="az">/);
 	assert.ok(!html.includes("Loading shows..."));
 });
 

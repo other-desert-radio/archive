@@ -2,9 +2,18 @@ import type { Show } from "../../../patterns";
 
 export type ShowSort = "az" | "za" | "oldest" | "newest";
 
-// ShowsPane will apply this comparator to matching results before pagination.
 export function getShowComparator(
-	_sort: ShowSort,
+	sort: ShowSort,
 ): (a: Show, b: Show) => number {
-	throw new Error("Not implemented");
+	const byTitle = (a: Show, b: Show) =>
+		a.title.localeCompare(b.title) || a.id - b.id;
+	switch (sort) {
+		case "az":
+			return byTitle;
+		case "newest":
+			return (a, b) => Date.parse(b.date) - Date.parse(a.date) || byTitle(a, b);
+		case "za":
+		case "oldest":
+			throw new Error(`Show sort not implemented: ${sort}`);
+	}
 }
