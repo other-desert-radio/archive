@@ -91,11 +91,12 @@ export default function ShowsPane({
 	djAltTitles = emptyDJAltTitles,
 	initialOffset = shows.length,
 	initialQuery,
-	initialSort = "newest",
+	initialSort,
 }: Props) {
 	const stores = useStores();
-	const [sort, setSort] = useState<ShowSort>(initialSort);
+	const [sortOverride, setSort] = useState<ShowSort | undefined>(initialSort);
 	const [query, setQuery] = useSearchQuery("shows", initialQuery);
+	const sort = sortOverride ?? (query.trim() ? "relevance" : "newest");
 	const { playlists, status: playlistStatus } = usePlaylists();
 	const playlistSavesByShowId = useMemo(
 		() => getPlaylistSavesByShowId(playlistStatus === "ready" ? playlists : []),

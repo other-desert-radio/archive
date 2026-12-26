@@ -82,6 +82,23 @@ test("a restored search can select relevance while the catalog initializes", () 
 	assert.match(html, /<select[^>]*disabled=""/);
 });
 
+test("a retained query defaults to relevance unless an explicit sort is restored", () => {
+	for (const initialSort of [undefined, "az", "newest"] as const) {
+		const html = renderToStaticMarkup(
+			<ShowsPane
+				shows={fixture.data}
+				showIds={fixture.data.map((show) => show.id)}
+				tags={new Map(tags.data.map((tag) => [tag.id, tag]))}
+				initialQuery="Test"
+				{...(initialSort ? { initialSort } : {})}
+			/>,
+		);
+		assert.ok(
+			html.includes(`value="${initialSort ?? "relevance"}" selected=""`),
+		);
+	}
+});
+
 test("short listings render all cards without a loading status or sentinel", () => {
 	const html = renderToStaticMarkup(
 		<ShowsPane

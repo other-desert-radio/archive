@@ -12,6 +12,10 @@ const { Response } = globalThis;
 const exec = promisify(execFile);
 async function browser(...args) {
 	const { stdout } = await exec("agent-browser", ["--session", "search-navigation", ...args]);
+	if (args[0] === "eval") {
+		const value = JSON.parse(stdout);
+		if (typeof value === "string") return value;
+	}
 	return stdout.trim();
 }
 let failCatalog = true;
@@ -180,6 +184,13 @@ async function sortChecks(shows) {
 	await browser("wait", "main article mark");
 	assert.equal(await browser("get", "value", select), "relevance");
 	assert.deepEqual(await ids(), shows.filter(show => /a/i.test(show.title)).slice(0, 20).map(show => show.id));
+	const relevanceIds = await ids();
+	await browser("click", `main article a[href="/shows/${relevanceIds[0]}"]`);
+	await browser("wait", 'a[data-tag-return]');
+	await browser("click", 'a[data-tag-return]');
+	await waitForQuery("a");
+	await browser("wait", "--fn", `document.querySelector('${select}')?.value === 'relevance' && !document.querySelector('${select}').disabled`);
+	assert.deepEqual(await ids(), relevanceIds);
 	await browser("select", select, "az");
 	const matches = await ids();
 	const byId = new Map(shows.map(show => [show.id, show]));
@@ -228,6 +239,7 @@ try {
 		await browser("wait", 'a[data-tag-return]');
 		await browser("click", 'a[data-tag-return]');
 		await waitForQuery(shows[0].title);
+		assert.equal(await browser("get", "value", 'select[aria-label="Sort shows"]'), "relevance");
 		await category("Browse DJs");
 		await waitForQuery("");
 		await detailAndBack('main h2 a[href*="/djs/"]', djs[0].title);
