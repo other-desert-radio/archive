@@ -29,9 +29,14 @@ Data flow: view-owned options and state -> shared control -> view change handler
 
 ## Status
 
-Structure approved and created: three empty files. Existing runtime files are
-unchanged. Await structure inspection and explicit scaffolding request.
-No implementation checks run for empty files.
+Structure approved; scaffolding requested with "next".
+SortControl now declares typed value/options/onChange, optional disabled and
+required aria-label. Its string generic preserves each view's sort union.
+The component remains an uncalled throwing stub; CSS and tests stay empty.
+No callers changed. Await scaffolding approval before implementing the control
+and replacing Shows' inline dropdown in the first implementation chunk.
+Verification: lint (including TypeScript) and documentation checks passed.
+No behavior tests needed for disconnected scaffolding.
 
 Prior Shows return-link browser regression remains unverified. Existing edits
 to tests/search-navigation.browser.mjs are preserved.
