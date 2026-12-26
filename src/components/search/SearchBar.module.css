@@ -1,6 +1,15 @@
 .search {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-xs);
 	position: relative;
 	margin-bottom: var(--space-md);
+}
+
+.field {
+	position: relative;
+	flex: 1;
+	min-width: 0;
 }
 
 .search input {
@@ -61,7 +70,7 @@
 	stroke-width: 3;
 }
 
-.search:focus-within input,
+.field:focus-within input,
 .search:has(.history) input {
 	background: white;
 }
@@ -161,7 +170,7 @@
 }
 
 :global(body:has([data-scroll-reveal])) .search[data-stuck] input,
-:global(body:has([data-scroll-reveal])) .search:focus-within input,
+:global(body:has([data-scroll-reveal])) .field:focus-within input,
 :global(body:has([data-scroll-reveal])) .search:has(.history) input {
 	background: white;
 }
@@ -178,14 +187,6 @@
 	box-shadow:
 		inset 0 0 0 1px black,
 		0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
-}
-
-:global(body:has([data-scroll-reveal])) .search .clear {
-	top: var(--space-xs);
-}
-
-:global(body:has([data-scroll-reveal])) .search .history {
-	top: calc(100% - var(--space-xs));
 }
 
 :global([data-search-anchor]) {

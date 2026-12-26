@@ -1,3 +1,40 @@
+.sort-field {
+	position: relative;
+	flex-shrink: 0;
+	max-width: 50%;
+}
+
+.sort-control {
+	appearance: none;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.75rem;
+	padding: var(--space-xs) 2.5rem var(--space-xs) calc(var(--space-xs) * 2);
+	border: 0.1875rem solid black;
+	border-radius: 0;
+	background: white;
+	color: black;
+	font: inherit;
+	font-size: max(1rem, 16px);
+	touch-action: manipulation;
+}
+
+.sort-arrow {
+	position: absolute;
+	inset-inline-end: calc(var(--space-xs) * 2);
+	top: 50%;
+	width: 1rem;
+	height: 1rem;
+	filter: brightness(0);
+	transform: translateY(-50%) rotate(90deg);
+	pointer-events: none;
+}
+
+.sort-control:focus-visible {
+	outline: 0.125rem solid black;
+	outline-offset: -0.25rem;
+}
+
 .show-container-grid {
 	display: grid;
 	width: 100%;

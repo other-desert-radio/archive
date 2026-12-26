@@ -13,6 +13,7 @@ import type { Show, ShowDetail, TagMap } from "../../patterns";
 import { useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistSave } from "../../stores/playlists/types";
+import { getBasePath } from "../../utils/get-base-path";
 import LoadingState from "../LoadingState";
 import { usePlaylists } from "../playlists/usePlaylists";
 import { matchSearch } from "../search/matchSearch";
@@ -22,6 +23,7 @@ import ShowCard from "./ShowCard";
 import styles from "./ShowsPane.module.css";
 import { getPlaylistSavesByShowId } from "./utils/getPlaylistSavesByShowId";
 import { showRanking, showSearchFields } from "./utils/show-search-fields";
+import { getShowComparator, type ShowSort } from "./utils/sort-shows";
 
 type Props = {
 	shows: Show[];
@@ -30,6 +32,7 @@ type Props = {
 	djAltTitles?: ReadonlyMap<number, string>;
 	initialOffset?: number;
 	initialQuery?: string;
+	initialSort?: ShowSort;
 };
 
 /**
@@ -40,6 +43,13 @@ type Props = {
  * Astro owns the saved scroll coordinates, which are not stored here.
  */
 const visits = new Map<number, Props>();
+const sortOptions = [
+	{ value: "relevance", label: "Relevance" },
+	{ value: "az", label: "A–Z" },
+	{ value: "za", label: "Z–A" },
+	{ value: "newest", label: "Newest" },
+	{ value: "oldest", label: "Oldest" },
+] as const;
 const emptyRecords: readonly PlaybackRecord[] = [];
 const emptyPlaylistSaves: readonly PlaylistSave[] = [];
 const emptyDJAltTitles: ReadonlyMap<number, string> = new Map();
@@ -81,9 +91,12 @@ export default function ShowsPane({
 	djAltTitles = emptyDJAltTitles,
 	initialOffset = shows.length,
 	initialQuery,
+	initialSort,
 }: Props) {
 	const stores = useStores();
+	const [sortOverride, setSort] = useState<ShowSort | undefined>(initialSort);
 	const [query, setQuery] = useSearchQuery("shows", initialQuery);
+	const sort = sortOverride ?? (query.trim() ? "relevance" : "newest");
 	const { playlists, status: playlistStatus } = usePlaylists();
 	const playlistSavesByShowId = useMemo(
 		() => getPlaylistSavesByShowId(playlistStatus === "ready" ? playlists : []),
@@ -177,8 +190,16 @@ export default function ShowsPane({
 		djAltTitles,
 	]);
 
+	const sortedShows = useMemo(() => {
+		// Saved visit cards already have the right order before catalog initialization.
+		if (status !== "ready" || sort === "relevance") {
+			return matchingShows;
+		}
+		const compare = getShowComparator(sort);
+		return [...matchingShows].sort((a, b) => compare(a.item, b.item));
+	}, [matchingShows, sort, status]);
 	const searching = query.trim().length > 0;
-	const visible = matchingShows.slice(0, offset);
+	const visible = sortedShows.slice(0, offset);
 	const needsCatalog = searching || showIds.length > shows.length;
 	const loading = needsCatalog && status === "loading";
 	const failed = needsCatalog && status === "error";
@@ -188,7 +209,13 @@ export default function ShowsPane({
 	const hasMore = offset < resultCount;
 	function changeQuery(nextQuery: string) {
 		setQuery(nextQuery);
+		setSort(nextQuery.trim() ? "relevance" : "newest");
 		setOffset(20);
+	}
+	function changeSort(nextSort: ShowSort) {
+		setSort(nextSort);
+		setOffset(20);
+		window.scrollTo({ top: 0, behavior: "instant" });
 	}
 	useEffect(() => {
 		// Capture this mount's entry: Back changes history.state before before-swap fires.
@@ -202,12 +229,13 @@ export default function ShowsPane({
 				djAltTitles,
 				initialOffset: offset,
 				initialQuery: query,
+				initialSort: sort,
 			});
 		};
 		// Save the outgoing history entry before the router unmounts this listing.
 		document.addEventListener("astro:before-swap", saveVisit);
 		return () => document.removeEventListener("astro:before-swap", saveVisit);
-	}, [showIds, visible, visibleTags, djAltTitles, offset, query]);
+	}, [showIds, visible, visibleTags, djAltTitles, offset, query, sort]);
 
 	useEffect(() => {
 		if (needsCatalog && status === "ready") {
@@ -243,7 +271,38 @@ export default function ShowsPane({
 
 	return (
 		<>
-			<SearchBar historyCategory="shows" value={query} onChange={changeQuery} />
+			<SearchBar historyCategory="shows" value={query} onChange={changeQuery}>
+				<span className={styles["sort-field"]}>
+					<select
+						className={styles["sort-control"]}
+						aria-label="Sort shows"
+						value={sort}
+						disabled={status !== "ready"}
+						onChange={(event) => {
+							const option = sortOptions.find(
+								({ value }) => value === event.currentTarget.value,
+							);
+							if (option && (option.value !== "relevance" || searching)) {
+								changeSort(option.value);
+							}
+						}}
+					>
+						{sortOptions
+							.filter(({ value }) => value !== "relevance" || searching)
+							.map(({ value, label }) => (
+								<option key={value} value={value}>
+									{label}
+								</option>
+							))}
+					</select>
+					<img
+						className={styles["sort-arrow"]}
+						src={`${getBasePath()}/assets/icons/play.svg`}
+						alt=""
+						aria-hidden="true"
+					/>
+				</span>
+			</SearchBar>
 			{!loading && !failed && resultCount === 0 && <p>No shows found.</p>}
 			<div className={styles["show-container-grid"]}>
 				{visible.map(({ item: show, matches }) => (
