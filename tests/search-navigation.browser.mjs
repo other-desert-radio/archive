@@ -193,6 +193,10 @@ try {
 	const djs = (await file("public/resources/djs_brief.json").json()).data;
 	const tags = (await file("public/resources/tags.json").json()).data;
 	await browser("open", `http://127.0.0.1:${server.port}/`);
+	await browser("wait", 'button[aria-label="Retry loading shows"]');
+	assert.equal(await browser("is", "enabled", 'select[aria-label="Sort shows"]'), "false");
+	failCatalog = false;
+	await browser("click", 'button[aria-label="Retry loading shows"]');
 	await browser("wait", "--fn", "!document.querySelector('main astro-island').hasAttribute('ssr') && !document.querySelector('main [role=status]')");
 	await browser("wait", "--fn", '!document.querySelector(\'select[aria-label="Sort shows"]\').disabled');
 	await sortChecks(shows);
