@@ -16,7 +16,18 @@ type CountedItem = {
 
 // Views supply their existing counts; Relevance keeps the search helper's order.
 export function getShowCountComparator(
-	_sort: Exclude<ShowCountSort, "relevance">,
+	sort: Exclude<ShowCountSort, "relevance">,
 ): (a: CountedItem, b: CountedItem) => number {
-	throw new Error("Not implemented");
+	const byTitle = (a: CountedItem, b: CountedItem) =>
+		a.title.localeCompare(b.title) || a.id - b.id;
+	switch (sort) {
+		case "az":
+			return byTitle;
+		case "za":
+			return (a, b) => b.title.localeCompare(a.title) || a.id - b.id;
+		case "most":
+			return (a, b) => b.count - a.count || byTitle(a, b);
+		case "least":
+			return (a, b) => a.count - b.count || byTitle(a, b);
+	}
 }

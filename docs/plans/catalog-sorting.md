@@ -41,17 +41,20 @@ Full navigation/browser regression not rerun for this extraction.
 
 Shared-control extraction approved. Explore structure approved and created:
 
-- src/utils/sort-by-show-count.ts: scaffolded shared options and comparator.
-- tests/sort-by-show-count.test.ts: empty; ordering and tie-break coverage.
+- src/utils/sort-by-show-count.ts: shared options and implemented comparator.
+- tests/sort-by-show-count.test.ts: all four orders, ties, zero counts and
+  source-preservation coverage.
 - Existing ExploreSearch, ExplorePane and ExplorePane tests: unchanged; will
   later receive the control/state, selected ordering and rendering coverage.
 
-Explore scaffolding requested with "next". The helper declares ShowCountSort,
-shared labels/options and getShowCountComparator accepting records with id,
-title and count. Relevance is excluded from comparator input because it keeps
-the existing search ranking. The comparator remains an uncalled throwing stub.
-No Explore callers changed. Await scaffolding review before implementing the
-helper, then integrating Explore. DJs will reuse the same helper and options.
+Scaffolding approved; comparator implementation requested with "next!".
+All four orders implemented. Count sorts break ties by title, then ID;
+alphabetical sorts break equal titles by ascending ID in either direction.
+Relevance is excluded from comparator input because it keeps search ranking.
+No Explore callers changed. Await comparator review before integrating Explore.
+DJs will reuse the same helper and options.
+Verification: all 4 comparator tests, lint (including TypeScript) and
+documentation checks passed. No browser checks for the disconnected helper.
 
 Prior Shows return-link browser regression remains unverified. Existing edits
 to tests/search-navigation.browser.mjs are preserved.
