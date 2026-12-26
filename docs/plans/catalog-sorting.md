@@ -51,10 +51,19 @@ Scaffolding approved; comparator implementation requested with "next!".
 All four orders implemented. Count sorts break ties by title, then ID;
 alphabetical sorts break equal titles by ascending ID in either direction.
 Relevance is excluded from comparator input because it keeps search ranking.
-No Explore callers changed. Await comparator review before integrating Explore.
-DJs will reuse the same helper and options.
+Comparator approved; Explore integration requested with "wire up the UI".
+ExploreSearch now uses the shared control/options, derives a default from its
+query, selects Relevance on query changes and Most shows when cleared.
+ExplorePane uses the shared comparator and existing tag/special show counts.
+Explore matches titles only, so equal relevance keeps its default count order.
+DJs will reuse the same helper and options in the next chunk.
 Verification: all 4 comparator tests, lint (including TypeScript) and
 documentation checks passed. No browser checks for the disconnected helper.
+
+Explore integration verification: 17 focused tests, lint, Astro check and build
+passed. Browser checks at 320px and 1440px found no overflow; verified Z–A,
+automatic Relevance during search, manual A–Z and clearing to Most shows.
+Await review before starting DJs. Full navigation regression not rerun.
 
 Prior Shows return-link browser regression remains unverified. Existing edits
 to tests/search-navigation.browser.mjs are preserved.

@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import ExplorePane from "../src/components/explore/ExplorePane";
+import ExploreSearch from "../src/components/explore/ExploreSearch";
+import type { ShowCountSort } from "../src/utils/sort-by-show-count";
 
 const showCounts = new Map([
 	[3, 3],
@@ -15,7 +17,7 @@ const tags = [
 	{ id: 2, title: "Dark Ambient", color: "#ffffff" },
 ];
 
-test("Explore renders all tag links statically in supplied order", () => {
+test("Explore renders all tag links statically with Most shows first", () => {
 	const html = renderToStaticMarkup(
 		<ExplorePane showCounts={showCounts} tags={tags} specials={[]} />,
 	);
@@ -26,6 +28,68 @@ test("Explore renders all tag links statically in supplied order", () => {
 	);
 	assert.match(html, /data-explore-empty[^>]*hidden/);
 	assert.doesNotMatch(html, /<input/);
+});
+
+test("Explore control defaults to Most shows without exposing Relevance", () => {
+	const html = renderToStaticMarkup(
+		<ExploreSearch showCounts={showCounts} tags={tags} specials={[]} />,
+	);
+	assert.match(html, /aria-label="Sort Explore"/);
+	assert.match(html, /value="most" selected=""/);
+	assert.doesNotMatch(html, /value="relevance"/);
+});
+
+const orders: [ShowCountSort, string[]][] = [
+	["az", ["Ambient", "Dark Ambient", "Jazz", "Modular Monday"]],
+	["za", ["Modular Monday", "Jazz", "Dark Ambient", "Ambient"]],
+	["most", ["Ambient", "Modular Monday", "Jazz", "Dark Ambient"]],
+	["least", ["Dark Ambient", "Jazz", "Modular Monday", "Ambient"]],
+	["relevance", ["Ambient", "Modular Monday", "Jazz", "Dark Ambient"]],
+];
+for (const [sort, expected] of orders) {
+	test(`Explore ${sort} orders tags and specials using their existing counts`, () => {
+		const html = renderToStaticMarkup(
+			<ExplorePane
+				showCounts={showCounts}
+				tags={tags}
+				sort={sort}
+				specials={[
+					{
+						id: 1,
+						title: "Modular Monday",
+						createdAt: "2026-12-01T00:00:00Z",
+						showIds: [1, 2],
+					},
+				]}
+			/>,
+		);
+		assert.deepEqual(
+			Array.from(
+				html.matchAll(/aria-label="Explore ([^"]+)"/g),
+				(match) => match[1],
+			),
+			expected,
+		);
+	});
+}
+
+test("Explore applies the chosen order to matching titles only", () => {
+	const html = renderToStaticMarkup(
+		<ExplorePane
+			showCounts={showCounts}
+			tags={tags}
+			specials={[]}
+			query="ambient"
+			sort="za"
+		/>,
+	);
+	assert.deepEqual(
+		Array.from(
+			html.matchAll(/aria-label="Explore ([^"]+)"/g),
+			(match) => match[1],
+		),
+		["Dark Ambient", "Ambient"],
+	);
 });
 
 test("Explore shows an empty message for an empty catalog", () => {
