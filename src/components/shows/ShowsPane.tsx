@@ -13,6 +13,7 @@ import type { Show, ShowDetail, TagMap } from "../../patterns";
 import { useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistSave } from "../../stores/playlists/types";
+import { getBasePath } from "../../utils/get-base-path";
 import LoadingState from "../LoadingState";
 import { usePlaylists } from "../playlists/usePlaylists";
 import { matchSearch } from "../search/matchSearch";
@@ -45,8 +46,8 @@ const visits = new Map<number, Props>();
 const sortOptions = [
 	{ value: "az", label: "A–Z" },
 	{ value: "za", label: "Z–A" },
-	{ value: "newest", label: "Newest first" },
-	{ value: "oldest", label: "Oldest first" },
+	{ value: "newest", label: "Newest" },
+	{ value: "oldest", label: "Oldest" },
 ] as const;
 const emptyRecords: readonly PlaybackRecord[] = [];
 const emptyPlaylistSaves: readonly PlaylistSave[] = [];
@@ -254,25 +255,33 @@ export default function ShowsPane({
 	return (
 		<>
 			<SearchBar historyCategory="shows" value={query} onChange={changeQuery}>
-				<select
-					className={styles["sort-control"]}
-					aria-label="Sort shows"
-					value={sort}
-					onChange={(event) => {
-						const option = sortOptions.find(
-							({ value }) => value === event.currentTarget.value,
-						);
-						if (option) {
-							setSort(option.value);
-						}
-					}}
-				>
-					{sortOptions.map(({ value, label }) => (
-						<option key={value} value={value} disabled={value !== "newest"}>
-							{label}
-						</option>
-					))}
-				</select>
+				<span className={styles["sort-field"]}>
+					<select
+						className={styles["sort-control"]}
+						aria-label="Sort shows"
+						value={sort}
+						onChange={(event) => {
+							const option = sortOptions.find(
+								({ value }) => value === event.currentTarget.value,
+							);
+							if (option) {
+								setSort(option.value);
+							}
+						}}
+					>
+						{sortOptions.map(({ value, label }) => (
+							<option key={value} value={value} disabled={value !== "newest"}>
+								{label}
+							</option>
+						))}
+					</select>
+					<img
+						className={styles["sort-arrow"]}
+						src={`${getBasePath()}/assets/icons/play.svg`}
+						alt=""
+						aria-hidden="true"
+					/>
+				</span>
 			</SearchBar>
 			{!loading && !failed && resultCount === 0 && <p>No shows found.</p>}
 			<div className={styles["show-container-grid"]}>

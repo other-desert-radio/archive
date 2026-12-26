@@ -55,4 +55,9 @@ no overflow at 320, 332, 750, 1440 and 1800px, keyboard focus to dropdown, clear
 button aligned within input, and input/dropdown aligned while sticky.
 Physical iOS and full integration checks remain deferred.
 
+UI correction: replace native dropdown arrow with the existing play.svg asset,
+rotated downward and rendered black via CSS. Decorative image ignores pointer
+events. Lint and 5 focused tests pass; browser confirms asset loads, native
+arrow is removed and 320px layout has no overflow.
+
 Next: approve UI chunk, then implement A–Z with pagination reset and history.
