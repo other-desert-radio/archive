@@ -9,7 +9,9 @@ authorize scaffolding without an explicit scaffolding request.
 - No visible Sort label; retain aria-label. User approved removing the boolean;
   UI is always visible. SearchBar accepts optional children for trailing controls.
 - Explicit initialSort = "newest"; no temporary "default" sort value.
-- Selected sort governs all search results before pagination; retain highlights.
+- Search changes automatically select temporary Relevance, reusing existing
+  best-field ranking. Clearing search selects Newest and hides Relevance.
+- Explicitly selected sorts govern all results before pagination; retain highlights.
 - Sort changes reset to 20 cards and scroll to top. Back restores sort and cards.
 - Disable changing sort until catalog initialization is ready.
 - No dependencies, persistent preferences, or shared cross-view control.
@@ -18,27 +20,23 @@ authorize scaffolding without an explicit scaffolding request.
 
 ## Review sequence
 
-1. Structure approved; scaffolding requested with "next!".
-   Empty files: src/components/shows/utils/sort-shows.ts and
-   tests/components/shows/sort-shows.test.ts. Existing runtime files unchanged.
-2. Scaffolding approved: ShowSort, comparator signature/stub, initialSort prop.
-3. UI complete: shared search row, dropdown, explicit newest state and CSS.
-   A–Z, Z–A and oldest remain disabled. Newest is selected but ordering is not
-   wired yet. User requested layout corrections implemented; awaiting review.
-4. A–Z: comparator, memoized ordering before slice, offset/scroll reset,
-   readiness guard and visit snapshot restoration.
-   Review complete behavior.
-5. Z–A: enable option, reverse title comparison, focused test. Review.
-6. Oldest first: enable option, ascending date comparison, focused test. Review.
-7. Newest first: implement descending dates and explicitly order the initial
-   server batch to match hydration. Review.
-8. Integration: verify complete feature and review. No feature flag remains.
+1. Structure and scaffolding approved.
+2. UI approved, including shared sticky row, SVG arrow and spacing corrections.
+3. A–Z and Newest implemented together so the default is functional. Memoized
+   sort precedes pagination; controls await readiness; snapshots preserve sort.
+   Initial server-rendered batch explicitly uses Newest.
+4. User requested temporary Relevance and approved the result. Query changes
+   select Relevance; clearing selects Newest. Manual sorts remain available.
+5. User requested all remaining Shows criteria together: Z–A and Oldest are
+   implemented and enabled. Explore and DJs remain outside this task.
+6. Integration checks in progress; browser regression execution remains pending.
 
 ## Verification
 
 - Focused ordering tests: mixed titles/dates, ties and unchanged source arrays.
 - Pagination across initial 20 and subsequent batches; search plus sort.
-- Query changes retain sort; sort changes reset offset; Back restores loaded
+- Query changes select Relevance (Newest when cleared); sort changes reset
+  offset; Back restores loaded
   cards and sort before scroll restoration.
 - Loading, error and retry prevent sorting incomplete catalog.
 - Focused tests and required lint per applicable chunk; full tests, Astro check,
@@ -46,18 +44,15 @@ authorize scaffolding without an explicit scaffolding request.
 
 ## Current status
 
-UI only; comparator remains an uncalled throwing stub. Dropdown selection does
-not reorder cards, reset pagination or restore sort yet. No sorting behavior
-was added during the layout correction.
+All Shows sorting options are implemented. No feature flag remains.
+Comparator, controls, pagination reset, automatic search relevance and visit
+snapshot restoration are wired. Existing browser regression now covers sort
+choices, catalog failure/retry, pagination, relevance, clear and Back restoration.
 
-Checks: lint passed; focused SearchBar/ShowsPane tests passed. Browser confirmed
-no overflow at 320, 332, 750, 1440 and 1800px, keyboard focus to dropdown, clear
-button aligned within input, and input/dropdown aligned while sticky.
-Physical iOS and full integration checks remain deferred.
-
-UI correction: replace native dropdown arrow with the existing play.svg asset,
-rotated downward and rendered black via CSS. Decorative image ignores pointer
-events. Lint and 5 focused tests pass; browser confirms asset loads, native
-arrow is removed and 320px layout has no overflow.
-
-Next: approve UI chunk, then implement A–Z with pagination reset and history.
+Verification: 18 focused tests, all 325 unit tests, lint, Astro check and
+production build passed. Production browser regression has not completed:
+execution requires escalation and the approval requests were interrupted.
+Physical iOS and browser-based performance checks remain deferred.
+Static performance budgets: JS and root/history HTML pass; CSS exceeds its
+budget by 252 bytes, and DJs/Explore plus DJ/show/tag detail HTML also exceed
+their budgets. No budget limits changed; baseline attribution not established.

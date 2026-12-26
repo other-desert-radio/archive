@@ -33,6 +33,21 @@ test("newest compares dates, then titles and IDs", () => {
 	);
 });
 
+test("Z–A reverses titles while breaking ties by ascending ID", () => {
+	assert.deepEqual(
+		[...shows].sort(getShowComparator("za")).map(({ id }) => id),
+		[4, 1, 2, 3],
+	);
+});
+
+test("oldest compares dates, then titles and IDs", () => {
+	const tiedDate = { ...shows[0], id: 5, date: shows[1].date };
+	assert.deepEqual(
+		[...shows, tiedDate].sort(getShowComparator("oldest")).map(({ id }) => id),
+		[4, 2, 3, 5, 1],
+	);
+});
+
 test("sort the full search results before pagination while preserving highlights", () => {
 	const catalog = Array.from({ length: 45 }, (_, index) => ({
 		...shows[0],

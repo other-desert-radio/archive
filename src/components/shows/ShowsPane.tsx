@@ -281,12 +281,7 @@ export default function ShowsPane({
 							const option = sortOptions.find(
 								({ value }) => value === event.currentTarget.value,
 							);
-							if (
-								option &&
-								(option.value === "az" ||
-									option.value === "newest" ||
-									(option.value === "relevance" && searching))
-							) {
+							if (option && (option.value !== "relevance" || searching)) {
 								changeSort(option.value);
 							}
 						}}
@@ -294,11 +289,7 @@ export default function ShowsPane({
 						{sortOptions
 							.filter(({ value }) => value !== "relevance" || searching)
 							.map(({ value, label }) => (
-								<option
-									key={value}
-									value={value}
-									disabled={value === "za" || value === "oldest"}
-								>
+								<option key={value} value={value}>
 									{label}
 								</option>
 							))}

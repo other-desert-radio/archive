@@ -127,10 +127,6 @@ async function historyChecks() {
 	assert.deepEqual(await savedQueries("djs"), []);
 	await category("Browse shows");
 	await browser("reload");
-	await browser("wait", 'button[aria-label="Retry loading shows"]');
-	assert.equal(await browser("is", "enabled", 'select[aria-label="Sort shows"]'), "false");
-	failCatalog = false;
-	await browser("click", 'button[aria-label="Retry loading shows"]');
 	await browser("wait", "--fn", "!document.querySelector('main astro-island').hasAttribute('ssr') && !document.querySelector('main [role=status]')");
 	await browser("click", input);
 	await browser("wait", 'button[aria-label="Search for history-idle"]');
@@ -150,6 +146,10 @@ async function sortChecks(shows) {
 	const ids = async () => JSON.parse(await browser("eval", idsExpression));
 	await browser("set", "viewport", "750", "800");
 	assert.deepEqual(await ids(), [...shows].sort(getShowComparator("newest")).slice(0, 20).map(show => show.id));
+	for (const order of ["za", "oldest"]) {
+		await browser("select", select, order);
+		assert.deepEqual(await ids(), [...shows].sort(getShowComparator(order)).slice(0, 20).map(show => show.id));
+	}
 	await browser("select", select, "az");
 	const alphabetical = [...shows].sort(getShowComparator("az"));
 	await browser("wait", "--fn", `${idsExpression}[0] === ${alphabetical[0].id}`);

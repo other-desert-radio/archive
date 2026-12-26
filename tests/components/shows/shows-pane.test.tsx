@@ -59,9 +59,11 @@ test("empty listings show an empty message without a loading status", () => {
 	assert.ok(html.includes("No shows found."));
 	assert.ok(html.includes('aria-label="Sort shows"'));
 	assert.ok(html.includes('value="newest" selected=""'));
-	assert.equal((html.match(/ disabled=""/g) ?? []).length, 3);
+	assert.equal((html.match(/ disabled=""/g) ?? []).length, 1);
 	assert.match(html, /<select[^>]*disabled=""/);
 	assert.match(html, /<option value="az">/);
+	assert.match(html, /<option value="za">/);
+	assert.match(html, /<option value="oldest">/);
 	assert.ok(!html.includes('value="relevance"'));
 	assert.ok(!html.includes("Loading shows..."));
 });
@@ -71,7 +73,7 @@ test("a restored search can select relevance while the catalog initializes", () 
 		<ShowsPane
 			shows={fixture.data}
 			showIds={fixture.data.map((show) => show.id)}
-			tags={new Map()}
+			tags={new Map(tags.data.map((tag) => [tag.id, tag]))}
 			initialQuery="Test"
 			initialSort="relevance"
 		/>,

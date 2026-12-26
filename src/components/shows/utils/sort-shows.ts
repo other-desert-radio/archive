@@ -13,7 +13,8 @@ export function getShowComparator(
 		case "newest":
 			return (a, b) => Date.parse(b.date) - Date.parse(a.date) || byTitle(a, b);
 		case "za":
+			return (a, b) => b.title.localeCompare(a.title) || a.id - b.id;
 		case "oldest":
-			throw new Error(`Show sort not implemented: ${sort}`);
+			return (a, b) => Date.parse(a.date) - Date.parse(b.date) || byTitle(a, b);
 	}
 }
