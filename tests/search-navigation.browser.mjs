@@ -145,6 +145,19 @@ async function sortChecks(shows) {
 	const idsExpression = `Array.from(document.querySelectorAll('${links}'), link => Number(link.pathname.split('/').filter(Boolean).at(-1)))`;
 	const ids = async () => JSON.parse(await browser("eval", idsExpression));
 	await browser("set", "viewport", "750", "800");
+	await browser("eval", "window.scrollTo(0, 0)");
+	await browser("fill", input, "sort-focus-check");
+	await browser("press", "Enter");
+	await browser("fill", input, "");
+	await browser("click", input);
+	await browser("wait", historyList);
+	await browser("focus", select);
+	await browser("wait", "--fn", `!document.querySelector('${historyList}')`);
+	assert.equal(await browser("eval", `getComputedStyle(document.querySelector('${input}')).backgroundColor`), "rgba(0, 0, 0, 0)");
+	await browser("click", input);
+	await browser("wait", historyList);
+	assert.equal(await browser("eval", `getComputedStyle(document.querySelector('${input}')).backgroundColor`), "rgb(255, 255, 255)");
+	await browser("press", "Escape");
 	assert.deepEqual(await ids(), [...shows].sort(getShowComparator("newest")).slice(0, 20).map(show => show.id));
 	for (const order of ["za", "oldest"]) {
 		await browser("select", select, order);

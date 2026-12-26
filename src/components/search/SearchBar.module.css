@@ -70,7 +70,7 @@
 	stroke-width: 3;
 }
 
-.search:focus-within input,
+.field:focus-within input,
 .search:has(.history) input {
 	background: white;
 }
@@ -170,7 +170,7 @@
 }
 
 :global(body:has([data-scroll-reveal])) .search[data-stuck] input,
-:global(body:has([data-scroll-reveal])) .search:focus-within input,
+:global(body:has([data-scroll-reveal])) .field:focus-within input,
 :global(body:has([data-scroll-reveal])) .search:has(.history) input {
 	background: white;
 }

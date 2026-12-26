@@ -56,6 +56,7 @@ export default function SearchBar({
 	const [open, setOpen] = useState(false);
 	const [error, setError] = useState("");
 	const root = useRef<HTMLElement>(null);
+	const field = useRef<HTMLDivElement>(null);
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 	const composing = useRef(false);
 	const popupId = useId();
@@ -120,7 +121,9 @@ export default function SearchBar({
 				data-archive-search
 				ref={root}
 				className={styles["search"]}
-				onFocus={() => setOpen(true)}
+				onFocus={(event) =>
+					setOpen(field.current?.contains(event.target) ?? false)
+				}
 				onBlur={(event) => {
 					if (!event.currentTarget.contains(event.relatedTarget)) {
 						cancelTimer();
@@ -134,7 +137,7 @@ export default function SearchBar({
 					}
 				}}
 			>
-				<div className={styles["field"]}>
+				<div ref={field} className={styles["field"]}>
 					<input
 						type="search"
 						aria-label="Search"
