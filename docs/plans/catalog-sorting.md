@@ -39,9 +39,19 @@ Browser checks at 320px and 1440px passed: no overflow, SVG loads, A–Z can be
 selected, search stays transparent and history closed when using the dropdown.
 Full navigation/browser regression not rerun for this extraction.
 
-Await review of the shared-control extraction. Next chunk: Explore sorting
-with the count-ordering helper that DJs will reuse. Propose its smallest file
-set and contracts before implementing, following the chunked stage boundaries.
+Shared-control extraction approved. Explore structure approved and created:
+
+- src/utils/sort-by-show-count.ts: scaffolded shared options and comparator.
+- tests/sort-by-show-count.test.ts: empty; ordering and tie-break coverage.
+- Existing ExploreSearch, ExplorePane and ExplorePane tests: unchanged; will
+  later receive the control/state, selected ordering and rendering coverage.
+
+Explore scaffolding requested with "next". The helper declares ShowCountSort,
+shared labels/options and getShowCountComparator accepting records with id,
+title and count. Relevance is excluded from comparator input because it keeps
+the existing search ranking. The comparator remains an uncalled throwing stub.
+No Explore callers changed. Await scaffolding review before implementing the
+helper, then integrating Explore. DJs will reuse the same helper and options.
 
 Prior Shows return-link browser regression remains unverified. Existing edits
 to tests/search-navigation.browser.mjs are preserved.
