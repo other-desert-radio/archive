@@ -29,14 +29,19 @@ Data flow: view-owned options and state -> shared control -> view change handler
 
 ## Status
 
-Structure approved; scaffolding requested with "next".
-SortControl now declares typed value/options/onChange, optional disabled and
-required aria-label. Its string generic preserves each view's sort union.
-The component remains an uncalled throwing stub; CSS and tests stay empty.
-No callers changed. Await scaffolding approval before implementing the control
-and replacing Shows' inline dropdown in the first implementation chunk.
-Verification: lint (including TypeScript) and documentation checks passed.
-No behavior tests needed for disconnected scaffolding.
+Structure and scaffolding approved. First implementation chunk complete:
+SortControl renders the native select, validates selections against supplied
+options and reports the typed value. Existing CSS and SVG moved unchanged;
+Shows uses the shared control and retains its state, filtering and handlers.
+
+Verification: 15 focused tests, lint, Astro check and production build passed.
+Browser checks at 320px and 1440px passed: no overflow, SVG loads, A–Z can be
+selected, search stays transparent and history closed when using the dropdown.
+Full navigation/browser regression not rerun for this extraction.
+
+Await review of the shared-control extraction. Next chunk: Explore sorting
+with the count-ordering helper that DJs will reuse. Propose its smallest file
+set and contracts before implementing, following the chunked stage boundaries.
 
 Prior Shows return-link browser regression remains unverified. Existing edits
 to tests/search-navigation.browser.mjs are preserved.

@@ -1,4 +1,6 @@
 import type { ReactElement } from "react";
+import { getBasePath } from "../utils/get-base-path";
+import styles from "./SortControl.module.css";
 
 type Props<Value extends string> = {
 	value: Value;
@@ -9,8 +11,41 @@ type Props<Value extends string> = {
 };
 
 // Views own sort state and ordering; this control only reports a selected option.
-export default function SortControl<Value extends string>(
-	_props: Props<Value>,
-): ReactElement {
-	throw new Error("Not implemented");
+export default function SortControl<Value extends string>({
+	value,
+	options,
+	onChange,
+	disabled = false,
+	"aria-label": ariaLabel,
+}: Props<Value>): ReactElement {
+	return (
+		<span className={styles["sort-field"]}>
+			<select
+				className={styles["sort-control"]}
+				aria-label={ariaLabel}
+				value={value}
+				disabled={disabled}
+				onChange={(event) => {
+					const option = options.find(
+						(option) => option.value === event.currentTarget.value,
+					);
+					if (option) {
+						onChange(option.value);
+					}
+				}}
+			>
+				{options.map(({ value, label }) => (
+					<option key={value} value={value}>
+						{label}
+					</option>
+				))}
+			</select>
+			<img
+				className={styles["sort-arrow"]}
+				src={`${getBasePath()}/assets/icons/play.svg`}
+				alt=""
+				aria-hidden="true"
+			/>
+		</span>
+	);
 }

@@ -13,9 +13,9 @@ import type { Show, ShowDetail, TagMap } from "../../patterns";
 import { useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistSave } from "../../stores/playlists/types";
-import { getBasePath } from "../../utils/get-base-path";
 import LoadingState from "../LoadingState";
 import { usePlaylists } from "../playlists/usePlaylists";
+import SortControl from "../SortControl";
 import { matchSearch } from "../search/matchSearch";
 import SearchBar from "../search/SearchBar";
 import { useSearchQuery } from "../search/useSearchQuery";
@@ -272,36 +272,15 @@ export default function ShowsPane({
 	return (
 		<>
 			<SearchBar historyCategory="shows" value={query} onChange={changeQuery}>
-				<span className={styles["sort-field"]}>
-					<select
-						className={styles["sort-control"]}
-						aria-label="Sort shows"
-						value={sort}
-						disabled={status !== "ready"}
-						onChange={(event) => {
-							const option = sortOptions.find(
-								({ value }) => value === event.currentTarget.value,
-							);
-							if (option && (option.value !== "relevance" || searching)) {
-								changeSort(option.value);
-							}
-						}}
-					>
-						{sortOptions
-							.filter(({ value }) => value !== "relevance" || searching)
-							.map(({ value, label }) => (
-								<option key={value} value={value}>
-									{label}
-								</option>
-							))}
-					</select>
-					<img
-						className={styles["sort-arrow"]}
-						src={`${getBasePath()}/assets/icons/play.svg`}
-						alt=""
-						aria-hidden="true"
-					/>
-				</span>
+				<SortControl
+					aria-label="Sort shows"
+					value={sort}
+					options={sortOptions.filter(
+						({ value }) => value !== "relevance" || searching,
+					)}
+					disabled={status !== "ready"}
+					onChange={changeSort}
+				/>
 			</SearchBar>
 			{!loading && !failed && resultCount === 0 && <p>No shows found.</p>}
 			<div className={styles["show-container-grid"]}>
