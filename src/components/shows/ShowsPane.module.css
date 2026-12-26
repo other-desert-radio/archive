@@ -9,7 +9,7 @@
 	box-sizing: border-box;
 	width: 100%;
 	min-height: 2.75rem;
-	padding: var(--space-xs) 2.5rem var(--space-xs) var(--space-xs);
+	padding: var(--space-xs) 2.5rem var(--space-xs) calc(var(--space-xs) * 2);
 	border: 0.1875rem solid black;
 	border-radius: 0;
 	background: white;
