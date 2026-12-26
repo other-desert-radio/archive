@@ -29,8 +29,3 @@
 	transform: translateY(-50%) rotate(90deg);
 	pointer-events: none;
 }
-
-.sort-control:focus-visible {
-	outline: 0.125rem solid black;
-	outline-offset: -0.25rem;
-}

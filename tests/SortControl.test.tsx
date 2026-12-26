@@ -19,6 +19,7 @@ test("renders supplied options, selection, accessible label and decorative SVG",
 		/>,
 	);
 	assert.match(html, /aria-label="Sort shows"/);
+	assert.match(html, /autoComplete="off"/i);
 	assert.match(html, /value="az" selected=""/);
 	assert.match(html, /value="newest"/);
 	assert.doesNotMatch(html, /value="relevance"|disabled=""/);

@@ -248,6 +248,10 @@ try {
 		const exploreLinks = "Array.from(document.querySelectorAll('[data-explore-tags] a'))";
 		const exploreTitles = `${exploreLinks}.map(link => link.getAttribute('aria-label').slice('Explore '.length))`;
 		const allTitles = JSON.parse(await browser("eval", exploreTitles));
+		await browser("select", 'select[aria-label="Sort Explore"]', "az");
+		await browser("reload");
+		await browser("wait", "--fn", `document.querySelector('select[aria-label="Sort Explore"]')?.value === 'most' && !document.querySelector('main astro-island').hasAttribute('ssr')`);
+		assert.deepEqual(JSON.parse(await browser("eval", exploreTitles)), allTitles);
 		const expectedTitles = allTitles.filter((title) => title.toLowerCase().includes(tags[0].title.toLowerCase()));
 		await detailAndBack('main a[aria-label^="Explore "]', tags[0].title);
 		await browser("wait", "--fn", `JSON.stringify(${exploreTitles}) === ${JSON.stringify(JSON.stringify(expectedTitles))}`);

@@ -23,6 +23,7 @@ export default function SortControl<Value extends string>({
 			<select
 				className={styles["sort-control"]}
 				aria-label={ariaLabel}
+				autoComplete="off"
 				value={value}
 				disabled={disabled}
 				onChange={(event) => {

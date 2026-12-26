@@ -71,5 +71,17 @@ intrinsic 16x16 dimensions to prevent oversized fallback rendering.
 Verified initial HTML has the stylesheet and dimensions; 13 focused tests,
 lint, Astro check and build pass. Physical iOS flash not independently tested.
 
+Refresh correction: shared select now disables autocomplete to avoid native
+form selection restoration conflicting with the page default. Added a reload
+scenario to the browser regression. Chromium resets A–Z to Most shows and the
+expected count order; original reported A–Z behavior was not reproduced here.
+13 focused tests and lint pass; full browser suite remains unrun.
+
+Shared appearance correction: SearchBar CSS now applies its background, focus
+and floating shadow rules to both input and select. Removed the separate sort
+focus outline. At rest both are transparent; each focuses independently; while
+floating both are white with matching shadows. Browser computed-style checks,
+15 focused tests and lint pass. Physical iOS not checked.
+
 Prior Shows return-link browser regression remains unverified. Existing edits
 to tests/search-navigation.browser.mjs are preserved.
