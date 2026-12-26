@@ -57,6 +57,9 @@ test("empty listings show an empty message without a loading status", () => {
 		/>,
 	);
 	assert.ok(html.includes("No shows found."));
+	assert.ok(html.includes('aria-label="Sort shows"'));
+	assert.ok(html.includes('value="newest" selected=""'));
+	assert.equal((html.match(/ disabled=""/g) ?? []).length, 3);
 	assert.ok(!html.includes("Loading shows..."));
 });
 

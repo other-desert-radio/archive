@@ -42,6 +42,12 @@ type Props = {
  * Astro owns the saved scroll coordinates, which are not stored here.
  */
 const visits = new Map<number, Props>();
+const sortOptions = [
+	{ value: "az", label: "A–Z" },
+	{ value: "za", label: "Z–A" },
+	{ value: "newest", label: "Newest first" },
+	{ value: "oldest", label: "Oldest first" },
+] as const;
 const emptyRecords: readonly PlaybackRecord[] = [];
 const emptyPlaylistSaves: readonly PlaylistSave[] = [];
 const emptyDJAltTitles: ReadonlyMap<number, string> = new Map();
@@ -83,8 +89,10 @@ export default function ShowsPane({
 	djAltTitles = emptyDJAltTitles,
 	initialOffset = shows.length,
 	initialQuery,
+	initialSort = "newest",
 }: Props) {
 	const stores = useStores();
+	const [sort, setSort] = useState<ShowSort>(initialSort);
 	const [query, setQuery] = useSearchQuery("shows", initialQuery);
 	const { playlists, status: playlistStatus } = usePlaylists();
 	const playlistSavesByShowId = useMemo(
@@ -245,7 +253,27 @@ export default function ShowsPane({
 
 	return (
 		<>
-			<SearchBar historyCategory="shows" value={query} onChange={changeQuery} />
+			<SearchBar historyCategory="shows" value={query} onChange={changeQuery}>
+				<select
+					className={styles["sort-control"]}
+					aria-label="Sort shows"
+					value={sort}
+					onChange={(event) => {
+						const option = sortOptions.find(
+							({ value }) => value === event.currentTarget.value,
+						);
+						if (option) {
+							setSort(option.value);
+						}
+					}}
+				>
+					{sortOptions.map(({ value, label }) => (
+						<option key={value} value={value} disabled={value !== "newest"}>
+							{label}
+						</option>
+					))}
+				</select>
+			</SearchBar>
 			{!loading && !failed && resultCount === 0 && <p>No shows found.</p>}
 			<div className={styles["show-container-grid"]}>
 				{visible.map(({ item: show, matches }) => (

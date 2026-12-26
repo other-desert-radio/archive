@@ -1,6 +1,6 @@
 import type { Show } from "../../../patterns";
 
-export type ShowSort = "default" | "az" | "za" | "oldest" | "newest";
+export type ShowSort = "az" | "za" | "oldest" | "newest";
 
 // ShowsPane will apply this comparator to matching results before pagination.
 export function getShowComparator(

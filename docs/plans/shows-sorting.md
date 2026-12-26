@@ -5,8 +5,10 @@ authorize scaffolding without an explicit scaffolding request.
 
 ## Decisions
 
-- Shows only; labeled native dropdown below search, separate from sticky search.
-- One `SHOW_SORT_ENABLED = false` boolean; turn on locally for testing.
+- Shows only; native dropdown right of search in its shared flex/sticky row.
+- No visible Sort label; retain aria-label. User approved removing the boolean;
+  UI is always visible. SearchBar accepts optional children for trailing controls.
+- Explicit initialSort = "newest"; no temporary "default" sort value.
 - Selected sort governs all search results before pagination; retain highlights.
 - Sort changes reset to 20 cards and scroll to top. Back restores sort and cards.
 - Disable changing sort until catalog initialization is ready.
@@ -19,22 +21,18 @@ authorize scaffolding without an explicit scaffolding request.
 1. Structure approved; scaffolding requested with "next!".
    Empty files: src/components/shows/utils/sort-shows.ts and
    tests/components/shows/sort-shows.test.ts. Existing runtime files unchanged.
-2. Scaffolding complete: ShowSort (default, az, za, oldest, newest), comparator
-   factory signature and throwing stub, optional initialSort prop. Disconnected
-   from rendering; awaiting review.
-3. UI only: flag, dropdown, selection state and CSS. Default order enabled;
-   future choices disabled. Check flag states, keyboard and responsive layout.
-   Review.
+2. Scaffolding approved: ShowSort, comparator signature/stub, initialSort prop.
+3. UI complete: shared search row, dropdown, explicit newest state and CSS.
+   A–Z, Z–A and oldest remain disabled. Newest is selected but ordering is not
+   wired yet. User requested layout corrections implemented; awaiting review.
 4. A–Z: comparator, memoized ordering before slice, offset/scroll reset,
-   readiness guard and visit snapshot restoration. Flag off bypasses sorting.
+   readiness guard and visit snapshot restoration.
    Review complete behavior.
 5. Z–A: enable option, reverse title comparison, focused test. Review.
 6. Oldest first: enable option, ascending date comparison, focused test. Review.
-7. Newest first: enable option, descending dates; replace temporary default
-   option/value with newest. Explicitly order initial server batch when enabled
-   to match hydration. Review.
-8. Integration: verify complete feature enabled, leave committed flag off.
-   Default rollout requires separate approval. Review.
+7. Newest first: implement descending dates and explicitly order the initial
+   server batch to match hydration. Review.
+8. Integration: verify complete feature and review. No feature flag remains.
 
 ## Verification
 
@@ -42,16 +40,19 @@ authorize scaffolding without an explicit scaffolding request.
 - Pagination across initial 20 and subsequent batches; search plus sort.
 - Query changes retain sort; sort changes reset offset; Back restores loaded
   cards and sort before scroll restoration.
-- Loading, error and retry prevent sorting incomplete catalog; flag off retains
-  existing behavior.
+- Loading, error and retry prevent sorting incomplete catalog.
 - Focused tests and required lint per applicable chunk; full tests, Astro check,
   build and existing performance budgets at integration.
 
 ## Current status
 
-Scaffolding only. Comparator is an uncalled throwing stub; initialSort is an
-optional contract only, not yet read or saved. Existing callers need no changes.
-The test file stays empty until ordering behavior is implemented.
-Verification: bun run lint passed (Biome, shell syntax, ESLint, TypeScript).
-No behavior tests or browser checks run for disconnected scaffolding.
-Next: approve scaffolding, then implement the flag and UI-only chunk.
+UI only; comparator remains an uncalled throwing stub. Dropdown selection does
+not reorder cards, reset pagination or restore sort yet. No sorting behavior
+was added during the layout correction.
+
+Checks: lint passed; focused SearchBar/ShowsPane tests passed. Browser confirmed
+no overflow at 320, 332, 750, 1440 and 1800px, keyboard focus to dropdown, clear
+button aligned within input, and input/dropdown aligned while sticky.
+Physical iOS and full integration checks remain deferred.
+
+Next: approve UI chunk, then implement A–Z with pagination reset and history.

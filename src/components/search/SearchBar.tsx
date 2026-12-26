@@ -1,5 +1,6 @@
 import {
 	type ReactElement,
+	type ReactNode,
 	useCallback,
 	useEffect,
 	useId,
@@ -19,6 +20,7 @@ type Props = {
 	value: string;
 	onChange: (value: string) => void;
 	historyCategory?: SearchCategory;
+	children?: ReactNode;
 };
 
 const emptyHistory: readonly SearchEntry[] = [];
@@ -43,6 +45,7 @@ export default function SearchBar({
 	value,
 	onChange,
 	historyCategory,
+	children,
 }: Props): ReactElement {
 	const store = useSearchHistoryStore();
 	const entries = useSyncExternalStore(
@@ -131,119 +134,122 @@ export default function SearchBar({
 					}
 				}}
 			>
-				<input
-					type="search"
-					aria-label="Search"
-					placeholder="SEARCH..."
-					value={value}
-					aria-controls={open && entries.length > 0 ? popupId : undefined}
-					onClick={(event) => {
-						setOpen(true);
-						if (
-							matchMedia("(max-width: 600px)").matches &&
-							root.current?.hasAttribute("data-stuck")
-						) {
-							event.currentTarget.focus({ preventScroll: true });
-						}
-					}}
-					onCompositionStart={() => {
-						setOpen(false);
-						composing.current = true;
-						cancelTimer();
-					}}
-					onCompositionEnd={(event) => {
-						composing.current = false;
-						const query = event.currentTarget.value;
-						cancelTimer();
-						if (historyCategory && query.trim()) {
-							timer.current = setTimeout(() => finalize(query), 3000);
-						}
-					}}
-					onChange={(event) => {
-						window.scrollTo({ top: 0, behavior: "instant" });
-						setOpen(false);
-						const query = event.currentTarget.value;
-						cancelTimer();
-						if (query.trim() && historyCategory && !composing.current) {
-							timer.current = setTimeout(() => finalize(query), 3000);
-						}
-						onChange(query);
-					}}
-					onKeyDown={(event) => {
-						if (
-							event.key === "Enter" &&
-							!event.nativeEvent.isComposing &&
-							!composing.current
-						) {
-							event.preventDefault();
-							finalize(value);
-							event.currentTarget.blur();
-						}
-					}}
-				/>
-				{value !== "" && (
-					<button
-						type="button"
-						aria-label="Clear search"
-						className={styles["clear"]}
-						onClick={() => {
-							finalize(value);
-							const input = root.current?.querySelector("input");
-							if (matchMedia("(pointer: coarse)").matches) {
-								input?.blur();
-								setOpen(false);
-							} else {
-								input?.focus({ preventScroll: true });
-								setOpen(true);
+				<div className={styles["field"]}>
+					<input
+						type="search"
+						aria-label="Search"
+						placeholder="SEARCH..."
+						value={value}
+						aria-controls={open && entries.length > 0 ? popupId : undefined}
+						onClick={(event) => {
+							setOpen(true);
+							if (
+								matchMedia("(max-width: 600px)").matches &&
+								root.current?.hasAttribute("data-stuck")
+							) {
+								event.currentTarget.focus({ preventScroll: true });
 							}
-							onChange("");
 						}}
-					>
-						<Cross />
-					</button>
-				)}
-				{historyCategory && open && entries.length > 0 && (
-					<ul
-						id={popupId}
-						aria-label="Previous searches"
-						className={styles["history"]}
-						// Mobile buttons can blur the input without receiving focus, closing the list before click.
-						onPointerDown={(event) => event.preventDefault()}
-					>
-						{entries.map((entry) => (
-							<li key={entry.query} className={styles["entry"]}>
-								<button
-									type="button"
-									aria-label={`Search for ${entry.query}`}
-									className={styles["query"]}
-									onClick={() => {
-										finalize(entry.query);
-										onChange(entry.query);
-										root.current?.querySelector("input")?.focus();
-										setOpen(false);
-									}}
-								>
-									{entry.query}
-								</button>
-								<button
-									type="button"
-									aria-label={`Remove search ${entry.query}`}
-									className={styles["remove"]}
-									onClick={() => {
-										cancelTimer();
-										root.current
-											?.querySelector("input")
-											?.focus({ preventScroll: true });
-										report(store.remove(historyCategory, entry.query));
-									}}
-								>
-									<Cross />
-								</button>
-							</li>
-						))}
-					</ul>
-				)}
-				{error && <p role="alert">{error}</p>}
+						onCompositionStart={() => {
+							setOpen(false);
+							composing.current = true;
+							cancelTimer();
+						}}
+						onCompositionEnd={(event) => {
+							composing.current = false;
+							const query = event.currentTarget.value;
+							cancelTimer();
+							if (historyCategory && query.trim()) {
+								timer.current = setTimeout(() => finalize(query), 3000);
+							}
+						}}
+						onChange={(event) => {
+							window.scrollTo({ top: 0, behavior: "instant" });
+							setOpen(false);
+							const query = event.currentTarget.value;
+							cancelTimer();
+							if (query.trim() && historyCategory && !composing.current) {
+								timer.current = setTimeout(() => finalize(query), 3000);
+							}
+							onChange(query);
+						}}
+						onKeyDown={(event) => {
+							if (
+								event.key === "Enter" &&
+								!event.nativeEvent.isComposing &&
+								!composing.current
+							) {
+								event.preventDefault();
+								finalize(value);
+								event.currentTarget.blur();
+							}
+						}}
+					/>
+					{value !== "" && (
+						<button
+							type="button"
+							aria-label="Clear search"
+							className={styles["clear"]}
+							onClick={() => {
+								finalize(value);
+								const input = root.current?.querySelector("input");
+								if (matchMedia("(pointer: coarse)").matches) {
+									input?.blur();
+									setOpen(false);
+								} else {
+									input?.focus({ preventScroll: true });
+									setOpen(true);
+								}
+								onChange("");
+							}}
+						>
+							<Cross />
+						</button>
+					)}
+					{historyCategory && open && entries.length > 0 && (
+						<ul
+							id={popupId}
+							aria-label="Previous searches"
+							className={styles["history"]}
+							// Mobile buttons can blur the input without receiving focus, closing the list before click.
+							onPointerDown={(event) => event.preventDefault()}
+						>
+							{entries.map((entry) => (
+								<li key={entry.query} className={styles["entry"]}>
+									<button
+										type="button"
+										aria-label={`Search for ${entry.query}`}
+										className={styles["query"]}
+										onClick={() => {
+											finalize(entry.query);
+											onChange(entry.query);
+											root.current?.querySelector("input")?.focus();
+											setOpen(false);
+										}}
+									>
+										{entry.query}
+									</button>
+									<button
+										type="button"
+										aria-label={`Remove search ${entry.query}`}
+										className={styles["remove"]}
+										onClick={() => {
+											cancelTimer();
+											root.current
+												?.querySelector("input")
+												?.focus({ preventScroll: true });
+											report(store.remove(historyCategory, entry.query));
+										}}
+									>
+										<Cross />
+									</button>
+								</li>
+							))}
+						</ul>
+					)}
+					{error && <p role="alert">{error}</p>}
+				</div>
+				{children}
 			</search>
 		</>
 	);
