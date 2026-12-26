@@ -23,6 +23,7 @@ test("renders supplied options, selection, accessible label and decorative SVG",
 	assert.match(html, /value="newest"/);
 	assert.doesNotMatch(html, /value="relevance"|disabled=""/);
 	assert.match(html, /src="[^"]*\/assets\/icons\/play.svg"/);
+	assert.match(html, /width="16" height="16"/);
 	assert.match(html, /alt="" aria-hidden="true"/);
 });
 

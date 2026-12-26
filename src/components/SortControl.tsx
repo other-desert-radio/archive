@@ -43,6 +43,8 @@ export default function SortControl<Value extends string>({
 			<img
 				className={styles["sort-arrow"]}
 				src={`${getBasePath()}/assets/icons/play.svg`}
+				width={16}
+				height={16}
 				alt=""
 				aria-hidden="true"
 			/>

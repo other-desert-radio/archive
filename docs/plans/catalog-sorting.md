@@ -65,5 +65,11 @@ passed. Browser checks at 320px and 1440px found no overflow; verified Z–A,
 automatic Relevance during search, manual A–Z and clearing to Most shows.
 Await review before starting DJs. Full navigation regression not rerun.
 
+Explore initial-load correction: import shared control CSS directly in the
+Astro page so its styles are present before hydration; give the shared arrow
+intrinsic 16x16 dimensions to prevent oversized fallback rendering.
+Verified initial HTML has the stylesheet and dimensions; 13 focused tests,
+lint, Astro check and build pass. Physical iOS flash not independently tested.
+
 Prior Shows return-link browser regression remains unverified. Existing edits
 to tests/search-navigation.browser.mjs are preserved.
