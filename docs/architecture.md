@@ -173,6 +173,12 @@ so category navigation starts a fresh search. Shows history snapshots still
 restore their own query and pagination on Back/Forward. A full reload clears the
 query cache. Touch search inputs use at least 16px text to avoid iOS focus zoom.
 
+The companion useSearchSort hook keeps each listing's latest selected sort in
+module memory for detail Back and return links. Category tabs and full reloads
+reset it along with queries. Explicit Shows visit snapshots take precedence
+over the latest cached sort. Query edits still select Relevance, and clearing
+search selects the view's default order.
+
 The archive listings use `src/pages/index.astro` for SHOWS and
 `src/pages/djs.astro` for DJs. Both use `CategoryTabs.astro` to select the
 active category. `src/pages/explore.astro` and `src/pages/history.astro`

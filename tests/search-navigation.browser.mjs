@@ -39,7 +39,7 @@ async function waitForQuery(query) {
 }
 async function category(label) {
 	await browser("click", `a[aria-label="${label}"]`);
-	await browser("wait", "--fn", `!!document.querySelector(${JSON.stringify(input)}) && !document.querySelector(${JSON.stringify(input)}).closest('astro-island').hasAttribute('ssr')`);
+	await browser("wait", "--fn", `document.querySelector('[data-category-tabs] a[aria-current="page"]')?.getAttribute('aria-label') === ${JSON.stringify(label)} && !!document.querySelector(${JSON.stringify(input)}) && !document.querySelector(${JSON.stringify(input)}).closest('astro-island').hasAttribute('ssr')`);
 }
 async function detailAndBack(selector, query) {
 	await browser("fill", input, query);
@@ -140,8 +140,42 @@ async function historyChecks() {
 	}
 	await browser("press", "Escape");
 	assert.equal(await browser("eval", `!!document.querySelector('${historyList}')`), "false");
-	await browser("fill", input, "");
+	await browser("click", 'button[aria-label="Clear search"]');
 	await browser("press", "Escape");
+}
+async function sortRestorationChecks() {
+	for (const [label, select, links, returnLink, defaultSort] of [
+		["Browse shows", 'select[aria-label="Sort shows"]', 'main article a[href*="/shows/"]', 'a[data-tag-return]', "newest"],
+		["Browse DJs", 'select[aria-label="Sort DJs"]', 'main h2 a[href*="/djs/"]', 'a[data-tag-return]', "most"],
+		["Explore archive", 'select[aria-label="Sort Explore"]', '[data-explore-tags] a', 'a[aria-label="Return to explore"]', "most"],
+	]) {
+		await category(label);
+		await browser("wait", "--fn", `!document.querySelector('${select}').disabled`);
+		assert.equal(await browser("get", "value", select), defaultSort);
+		await browser("fill", input, "a");
+		await browser("press", "Escape");
+		await browser("wait", links);
+		await browser("select", select, "za");
+		const rendered = `Array.from(document.querySelectorAll('${links}'), link => link.getAttribute('href'))`;
+		const expected = JSON.parse(await browser("eval", rendered));
+		for (const viaBack of [true, false]) {
+			await browser("click", `${links}[href="${expected[0]}"]`);
+			await browser("wait", returnLink);
+			if (viaBack) await browser("back");
+			else await browser("click", returnLink);
+			await waitForQuery("a");
+			await browser("wait", "--fn", `document.querySelector('${select}')?.value === 'za' && !document.querySelector('${select}').disabled`);
+			assert.deepEqual(JSON.parse(await browser("eval", rendered)), expected);
+		}
+		await browser("click", 'button[aria-label="Clear search"]');
+		assert.equal(await browser("get", "value", select), defaultSort);
+		await browser("select", select, "za");
+		await category(label === "Browse shows" ? "Explore archive" : "Browse shows");
+		await category(label);
+		await browser("wait", "--fn", `document.querySelector('${select}')?.value === '${defaultSort}'`);
+	}
+	await category("Browse shows");
+	console.log("All listing sorts survive Back and return links; clearing and category tabs restore defaults.");
 }
 async function sortChecks(shows) {
 	const select = 'select[aria-label="Sort shows"]';
@@ -152,7 +186,7 @@ async function sortChecks(shows) {
 	await browser("eval", "window.scrollTo(0, 0)");
 	await browser("fill", input, "sort-focus-check");
 	await browser("press", "Enter");
-	await browser("fill", input, "");
+	await browser("click", 'button[aria-label="Clear search"]');
 	await browser("click", input);
 	await browser("wait", historyList);
 	await browser("focus", select);
@@ -211,7 +245,7 @@ async function sortChecks(shows) {
 	assert.deepEqual(await ids(), before);
 	await browser("fill", input, "the");
 	assert.equal(await browser("get", "value", select), "relevance");
-	await browser("fill", input, "");
+	await browser("click", 'button[aria-label="Clear search"]');
 	assert.equal(await browser("get", "value", select), "newest");
 	assert.equal(await browser("eval", `!!document.querySelector('${select} option[value="relevance"]')`), "false");
 	await browser("select", select, "newest");
@@ -231,6 +265,7 @@ try {
 	await browser("wait", "--fn", '!document.querySelector(\'select[aria-label="Sort shows"]\').disabled');
 	await sortChecks(shows);
 	await historyChecks();
+	await sortRestorationChecks();
 	console.log("Search history saves, deletion focus, white background, and outside dismissal pass.");
 	if (!process.argv.includes("--history-only")) {
 		await browser("eval", "window.searchNavigationDocument = true");
@@ -248,6 +283,12 @@ try {
 		const exploreLinks = "Array.from(document.querySelectorAll('[data-explore-tags] a'))";
 		const exploreTitles = `${exploreLinks}.map(link => link.getAttribute('aria-label').slice('Explore '.length))`;
 		const allTitles = JSON.parse(await browser("eval", exploreTitles));
+		await browser("select", 'select[aria-label="Sort Explore"]', "az");
+		assert.equal(await browser("eval", "window.searchNavigationDocument"), "true");
+		await browser("reload");
+		await browser("wait", "--fn", `document.querySelector('select[aria-label="Sort Explore"]')?.value === 'most' && !document.querySelector('main astro-island').hasAttribute('ssr')`);
+		await browser("eval", "window.searchNavigationDocument = true");
+		assert.deepEqual(JSON.parse(await browser("eval", exploreTitles)), allTitles);
 		const expectedTitles = allTitles.filter((title) => title.toLowerCase().includes(tags[0].title.toLowerCase()));
 		await detailAndBack('main a[aria-label^="Explore "]', tags[0].title);
 		await browser("wait", "--fn", `JSON.stringify(${exploreTitles}) === ${JSON.stringify(JSON.stringify(expectedTitles))}`);

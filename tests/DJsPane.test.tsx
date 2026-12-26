@@ -76,7 +76,9 @@ test("renders base-aware links for supplied DJs", () => {
 		/<img[^>]+src="\/archive\/images\/djs\/16.png"[^>]+alt="DJ Emocean"/,
 	);
 	assert.match(markup, /<img[^>]+alt="DJ AKĀSHA"/);
-	const images = markup.match(/<img\b[^>]*>/g) ?? [];
+	const images = (markup.match(/<img\b[^>]*>/g) ?? []).filter(
+		(image) => !image.includes('alt=""'),
+	);
 	assert.equal(images.length, djs.length);
 	for (const image of images) {
 		assert.match(image, /loading="lazy"/);
@@ -147,4 +149,67 @@ test("counts billed shows, including shared shows and zero counts, without tag c
 	assert.match(markup, />1 show<\/p>/);
 	assert.match(markup, />0 shows<\/p>/);
 	assert.doesNotMatch(markup, /\d+ tags?\b/);
+});
+
+test("DJs default to Most shows, count shared billing, and break count ties by title and ID", () => {
+	const entries = [
+		{ id: 1, title: "Alpha", tagIds: [] },
+		{ id: 4, title: "Beta", tagIds: [] },
+		{ id: 3, title: "Zulu", tagIds: [] },
+		{ id: 2, title: "Beta", tagIds: [] },
+	];
+	const html = renderToStaticMarkup(
+		<DJsPane
+			base=""
+			tags={tags}
+			djs={entries}
+			shows={[
+				{ title: "Shared", djs: [{ id: 2 }, { id: 3 }, { id: 4 }] },
+				{ title: "Solo", djs: [{ id: 3 }] },
+			]}
+		/>,
+	);
+	assert.match(html, /aria-label="Sort DJs"/);
+	assert.match(html, /value="most" selected=""/);
+	assert.doesNotMatch(html, /value="relevance"/);
+	assert.deepEqual(
+		Array.from(
+			html.matchAll(/<h2\b[^>]*><a[^>]*href="([^"]+)"/g),
+			(match) => match[1],
+		),
+		["/djs/3", "/djs/2", "/djs/4", "/djs/1"],
+	);
+	assert.deepEqual(
+		entries.map(({ id }) => id),
+		[1, 4, 3, 2],
+	);
+});
+
+test("retained DJ queries default to Relevance, prioritizing names over show titles and tags", () => {
+	const html = renderToStaticMarkup(
+		<DJsPane
+			base=""
+			tags={tags}
+			initialQuery="Ambient"
+			djs={[
+				{ id: 2, title: "Zulu", tagIds: [1] },
+				{ id: 3, title: "Another", tagIds: [] },
+				{ id: 1, title: "Ambient", tagIds: [] },
+			]}
+			shows={[
+				{ title: "First", djs: [{ id: 2 }] },
+				{ title: "Second", djs: [{ id: 2 }] },
+				{ title: "Ambient episode", djs: [{ id: 3 }] },
+			]}
+		/>,
+	);
+	assert.match(html, /value="relevance" selected=""/);
+	assert.deepEqual(
+		Array.from(
+			html.matchAll(/<h2\b[^>]*><a[^>]*href="([^"]+)"/g),
+			(match) => match[1],
+		),
+		["/djs/1", "/djs/3", "/djs/2"],
+	);
+	assert.match(html, /<mark[^>]*>Ambient<\/mark>/);
 });

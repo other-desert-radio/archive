@@ -1,4 +1,8 @@
 import type { Special, Tag } from "../../patterns";
+import {
+	getShowCountComparator,
+	type ShowCountSort,
+} from "../../utils/sort-by-show-count";
 import { matchSearch } from "../search/matchSearch";
 import { ExploreItemView } from "./ExploreItemView";
 import styles from "./ExplorePane.module.css";
@@ -14,8 +18,8 @@ export default function ExplorePane({
 	specials,
 	showCounts,
 	query = "",
-}: ExploreCatalog & { query?: string }) {
-	// TODO: Support user-selected sorting. Consider including show counts in tag data.
+	sort = "most",
+}: ExploreCatalog & { query?: string; sort?: ShowCountSort }) {
 	const items = [
 		...tags.map((item) => ({
 			kind: "tag" as const,
@@ -27,9 +31,10 @@ export default function ExplorePane({
 			item,
 			count: item.showIds.length,
 		})),
-	].sort(
-		(a, b) => b.count - a.count || a.item.title.localeCompare(b.item.title),
-	);
+	]
+		.map((entry) => ({ ...entry, id: entry.item.id, title: entry.item.title }))
+		// Explore matches titles only; equal relevance retains the default count order.
+		.sort(getShowCountComparator(sort === "relevance" ? "most" : sort));
 	const results = matchSearch(items, query, ({ kind, item }) => [
 		{ field: kind === "tag" ? "tagName" : "specialName", text: item.title },
 	]);
