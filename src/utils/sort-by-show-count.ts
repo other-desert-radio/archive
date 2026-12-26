@@ -4,8 +4,8 @@ export const showCountSortOptions = [
 	{ value: "relevance", label: "Relevance" },
 	{ value: "az", label: "A–Z" },
 	{ value: "za", label: "Z–A" },
-	{ value: "most", label: "Most shows" },
-	{ value: "least", label: "Least shows" },
+	{ value: "most", label: "Popular" },
+	{ value: "least", label: "Least popular" },
 ] as const;
 
 type CountedItem = {

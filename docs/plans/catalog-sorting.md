@@ -85,3 +85,23 @@ floating both are white with matching shadows. Browser computed-style checks,
 
 Prior Shows return-link browser regression remains unverified. Existing edits
 to tests/search-navigation.browser.mjs are preserved.
+
+## DJs chunk
+
+Approved with "do it". DJsPane now uses shared SortControl, shared options and
+getShowCountComparator. Counts are prepared once from the existing billed-show
+index and reused by both comparator and cards. Most shows is the default;
+query changes select temporary Relevance, clearing selects Most shows.
+Restored cached queries derive Relevance when no explicit selection exists.
+No new shared modules, dependencies or persistence added.
+
+Added the shared control stylesheet to the DJ Astro page for initial rendering.
+Updated image assertions to distinguish profile images from the decorative
+dropdown arrow. Added count-order and retained-query relevance coverage.
+
+Verification: 16 focused tests, lint, Astro check and build passed. Browser
+verified all four sorts, search highlights/Relevance, manual A–Z during search,
+clearing to Most shows, and no overflow at 320/332/750/1440/1800px.
+
+Await DJs review before the final navigation/integration chunk. Full navigation
+regression, physical iOS and performance budgets were not rerun in this chunk.
