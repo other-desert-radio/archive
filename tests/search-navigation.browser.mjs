@@ -263,9 +263,9 @@ try {
 	await browser("click", 'button[aria-label="Retry loading shows"]');
 	await browser("wait", "--fn", "!document.querySelector('main astro-island').hasAttribute('ssr') && !document.querySelector('main [role=status]')");
 	await browser("wait", "--fn", '!document.querySelector(\'select[aria-label="Sort shows"]\').disabled');
-	await sortRestorationChecks();
 	await sortChecks(shows);
 	await historyChecks();
+	await sortRestorationChecks();
 	console.log("Search history saves, deletion focus, white background, and outside dismissal pass.");
 	if (!process.argv.includes("--history-only")) {
 		await browser("eval", "window.searchNavigationDocument = true");

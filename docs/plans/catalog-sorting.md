@@ -105,3 +105,19 @@ clearing to Most shows, and no overflow at 320/332/750/1440/1800px.
 
 Await DJs review before the final navigation/integration chunk. Full navigation
 regression, physical iOS and performance budgets were not rerun in this chunk.
+
+## Sort restoration
+
+User approved a shared in-memory sort cache beside useSearchQuery. Added
+useSearchSort with typed option validation and optional explicit snapshot
+priority. Shows, Explore and DJs use it. Selecting a sort or changing a query
+updates the cache; detail visits restore it. Category tabs clear both caches;
+full refresh resets module memory. No persistent storage added.
+
+Verified: 24 focused tests, lint, Astro check and build pass. Production browser
+checks passed sort restoration on all three listings for Back and detail return
+links, including manually sorting a search, query clear and category resets.
+Improved category test waits to identify the destination before asserting.
+The broader browser suite subsequently fails its Shows scroll-position
+assertion after restoring loaded results; that issue is not resolved here.
+Physical iOS and size budgets were not rerun.
