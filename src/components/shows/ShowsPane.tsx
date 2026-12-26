@@ -18,7 +18,7 @@ import { usePlaylists } from "../playlists/usePlaylists";
 import SortControl from "../SortControl";
 import { matchSearch } from "../search/matchSearch";
 import SearchBar from "../search/SearchBar";
-import { useSearchQuery } from "../search/useSearchQuery";
+import { useSearchQuery, useSearchSort } from "../search/useSearchQuery";
 import ShowCard from "./ShowCard";
 import styles from "./ShowsPane.module.css";
 import { getPlaylistSavesByShowId } from "./utils/getPlaylistSavesByShowId";
@@ -94,7 +94,11 @@ export default function ShowsPane({
 	initialSort,
 }: Props) {
 	const stores = useStores();
-	const [sortOverride, setSort] = useState<ShowSort | undefined>(initialSort);
+	const [sortOverride, setSort] = useSearchSort(
+		"shows",
+		sortOptions,
+		initialSort,
+	);
 	const [query, setQuery] = useSearchQuery("shows", initialQuery);
 	const sort = sortOverride ?? (query.trim() ? "relevance" : "newest");
 	const { playlists, status: playlistStatus } = usePlaylists();

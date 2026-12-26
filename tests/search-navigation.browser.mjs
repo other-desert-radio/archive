@@ -39,7 +39,7 @@ async function waitForQuery(query) {
 }
 async function category(label) {
 	await browser("click", `a[aria-label="${label}"]`);
-	await browser("wait", "--fn", `!!document.querySelector(${JSON.stringify(input)}) && !document.querySelector(${JSON.stringify(input)}).closest('astro-island').hasAttribute('ssr')`);
+	await browser("wait", "--fn", `document.querySelector('[data-category-tabs] a[aria-current="page"]')?.getAttribute('aria-label') === ${JSON.stringify(label)} && !!document.querySelector(${JSON.stringify(input)}) && !document.querySelector(${JSON.stringify(input)}).closest('astro-island').hasAttribute('ssr')`);
 }
 async function detailAndBack(selector, query) {
 	await browser("fill", input, query);
@@ -143,6 +143,40 @@ async function historyChecks() {
 	await browser("click", 'button[aria-label="Clear search"]');
 	await browser("press", "Escape");
 }
+async function sortRestorationChecks() {
+	for (const [label, select, links, returnLink, defaultSort] of [
+		["Browse shows", 'select[aria-label="Sort shows"]', 'main article a[href*="/shows/"]', 'a[data-tag-return]', "newest"],
+		["Browse DJs", 'select[aria-label="Sort DJs"]', 'main h2 a[href*="/djs/"]', 'a[data-tag-return]', "most"],
+		["Explore archive", 'select[aria-label="Sort Explore"]', '[data-explore-tags] a', 'a[aria-label="Return to explore"]', "most"],
+	]) {
+		await category(label);
+		await browser("wait", "--fn", `!document.querySelector('${select}').disabled`);
+		assert.equal(await browser("get", "value", select), defaultSort);
+		await browser("fill", input, "a");
+		await browser("press", "Escape");
+		await browser("wait", links);
+		await browser("select", select, "za");
+		const rendered = `Array.from(document.querySelectorAll('${links}'), link => link.getAttribute('href'))`;
+		const expected = JSON.parse(await browser("eval", rendered));
+		for (const viaBack of [true, false]) {
+			await browser("click", `${links}[href="${expected[0]}"]`);
+			await browser("wait", returnLink);
+			if (viaBack) await browser("back");
+			else await browser("click", returnLink);
+			await waitForQuery("a");
+			await browser("wait", "--fn", `document.querySelector('${select}')?.value === 'za' && !document.querySelector('${select}').disabled`);
+			assert.deepEqual(JSON.parse(await browser("eval", rendered)), expected);
+		}
+		await browser("click", 'button[aria-label="Clear search"]');
+		assert.equal(await browser("get", "value", select), defaultSort);
+		await browser("select", select, "za");
+		await category(label === "Browse shows" ? "Explore archive" : "Browse shows");
+		await category(label);
+		await browser("wait", "--fn", `document.querySelector('${select}')?.value === '${defaultSort}'`);
+	}
+	await category("Browse shows");
+	console.log("All listing sorts survive Back and return links; clearing and category tabs restore defaults.");
+}
 async function sortChecks(shows) {
 	const select = 'select[aria-label="Sort shows"]';
 	const links = 'main article a[href*="/shows/"]';
@@ -229,6 +263,7 @@ try {
 	await browser("click", 'button[aria-label="Retry loading shows"]');
 	await browser("wait", "--fn", "!document.querySelector('main astro-island').hasAttribute('ssr') && !document.querySelector('main [role=status]')");
 	await browser("wait", "--fn", '!document.querySelector(\'select[aria-label="Sort shows"]\').disabled');
+	await sortRestorationChecks();
 	await sortChecks(shows);
 	await historyChecks();
 	console.log("Search history saves, deletion focus, white background, and outside dismissal pass.");

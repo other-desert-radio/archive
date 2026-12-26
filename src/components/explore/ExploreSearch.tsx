@@ -1,17 +1,19 @@
-import { useState } from "react";
 import {
 	type ShowCountSort,
 	showCountSortOptions,
 } from "../../utils/sort-by-show-count";
 import SortControl from "../SortControl";
 import SearchBar from "../search/SearchBar";
-import { useSearchQuery } from "../search/useSearchQuery";
+import { useSearchQuery, useSearchSort } from "../search/useSearchQuery";
 import ExplorePane, { type ExploreCatalog } from "./ExplorePane";
 
 /** Pass the page's tag and special records to the list for filtering before render. */
 export default function ExploreSearch(catalog: ExploreCatalog) {
 	const [query, setQuery] = useSearchQuery("explore");
-	const [sortOverride, setSort] = useState<ShowCountSort>();
+	const [sortOverride, setSort] = useSearchSort(
+		"explore",
+		showCountSortOptions,
+	);
 	const searching = query.trim().length > 0;
 	const sort = sortOverride ?? (searching ? "relevance" : "most");
 	function changeQuery(nextQuery: string) {

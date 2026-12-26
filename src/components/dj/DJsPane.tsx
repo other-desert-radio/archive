@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { TagMap } from "../../patterns";
 import { getBasePath } from "../../utils/get-base-path";
 import {
@@ -9,7 +9,7 @@ import {
 import SortControl from "../SortControl";
 import { matchSearch } from "../search/matchSearch";
 import SearchBar from "../search/SearchBar";
-import { useSearchQuery } from "../search/useSearchQuery";
+import { useSearchQuery, useSearchSort } from "../search/useSearchQuery";
 import DJCard from "./DJCard";
 import styles from "./DJsPane.module.css";
 import {
@@ -35,7 +35,7 @@ export default function DJsPane({
 	initialQuery,
 }: Props) {
 	const [query, setQuery] = useSearchQuery("djs", initialQuery);
-	const [sortOverride, setSort] = useState<ShowCountSort>();
+	const [sortOverride, setSort] = useSearchSort("djs", showCountSortOptions);
 	const searching = query.trim().length > 0;
 	const sort = sortOverride ?? (searching ? "relevance" : "most");
 	const detailBase = getBasePath(base);
