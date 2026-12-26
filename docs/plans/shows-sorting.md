@@ -16,11 +16,12 @@ authorize scaffolding without an explicit scaffolding request.
 
 ## Review sequence
 
-1. Structure created; awaiting inspection and explicit scaffolding request.
+1. Structure approved; scaffolding requested with "next!".
    Empty files: src/components/shows/utils/sort-shows.ts and
    tests/components/shows/sort-shows.test.ts. Existing runtime files unchanged.
-2. Scaffolding: ShowSort (default, az, za, oldest, newest), comparator factory,
-   optional initialSort prop. Keep unfinished paths disconnected. Review.
+2. Scaffolding complete: ShowSort (default, az, za, oldest, newest), comparator
+   factory signature and throwing stub, optional initialSort prop. Disconnected
+   from rendering; awaiting review.
 3. UI only: flag, dropdown, selection state and CSS. Default order enabled;
    future choices disabled. Check flag states, keyboard and responsive layout.
    Review.
@@ -48,5 +49,9 @@ authorize scaffolding without an explicit scaffolding request.
 
 ## Current status
 
-Structure only. No runtime changes, tests or browser checks performed.
-Next: review the empty files, then request scaffolding.
+Scaffolding only. Comparator is an uncalled throwing stub; initialSort is an
+optional contract only, not yet read or saved. Existing callers need no changes.
+The test file stays empty until ordering behavior is implemented.
+Verification: bun run lint passed (Biome, shell syntax, ESLint, TypeScript).
+No behavior tests or browser checks run for disconnected scaffolding.
+Next: approve scaffolding, then implement the flag and UI-only chunk.

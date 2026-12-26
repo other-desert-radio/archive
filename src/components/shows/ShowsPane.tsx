@@ -22,6 +22,7 @@ import ShowCard from "./ShowCard";
 import styles from "./ShowsPane.module.css";
 import { getPlaylistSavesByShowId } from "./utils/getPlaylistSavesByShowId";
 import { showRanking, showSearchFields } from "./utils/show-search-fields";
+import type { ShowSort } from "./utils/sort-shows";
 
 type Props = {
 	shows: Show[];
@@ -30,6 +31,7 @@ type Props = {
 	djAltTitles?: ReadonlyMap<number, string>;
 	initialOffset?: number;
 	initialQuery?: string;
+	initialSort?: ShowSort;
 };
 
 /**
