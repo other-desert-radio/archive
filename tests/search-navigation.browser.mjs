@@ -140,7 +140,7 @@ async function historyChecks() {
 	}
 	await browser("press", "Escape");
 	assert.equal(await browser("eval", `!!document.querySelector('${historyList}')`), "false");
-	await browser("fill", input, "");
+	await browser("click", 'button[aria-label="Clear search"]');
 	await browser("press", "Escape");
 }
 async function sortChecks(shows) {
@@ -152,7 +152,7 @@ async function sortChecks(shows) {
 	await browser("eval", "window.scrollTo(0, 0)");
 	await browser("fill", input, "sort-focus-check");
 	await browser("press", "Enter");
-	await browser("fill", input, "");
+	await browser("click", 'button[aria-label="Clear search"]');
 	await browser("click", input);
 	await browser("wait", historyList);
 	await browser("focus", select);
@@ -211,7 +211,7 @@ async function sortChecks(shows) {
 	assert.deepEqual(await ids(), before);
 	await browser("fill", input, "the");
 	assert.equal(await browser("get", "value", select), "relevance");
-	await browser("fill", input, "");
+	await browser("click", 'button[aria-label="Clear search"]');
 	assert.equal(await browser("get", "value", select), "newest");
 	assert.equal(await browser("eval", `!!document.querySelector('${select} option[value="relevance"]')`), "false");
 	await browser("select", select, "newest");
