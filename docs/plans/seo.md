@@ -36,7 +36,7 @@ omit tag and special share images, including DJ artwork and fallback images.
 ## Approved directory descriptions
 
 - `/djs/` — Find DJs that have performed for Other Desert Radio.
-- `/explore/` — Find Other Desert Radio shows based on genres or specials they're apart of.
+- `/explore/` — Find Other Desert Radio shows based on genres or specials they're a part of.
 - `/history/` — Your local playback history of shows on the Other Desert Radio archive.
 - `/playlists/` — Your local playlists on the Other Desert Radio archive.
 - `/` — Search, sort, and listen to shows that have been hosted on Other Desert Radio.
