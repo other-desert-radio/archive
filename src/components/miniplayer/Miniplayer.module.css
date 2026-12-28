@@ -434,6 +434,10 @@
 	display: none;
 }
 
+:global(body:has(dialog:modal)) .expand-handle {
+	display: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
 	.miniplayer[data-presentation="compact"]:hover > .expand-handle {
 		transform: scaleY(var(--mound-scale, 0.3));
