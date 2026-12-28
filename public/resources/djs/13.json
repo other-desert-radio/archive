@@ -1,6 +1,6 @@
 {
-  "version": 19,
-  "updatedAt": "2026-12-21T00:08:58.664Z",
+  "version": 20,
+  "updatedAt": "2026-12-28T05:00:21.189Z",
   "data": {
     "id": 13,
     "title": "Justin Paszul",
@@ -11,6 +11,16 @@
     "showTitle": "The Justin Paszul Radio Hour",
     "showDescription": "A weekly surprise! 10-12 rotating shows with different themes plus one-offs and the occasional gimmick.",
     "shows": [
+      {
+        "id": 389,
+        "title": "Constant Coverage #3",
+        "date": "2026-12-14T00:00:00.000Z",
+        "duration": 3648,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/0/0/f/6/7333-f0bd-45aa-9716-2f304fd5ce34",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/0/0/f/6/7333-f0bd-45aa-9716-2f304fd5ce34",
+        "tagIds": [],
+        "url": "https://www.mixcloud.com/otherdesertradio/justin-paszul-constant-coverage-3-december-14-2026/"
+      },
       {
         "id": 387,
         "title": "From the Mixed-Up Files of Axaxaxas Mlö #31",

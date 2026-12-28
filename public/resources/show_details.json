@@ -1,7 +1,15 @@
 {
-  "version": 10,
-  "updatedAt": "2026-12-22T02:22:07.259Z",
+  "version": 11,
+  "updatedAt": "2026-12-28T05:00:21.189Z",
   "data": [
+    {
+      "id": 389,
+      "description": "<p>Constant Coverage is back again with more of YOUR favorites, as you’ve never heard them before! Warped, mangled, chopped &amp; unscrewed, we’ve got em all, no hit too big no take too irreverent. What did they do to Adele? To the Eagles?? To Bruce??? </p>"
+    },
+    {
+      "id": 388,
+      "description": "<p>Fall into the INFRARED. Tonight, Dramafriend takes you up Highway 62, with hypnotic rhythms, strange frequencies, and fractured vocals spooling out of the car speakers. Winter heat crawls under the skin and headlights rip open the night sky while we drift between ambient electronica, leftfield dance, and experimental club music. Beauty and danger share the same road, seducing, mutating and unraveling until we’re not sure if we’re chasing the signal or being hunted by it.</p>"
+    },
     {
       "id": 387,
       "description": "",

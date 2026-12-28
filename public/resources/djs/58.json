@@ -1,20 +1,37 @@
 {
-  "version": 19,
-  "updatedAt": "2026-12-21T00:08:58.664Z",
+  "version": 20,
+  "updatedAt": "2026-12-28T05:00:21.189Z",
   "data": {
     "id": 58,
-    "title": "DRAMAFRIEND",
+    "title": "Dramafriend",
     "image_small": "assets/djs/58_small.webp",
     "image_large": "assets/djs/58_large.webp",
-    "bio": null,
+    "bio": "<p>Dramafriend is a Los Angeles-born writer, curator, and experiential producer now living in California's High Desert. A lifelong pop obsessive with a fascination for the stranger corners of every genre, he builds sets where euphoria meets unease, familiar voices become instruments, and unlikely combinations find a strange kind of logic. He founded FRUIT, a Los Angeles dance party, curates PLAYBACK, a vinyl listening salon in Yucca Valley, and hosts INFRARED, his monthly transmission on Other Desert Radio.</p>",
     "socials": "<p>@dramafriend</p>",
     "showTitle": "INFRARED",
     "showDescription": "Fall into the INFRARED. Dramafriend takes you up Highway 62, with hypnotic rhythms, strange frequencies, and fractured vocals spooling out of the car speakers. Winter heat crawls under the skin and headlights rip open the night sky while we drift between ambient electronica, leftfield dance, and experimental club music. Beauty and danger share the same road, seducing, mutating and unraveling until we’re not sure if we’re chasing the signal or being hunted by it.",
-    "shows": [],
+    "shows": [
+      {
+        "id": 388,
+        "title": "Infrared Episode 1",
+        "date": "2026-12-07T00:00:00.000Z",
+        "duration": 3594,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/5/c/c/f/3685-dc1e-4ce2-8fd1-644637606bb9",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/5/c/c/f/3685-dc1e-4ce2-8fd1-644637606bb9",
+        "tagIds": [
+          4,
+          33,
+          64
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/dramafriend-dramafriend-infrared-episode-1-december-7-2026/"
+      }
+    ],
     "tagIds": [
       4,
       21,
+      33,
       61,
+      64,
       102
     ]
   }
