@@ -1,6 +1,6 @@
 {
-  "version": 17,
-  "updatedAt": "2026-12-17T23:15:53.106Z",
+  "version": 18,
+  "updatedAt": "2026-12-28T20:16:50.163Z",
   "data": [
     {
       "id": 4,
@@ -915,13 +915,6 @@
       "mixcloud_url": "https://www.mixcloud.com/genres/electronica/"
     },
     {
-      "id": 162,
-      "title": "weird",
-      "color": "#faee5c",
-      "mixcloud_key": "/genres/weird/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/weird/"
-    },
-    {
       "id": 163,
       "title": "korean",
       "color": "#f95e5d",
@@ -1172,13 +1165,6 @@
       "color": "#ac5bfb",
       "mixcloud_key": "/genres/literature/",
       "mixcloud_url": "https://www.mixcloud.com/genres/literature/"
-    },
-    {
-      "id": 199,
-      "title": "jesse katz",
-      "color": "#605afc",
-      "mixcloud_key": "/genres/jesse-katz/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/jesse-katz/"
     },
     {
       "id": 200,
@@ -1440,13 +1426,6 @@
       "mixcloud_url": "https://www.mixcloud.com/genres/hungarian/"
     },
     {
-      "id": 237,
-      "title": "bizottsag",
-      "color": "#fd599f",
-      "mixcloud_key": "/genres/bizottsag/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/bizottsag/"
-    },
-    {
       "id": 238,
       "title": "hungary",
       "color": "#57ff6f",
@@ -1550,13 +1529,6 @@
       "color": "#fd59f0",
       "mixcloud_key": "/genres/hidesert/",
       "mixcloud_url": "https://www.mixcloud.com/genres/hidesert/"
-    },
-    {
-      "id": 253,
-      "title": "tjo",
-      "color": "#5decf9",
-      "mixcloud_key": "/genres/tjo/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/tjo/"
     },
     {
       "id": 254,
@@ -1676,13 +1648,6 @@
       "color": "#58fedd",
       "mixcloud_key": "/genres/pharoah-sanders/",
       "mixcloud_url": "https://www.mixcloud.com/genres/pharoah-sanders/"
-    },
-    {
-      "id": 272,
-      "title": "witchy tai to",
-      "color": "#fe58f0",
-      "mixcloud_key": "/genres/witchy-tai-to/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/witchy-tai-to/"
     },
     {
       "id": 273,
@@ -2420,13 +2385,6 @@
       "mixcloud_url": "https://www.mixcloud.com/genres/iranian/"
     },
     {
-      "id": 379,
-      "title": "nazmi",
-      "color": "#f78d5f",
-      "mixcloud_key": "/genres/nazmi/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/nazmi/"
-    },
-    {
       "id": 380,
       "title": "funkadelic",
       "color": "#fd59a2",
@@ -2651,13 +2609,6 @@
       "mixcloud_url": "https://www.mixcloud.com/genres/electronicmusic/"
     },
     {
-      "id": 412,
-      "title": "zene",
-      "color": "#fb5bf8",
-      "mixcloud_key": "/genres/zene/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/zene/"
-    },
-    {
       "id": 413,
       "title": "arp",
       "color": "#d2fa5c",
@@ -2761,13 +2712,6 @@
       "color": "#fd7959",
       "mixcloud_key": "/genres/armenian/",
       "mixcloud_url": "https://www.mixcloud.com/genres/armenian/"
-    },
-    {
-      "id": 428,
-      "title": "expermental",
-      "color": "#5bfbc2",
-      "mixcloud_key": "/genres/expermental/",
-      "mixcloud_url": "https://www.mixcloud.com/genres/expermental/"
     },
     {
       "id": 429,
