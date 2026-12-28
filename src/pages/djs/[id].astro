@@ -47,6 +47,8 @@ const hydratedTags = hydrateTags(dj, tags);
   page={{ name: "dj_page" }}
   returning_page="djs"
   title={`${dj.title} | Other Desert Radio`}
+  description={dj.bio}
+  image={dj.image_large}
 >
   <div class="page-inset">
     <h1 class="dj-header">{dj.title}</h1>
