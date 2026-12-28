@@ -252,6 +252,15 @@ browser("mouse", "move", "400", String(compactBounds.top + 1));
 browser("wait", "250");
 const largeMoundHeight = evaluate("document.querySelector('[data-miniplayer] button[class*=\"expand-handle\"]').getBoundingClientRect().height");
 assert.ok(largeMoundHeight > smallMoundHeight * 2, "Mound grows as the pointer approaches its crest");
+evaluate(`(() => {
+	window.moundDialog = document.createElement('dialog');
+	document.querySelector('[data-miniplayer]').append(window.moundDialog);
+	window.moundDialog.showModal();
+	return true;
+})()`);
+assert.equal(evaluate("getComputedStyle(document.querySelector('[data-miniplayer] button[class*=\"expand-handle\"]')).display"), "none", "Modal dialogs hide the player grabber");
+evaluate("window.moundDialog.close(); window.moundDialog.remove(); true");
+assert.notEqual(evaluate("getComputedStyle(document.querySelector('[data-miniplayer] button[class*=\"expand-handle\"]')).display"), "none", "Closing the modal restores the player grabber");
 for (const [distance, expected] of [[60, "compact"], [500, "fullscreen"]]) {
 	browser("mouse", "move", "400", "820");
 	browser("wait", "250");
