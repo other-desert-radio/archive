@@ -60,8 +60,15 @@ const isExplorePage =
     <title>{title}</title>
     <link
       rel="icon"
+      type="image/x-icon"
+      href={`${base}/assets/favicon/favicon-black.ico`}
+      sizes="48x48 32x32 16x16"
+    />
+    <link
+      rel="icon"
       type="image/svg+xml"
       href={`${base}/assets/favicon/favicon.svg`}
+      sizes="any"
     />
     <link rel="canonical" href={canonical.href} />
     {noindex && <meta name="robots" content="noindex" />}
