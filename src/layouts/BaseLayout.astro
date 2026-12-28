@@ -1,5 +1,6 @@
 ---
 import { metadataText } from "../utils/metadata-text";
+import { getBasePath } from "../utils/get-base-path";
 import { ClientRouter } from "astro:transitions";
 import type { Page } from "../types/page";
 
@@ -23,6 +24,7 @@ import "../styles/styles.css";
 import Navigation from "../components/Navigation.astro";
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const base = getBasePath();
 const plainDescription = metadataText(description);
 // TODO: add image rendering later
 const shareImage =
@@ -56,6 +58,19 @@ const isExplorePage =
         : "#000000"}
     />
     <title>{title}</title>
+    <!-- A single ICO size lets Chrome prefer the adaptive SVG below. -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href={`${base}/assets/favicon/favicon-black.ico`}
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={`${base}/assets/favicon/favicon.svg`}
+      sizes="any"
+    />
     <link rel="canonical" href={canonical.href} />
     {noindex && <meta name="robots" content="noindex" />}
     {plainDescription && <meta name="description" content={plainDescription} />}
