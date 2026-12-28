@@ -61,8 +61,8 @@ width, with a single-column layout at 600px and below. Verify these layouts in t
 tags, at 320px, 332px, 750px, 1440px, and wide desktop widths.
 
 Category tabs and the playlist title/actions share the scroll reveal controller
-and floating search styles. The playlist header includes its title, rename/delete
-controls and storage notice; detail navigation scrolls away above it.
+and floating search styles. The playlist header includes its title, Edit
+button and storage notice; detail navigation scrolls away above it.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
 Category pages omit the black detail navbar and place the archive title inside the
