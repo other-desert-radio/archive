@@ -1,7 +1,8 @@
 # Archive SEO
 
-Work proceeds in reviewed chunks. The temporary metadata preview is served from
-`/tmp/odr-seo-preview` on localhost port 8765. Production changes remain pending.
+The user authorized implementation of the approved metadata and removal of the
+temporary preview. Metadata, canonical URLs, robots.txt and sitemap are implemented.
+The temporary preview HTML has been removed.
 
 ## Approved metadata choices
 
@@ -19,11 +20,10 @@ Work proceeds in reviewed chunks. The temporary metadata preview is served from
 
 ## Pending work
 
-- Review the temporary preview, including artwork selection and missing fields.
 - Complete live robots, sitemap, redirect and 404 checks.
-- Implement shared metadata, canonical URLs, robots.txt and sitemap generation.
 - Audit static HTML navigation and context, then add supported structured data.
-- Verify generated output and navigation title updates.
+- Verify browser navigation title updates. Generated output checks cover all 841
+  pages and 839 indexable sitemap URLs.
 
 ## Future tag and special share images
 
