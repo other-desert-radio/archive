@@ -31,10 +31,6 @@ const initialTags = new Map([...tags].filter(([id]) => initialTagIds.has(id)));
 >
   <CategoryTabs slot="category-tabs" active="shows" />
   <div class="page-inset">
-    <p>Other Desert Radio's official living archive of shows, DJs, and genres.</p>
-    <p>
-      <a href="https://otherdesertradio.com/">Other Desert Radio homepage for live playback, about, shop, and more</a>
-    </p>
     <ShowsPane
       client:load
       shows={initialShows}
