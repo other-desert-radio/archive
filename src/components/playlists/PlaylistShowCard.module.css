@@ -27,6 +27,7 @@
 
 .note-header {
 	display: flex;
+	flex-wrap: wrap-reverse;
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-xs);
@@ -45,6 +46,7 @@
 
 .note-header button {
 	margin-left: auto;
+	white-space: nowrap;
 	color: black;
 	font-weight: bold;
 }
