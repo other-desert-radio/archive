@@ -92,7 +92,8 @@ document order, with search below their combined height; neither remains pinned
 while scrolling downward. DJ detail names use the same reveal markers below the
 navbar, with the sticky tag row following their combined height. The DJ tag row
 uses a transparent background over the extended page-background mask while the
-name is revealed, and a white background when pinned on its own.
+name is revealed, and a white background when pinned on its own. Explore detail tag and special blocks also join the
+reveal stack beneath the navbar, with their DJ row following below.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
 Category pages omit the black detail navbar and place the archive title inside the

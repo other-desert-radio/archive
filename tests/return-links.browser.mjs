@@ -86,7 +86,7 @@ try {
 						await browser("wait", "[data-detail-nav][data-floating]:not([data-revealed])");
 						const hidden = JSON.parse(await browser("eval", `(() => {
 							const slot = document.querySelector('[data-detail-nav]');
-							const title = document.querySelector('[data-dj-header]');
+							const title = document.querySelector('[data-dj-header], [data-explore-header]');
 							return {inert:slot.firstElementChild.inert, height:slot.offsetHeight,
 								titleHeight:title?.offsetHeight, titleHidden:title?.firstElementChild.inert};
 						})()`));
@@ -141,6 +141,19 @@ try {
 							assert.equal(title.height, hidden.titleHeight, "DJ name reserves its flow height");
 							assert.ok(Math.abs(title.top-title.navbarBottom) < 1, "DJ name reveals below navbar");
 							assert.ok(Math.abs(title.tagOffset-title.bottom) < 1, "DJ tags follow the navbar and name");
+						}
+						if (path.startsWith("tags/") || path.startsWith("specials/")) {
+							const block = JSON.parse(await browser("eval", `(() => {
+								const slot = document.querySelector('[data-explore-header]');
+								const rect = slot.firstElementChild.getBoundingClientRect();
+								return {text:slot.querySelector('h1').textContent, height:slot.offsetHeight,
+									revealed:slot.hasAttribute('data-revealed'), top:rect.top,
+									navbarBottom:document.querySelector('[data-detail-nav]').firstElementChild.getBoundingClientRect().bottom};
+							})()`));
+							assert.equal(block.text, path.startsWith("tags/") ? tag.title : special.title);
+							assert.equal(block.revealed, true, "large Explore block returns on upscroll");
+							assert.equal(block.height, hidden.titleHeight, "Explore block reserves its flow height");
+							assert.ok(Math.abs(block.top-block.navbarBottom) < 1, "Explore block reveals below navbar");
 						}
 						await browser("eval", "window.scrollTo(0,0); true");
 						await browser("wait", "--fn", "!document.querySelector('[data-detail-nav]').hasAttribute('data-floating')");

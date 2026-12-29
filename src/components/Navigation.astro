@@ -1,13 +1,11 @@
 ---
 import { getBasePath } from "../utils/get-base-path";
-import type { Page } from "../types/page";
 
 type Props = {
-  page: Page;
   returning_page?: "shows" | "djs" | "explore" | "saved" | undefined;
 };
 
-const { page, returning_page } = Astro.props;
+const { returning_page } = Astro.props;
 const base = getBasePath();
 
 // TODO: if stack is empty, use this
@@ -27,14 +25,7 @@ const returnLink =
     returnLink && (
       <div data-detail-nav data-scroll-reveal>
         <div class="navigation-strip" data-scroll-reveal-strip>
-          <nav
-            aria-label="Navigation title"
-            style={
-              page.name === "tag_page" || page.name === "special_page"
-                ? { backgroundColor: page.color }
-                : undefined
-            }
-          >
+          <nav aria-label="Navigation title">
             <a
               class="leading-box"
               title={`Return to ${returnLink.label}`}

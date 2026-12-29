@@ -106,7 +106,7 @@ const isExplorePage =
   </head>
   <body transition:animate="none">
     <div class="site-background" aria-hidden="true"></div>
-    <Navigation page={page} returning_page={returning_page}>
+    <Navigation returning_page={returning_page}>
       <slot name="category-tabs" slot="category-tabs" />
     </Navigation>
     <main
