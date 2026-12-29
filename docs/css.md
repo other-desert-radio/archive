@@ -48,6 +48,7 @@ numbers or convert them to nearby `rem` values.
 | Phone | `600px` |
 | Tablet | `750px` |
 | Small desktop | `1023px` |
+| Detail grid | `1200px` |
 | Large desktop | `1600px` |
 | Extra-large desktop | `1800px` |
 

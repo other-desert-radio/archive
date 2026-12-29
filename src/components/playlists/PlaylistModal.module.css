@@ -69,6 +69,7 @@
 	background: white;
 	color: inherit;
 	font: inherit;
+	font-size: max(1rem, var(--font-body));
 	resize: vertical;
 }
 
@@ -127,6 +128,18 @@
 .modal button svg {
 	width: var(--space-lg);
 	height: var(--space-lg);
+}
+
+.header button {
+	-webkit-tap-highlight-color: transparent;
+}
+
+.header button:focus {
+	outline: none;
+}
+
+.header :focus-visible svg {
+	stroke-width: 2.5;
 }
 
 .playlist-row {
@@ -190,4 +203,16 @@
 
 .discard-actions :global(.button-primary) {
 	border: 1px solid currentColor;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.discard-actions button:focus {
+	outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.discard-actions button:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
 }
