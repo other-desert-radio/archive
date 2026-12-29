@@ -1,130 +1,59 @@
 ---
-import { pathToFileURL } from "node:url";
-import { fetchSpecials } from "../utils/fetch-specials";
-import { fetchTags } from "../utils/fetch-tags";
 import { getBasePath } from "../utils/get-base-path";
 import type { Page } from "../types/page";
 
 type Props = {
   page: Page;
-  returning_page: "shows" | "djs" | "home" | "explore" | "history";
+  returning_page?: "shows" | "djs" | "explore" | "saved" | undefined;
 };
 
 const { page, returning_page } = Astro.props;
 const base = getBasePath();
-const hasTagReturn = page.name === "show_page" || page.name === "dj_page";
-const returnTags = hasTagReturn
-  ? [
-      ...(
-        await fetchTags(pathToFileURL("public/resources/tags.json"))
-      ).values(),
-    ].map(({ id, title }) => ({ id, title }))
-  : undefined;
-const returnSpecials = hasTagReturn
-  ? (await fetchSpecials(pathToFileURL("public/resources/specials.json"))).map(
-      ({ id, title }) => ({ id, title }),
-    )
-  : undefined;
-const returnHref = (() => {
-  switch (returning_page) {
-    case "shows": {
-      return `${base}/`;
-    }
-    case "djs":
-      return `${base}/djs`;
-    case "history":
-      return `${base}/history`;
-    case "explore":
-      return `${base}/explore`;
-    case "home":
-      return "https://otherdesertradio.com";
-  }
-})();
 
-const title = (() => {
-  switch (page.name) {
-    case "explore":
-    case "history":
-    case "shows":
-    case "djs": {
-      return "archive";
-    }
-    case "dj_page":
-    case "tag_page":
-    case "special_page":
-    case "show_page":
-    case "playlist_page": {
-      return page.name;
-    }
-  }
-})();
+// TODO: if stack is empty, use this
+
+const returnLink =
+  returning_page &&
+  {
+    shows: { label: "SHOWS", href: `${base}/` },
+    djs: { label: "DJs", href: `${base}/djs` },
+    saved: { label: "SAVED", href: `${base}/saved` },
+    explore: { label: "EXPLORE", href: `${base}/explore` },
+  }[returning_page];
 ---
 
-<header data-site-header data-playlist-nav={page.name === "playlist_page" ? "" : undefined}>
-  <nav
-    aria-label="Navigation title"
-    style={page.name === "tag_page" || page.name === "special_page"
-      ? { backgroundColor: page.color }
-      : undefined}
-  >
-    <a
-      class="leading-box"
-      title={`Return to ${returning_page}`}
-      aria-label={`Return to ${returning_page}`}
-      href={returnHref}
-      data-tag-return={hasTagReturn ? "" : undefined}
-      data-return-specials={returnSpecials
-        ? JSON.stringify(returnSpecials)
-        : undefined}
-      data-return-tags={returnTags ? JSON.stringify(returnTags) : undefined}
-      data-return-href={returnHref}
-      data-return-label={returning_page.toUpperCase()}
-    >
-      <span aria-hidden="true">←</span>
-      <b>{returning_page.toUpperCase()}</b>
-    </a>
+<header
+  data-site-header
+  data-playlist-nav={page.name === "playlist_page" ? "" : undefined}
+>
+  {
+    returnLink && (
+      <nav
+        aria-label="Navigation title"
+        style={
+          page.name === "tag_page" || page.name === "special_page"
+            ? { backgroundColor: page.color }
+            : undefined
+        }
+      >
+        <a
+          class="leading-box"
+          title={`Return to ${returnLink.label}`}
+          aria-label={`Return to ${returnLink.label}`}
+          href={returnLink.href}
+        >
+          <span class="back-label">
+            <span aria-hidden="true">←</span>
+            <b>{returnLink.label}</b>
+          </span>
+        </a>
 
-    <span>OTHER DESERT RADIO / {title.toUpperCase()}</span>
-  </nav>
+        <span>OTHER DESERT RADIO / {page.name.toUpperCase()}</span>
+      </nav>
+    )
+  }
   <slot name="category-tabs" />
 </header>
-
-<script>
-  import type { Tag } from "../patterns";
-  import { getTagReturn } from "../utils/tag-return";
-
-  function updateTagReturn() {
-    const link = document.querySelector<HTMLAnchorElement>("[data-tag-return]");
-    const label = link?.querySelector("b");
-    if (!link || !label) {
-      return;
-    }
-
-    const tags: Pick<Tag, "id" | "title">[] = JSON.parse(
-      link.dataset["returnTags"] ?? "[]",
-    );
-
-    const destination = getTagReturn(
-      location.search,
-      import.meta.env.BASE_URL,
-      tags,
-      JSON.parse(link.dataset["returnSpecials"] ?? "[]"),
-    );
-    const href = destination?.href ?? link.dataset["returnHref"];
-    const text = destination?.label ?? link.dataset["returnLabel"];
-    if (!href || !text) {
-      return;
-    }
-
-    link.href = href;
-    label.textContent = text;
-    link.title = `Return to ${text}`;
-    link.setAttribute("aria-label", `Return to ${text}`);
-  }
-
-  updateTagReturn();
-  document.addEventListener("astro:page-load", updateTagReturn);
-</script>
 
 <style>
   header {
@@ -164,10 +93,6 @@ const title = (() => {
     max-width: 100%;
   }
 
-  header:has([data-category-tabs]) > nav {
-    display: none;
-  }
-
   header:has([data-category-tabs]),
   header[data-playlist-nav] {
     position: relative;
@@ -177,15 +102,22 @@ const title = (() => {
     flex: 0 0 auto;
     display: flex;
     flex-direction: row;
-    gap: calc(var(--density-unit) * 0.3125);
     color: inherit;
     text-decoration: none;
+  }
+
+  .back-label {
+    display: flex;
+    gap: calc(var(--density-unit) * 0.3125);
+    border-bottom: 0.0625rem solid transparent;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .leading-box:hover {
       font-weight: bold;
-      text-decoration: underline;
+    }
+    .leading-box:hover .back-label {
+      border-bottom-color: currentColor;
     }
   }
   @media (max-width: 750px) {

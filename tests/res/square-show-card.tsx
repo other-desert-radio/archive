@@ -25,7 +25,6 @@ hydrateRoot(
 				mode="details"
 				tags={[{ id: 1, title: "Ambient", color: "#ff0000" }]}
 				show={show}
-				fromTag={7}
 			/>
 		</div>
 	</StoresProvider>,

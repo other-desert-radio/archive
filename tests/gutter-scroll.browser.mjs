@@ -75,7 +75,7 @@ function verifyStickyRow(selector) {
 }
 
 try {
-	browser("open", `${base}/history`);
+	browser("open", `${base}/saved`);
 	browser("wait", '[aria-label="View playlist Liked Shows"]');
 	// Only this dedicated browser session's storage is populated.
 	evaluate(`(async () => {

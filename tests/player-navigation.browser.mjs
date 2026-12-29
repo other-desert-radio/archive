@@ -143,12 +143,12 @@ browser("wait", "a[aria-label^='View ']");
 verifyPlayer(`${basePath}/djs`);
 browser("click", `a[href='${basePath}/explore']`);
 verifyPlayer(`${basePath}/explore`);
-browser("click", `a[href='${basePath}/history']`);
-verifyPlayer(`${basePath}/history`);
+browser("click", `a[href='${basePath}/saved']`);
+verifyPlayer(`${basePath}/saved`);
 browser("back");
 verifyPlayer(`${basePath}/explore`);
 browser("forward");
-verifyPlayer(`${basePath}/history`);
+verifyPlayer(`${basePath}/saved`);
 browser("click", `a[href='${basePath}/']`);
 browser("wait", "button[aria-label^='Play ']");
 verifyPlayer(basePath);
@@ -466,7 +466,7 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
 }
 console.log("Fullscreen expand/close, scroll restoration and iframe identity pass on mobile and desktop widths.");
 
-// Detail entry and exit preserve the document, including tag-context returns.
+// Detail entry and exit preserve the document with fixed category returns.
 function markDocument() {
 	evaluate("window.navigationDocumentMarker = true; window.navigationFrame = document.querySelector('[data-miniplayer] iframe'); true");
 }
@@ -500,14 +500,18 @@ browser("open", `${base}/explore`);
 browser("wait", `a[href^='${basePath}/tags/']`);
 const tagPath = followLink(`a[href='${basePath}/tags/30']`);
 for (const kind of ["shows", "djs"]) {
-	const selector = `a[href^='${basePath}/${kind}/'][href*='fromTag=']`;
+	const selector = `main a[href^='${basePath}/${kind}/']`;
 	browser("wait", selector);
 	followLink(selector);
-	browser("wait", "--fn", `document.querySelector('[data-tag-return]').pathname === ${JSON.stringify(tagPath)}`);
-	followLink("[data-tag-return]");
-	assert.equal(evaluate("location.pathname"), tagPath);
+	const destination = kind === "shows" ? `${basePath}/` : `${basePath}/djs`;
+	browser("wait", "--fn", `document.querySelector('nav a.leading-box').pathname === ${JSON.stringify(destination)}`);
+	followLink("nav a.leading-box");
+	assert.equal(evaluate("location.pathname"), destination);
+	browser("back");
+	browser("back");
+	browser("wait", "--fn", `location.pathname === ${JSON.stringify(tagPath)}`);
 }
-console.log("Show, DJ and tag details preserve the document on entry and return, including fromTag context.");
+console.log("Show, DJ and tag details preserve the document and return to their fixed categories.");
 
 // Fullscreen archive links preserve playback and release scroll lock.
 for (const width of [390, 1440]) {

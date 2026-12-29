@@ -4,27 +4,15 @@ import type { HydratedDJ } from "../../patterns";
 
 type Props = {
   dj: HydratedDJ;
-  fromTag?: number | undefined;
-  fromSpecial?: number | undefined;
 };
 
-const { dj, fromTag, fromSpecial } = Astro.props;
+const { dj } = Astro.props;
 const base = getBasePath();
-const query = (() => {
-  if (fromSpecial !== undefined) {
-    return `?fromSpecial=${fromSpecial}`;
-  }
-  if (fromTag !== undefined) {
-    return `?fromTag=${fromTag}`;
-  }
-  return "";
-})();
-
 ---
 
 <a
   class="dj-explore-card"
-  href={`${base}/djs/${dj.id}${query}`}
+  href={`${base}/djs/${dj.id}`}
   aria-label={`View ${dj.title}`}
 >
   <span class="artwork">

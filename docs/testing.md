@@ -82,7 +82,7 @@ on pull requests and pushes to main.
   is disabled and HTML is not cached for these cases.
 - All emitted JS combined has a 105 KiB gzip budget; all CSS combined has a
   5 KiB budget. Root HTML allows 20.2 KiB for 20 initial cards and their hydration data;
-  Explore allows 14 KiB for the current tag catalog, DJs 16 KiB, and History 7 KiB. The root allowance includes the shared search-history
+  Explore allows 14 KiB for the current tag catalog, DJs 16 KiB, and Saved 7 KiB. The root allowance includes the shared search-history
   markup and asset references.
   Search hydrates DJs with catalog props containing only tags displayed by its
   cards. Explore keeps its links static and hydrates only the input. The JS
@@ -128,15 +128,16 @@ For playlist header reveal and content insets, build first, then run
 alignment, rename focus, mobile focus, and controller rebinding after navigation.
 
 For return-link independence from runtime catalogs, build first, then run
-`bun tests/tag-return.browser.mjs`. It verifies direct show/DJ visits with failed
-catalog requests and unavailable IndexedDB, plus invalid-tag fallback links.
+`bun tests/return-links.browser.mjs`. It verifies the fixed labels and destinations
+for all detail types with failed catalog requests, unavailable IndexedDB and legacy
+return-context query parameters.
 
 For player navigation and the viewport background, start `bun run preview`
 after building, then run `bun tests/player-navigation.browser.mjs` (requires
 `agent-browser`). The browser regression uses a same-origin iframe to verify
 its document and playback marker survive independently of the replaced header
 during category-tab and back/forward navigation without reloading. Detail links must preserve the document and playback
-and return links must restore the correct category/tag destination.
+and return links must restore the fixed category destination.
 It also checks viewport background sizing and
 horizontal overflow at 320px, 332px, 750px and 1440px. Physical iOS rendering
 and external Mixcloud playback require a device check.

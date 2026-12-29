@@ -18,43 +18,28 @@ type Props = {
 	border?: "primary" | "secondary";
 	alwaysShowProgress?: boolean;
 } & (
-	| { mode: "playback"; show: Show; fromSpecial?: never; fromTag?: never }
+	| { mode: "playback"; show: Show }
 	| {
 			mode: "details";
 			show: DetailsShow;
 			tags: Tag[];
-			fromTag?: number | undefined;
-			fromSpecial?: number | undefined;
 	  }
 );
 
 // Hydrate related-show grids once rather than creating an island per card.
 export function SquareShowCards({
 	shows,
-	fromTag,
-	fromSpecial,
 }: {
 	shows: (DetailsShow & { tags: Tag[] })[];
-	fromTag?: number | undefined;
-	fromSpecial?: number | undefined;
 }) {
 	return shows.map((show) => (
-		<SquareShowCard
-			key={show.id}
-			mode="details"
-			show={show}
-			tags={show.tags}
-			fromTag={fromTag}
-			fromSpecial={fromSpecial}
-		/>
+		<SquareShowCard key={show.id} mode="details" show={show} tags={show.tags} />
 	));
 }
 
 export default function SquareShowCard(props: Props) {
 	const {
 		show,
-		fromTag,
-		fromSpecial,
 		record,
 		loading = "lazy",
 		border = "primary",
@@ -108,7 +93,7 @@ export default function SquareShowCard(props: Props) {
 			) : (
 				<a
 					className={styles["details-link"]}
-					href={`${detailBase}/shows/${show.id}${fromSpecial !== undefined ? `?fromSpecial=${fromSpecial}` : fromTag === undefined ? "" : `?fromTag=${fromTag}`}`}
+					href={`${detailBase}/shows/${show.id}`}
 					aria-label={`View ${show.title}`}
 				>
 					<span className={`${styles["overlay"]} image-border-${border}`}>

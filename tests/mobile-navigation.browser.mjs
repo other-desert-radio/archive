@@ -186,8 +186,8 @@ async function scenario({ warm, fallback }) {
 		assert.equal(await evaluate("matchMedia('(hover: hover)').matches"), false);
 		const timings = [];
 		const destinations = warm
-			? ["djs", "history", "", "explore"]
-			: ["djs", "history"];
+			? ["djs", "saved", "", "explore"]
+			: ["djs", "saved"];
 		for (const destination of destinations) {
 			if (warm) {
 				await browser(
@@ -229,7 +229,7 @@ async function scenario({ warm, fallback }) {
 				clickToSwap: window.navigationTiming.swap - window.navigationTiming.click,
 				clickToRendered: window.navigationTiming.rendered - window.navigationTiming.click
 			})`);
-			if (destination === "history") {
+			if (destination === "saved") {
 				assert.equal(
 					await evaluate("window.navigationTiming.visibleSkeletons"),
 					0,
