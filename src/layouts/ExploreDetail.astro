@@ -72,6 +72,10 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 </BaseLayout>
 
 <style>
+  [data-explore-header] > [data-scroll-reveal-strip] {
+    padding-block: var(--space-md);
+  }
+
   section,
   .dj-heading {
     margin-top: var(--space-lg);

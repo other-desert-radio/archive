@@ -146,14 +146,18 @@ try {
 							const block = JSON.parse(await browser("eval", `(() => {
 								const slot = document.querySelector('[data-explore-header]');
 								const rect = slot.firstElementChild.getBoundingClientRect();
+								const colored = slot.querySelector('.large-explore-header').getBoundingClientRect();
 								return {text:slot.querySelector('h1').textContent, height:slot.offsetHeight,
 									revealed:slot.hasAttribute('data-revealed'), top:rect.top,
+									topGap:colored.top-rect.top, bottomGap:rect.bottom-colored.bottom,
 									navbarBottom:document.querySelector('[data-detail-nav]').firstElementChild.getBoundingClientRect().bottom};
 							})()`));
 							assert.equal(block.text, path.startsWith("tags/") ? tag.title : special.title);
 							assert.equal(block.revealed, true, "large Explore block returns on upscroll");
 							assert.equal(block.height, hidden.titleHeight, "Explore block reserves its flow height");
 							assert.ok(Math.abs(block.top-block.navbarBottom) < 1, "Explore block reveals below navbar");
+							assert.ok(block.topGap > 0, "gap separates navbar and colored Explore block");
+							assert.ok(Math.abs(block.topGap-block.bottomGap) < 1, "equal gaps above and below the colored Explore block");
 						}
 						await browser("eval", "window.scrollTo(0,0); true");
 						await browser("wait", "--fn", "!document.querySelector('[data-detail-nav]').hasAttribute('data-floating')");
