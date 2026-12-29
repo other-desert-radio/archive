@@ -27,11 +27,11 @@
   `--container-grid-padding-bottom` and the bottom safe-area inset. Listing
   components must not duplicate that padding.
 
-The shared status-bar updater synchronizes `theme-color` and the root canvas
-with black detail navigation and fullscreen playback. Scroll reveal, player
+The shared status-bar updater synchronizes `theme-color` with black detail
+navigation and fullscreen playback. Scroll reveal, player
 presentation changes, and page navigation refresh that state; hidden detail
-navigation restores the page's metadata color. The fixed page-background layer
-keeps its image while the root canvas is black for Safari's translucent controls.
+navigation restores the page's metadata color. The root canvas and fixed
+page-background layer retain the page background beneath Safari's controls.
 
 ## Breakpoints
 

@@ -57,7 +57,10 @@ try {
   await evaluate("window.publishedRevealHeights = []; document.addEventListener('scroll-reveal:change', () => publishedRevealHeights.push(parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-height')))); true");
   const initial = await geometry();
   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#000000", "visible navbar makes status bar black");
-  assert.equal(await evaluate("getComputedStyle(document.documentElement).backgroundColor"), "rgb(0, 0, 0)", "Safari root canvas matches navbar");
+  assert.equal(await evaluate("getComputedStyle(document.documentElement).backgroundImage.includes('background-white')"), true, "Safari bottom area retains the white page background");
+  await evaluate("document.documentElement.dataset.background = 'explore'; true");
+  assert.equal(await evaluate("getComputedStyle(document.documentElement).backgroundColor"), "rgb(205, 194, 187)", "Safari bottom area retains the Explore brown background");
+  await evaluate("delete document.documentElement.dataset.background; true");
   await scroll(600);
   assert.equal(await evaluate("[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.inert)"), true);
   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#ffcc00", "hidden navbar restores page color");

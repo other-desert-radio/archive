@@ -17,7 +17,6 @@ export function updateStatusBar(): void {
 				'[data-miniplayer][data-presentation="fullscreen"]',
 			),
 	);
-	document.documentElement.toggleAttribute("data-black-status-bar", black);
 	const color = black ? "#000000" : (meta.dataset["pageColor"] ?? "#000000");
 	if (meta.content !== color) {
 		meta.content = color;
