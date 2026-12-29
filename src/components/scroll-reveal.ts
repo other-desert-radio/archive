@@ -1,3 +1,90 @@
+type HeaderState = {
+	header: HTMLElement;
+	strip: HTMLElement;
+	floating: boolean;
+	height: number;
+};
+
+function updateHeaders(
+	layout: { state: HeaderState; top: number; height: number }[],
+	y: number,
+	revealed: boolean,
+	focused: boolean,
+) {
+	const visible = revealed || focused;
+	let revealedHeight = 0;
+	let totalFloatingHeight = 0;
+	let docking = false;
+	let floating = false;
+	for (const { state, top, height } of layout) {
+		const { header, strip } = state;
+		const threshold = top + height - revealedHeight;
+		const keepFloatingUntilDocked =
+			state.floating && visible && y > top - revealedHeight;
+		const isFloating = y >= threshold || keepFloatingUntilDocked;
+		const isDocking = y < threshold;
+		const isRevealed = isFloating && visible;
+		header.style.setProperty("--reveal-height", `${height}px`);
+		header.style.setProperty(
+			"--reveal-offset",
+			`${isFloating ? totalFloatingHeight : 0}px`,
+		);
+		if (isFloating) {
+			totalFloatingHeight += height;
+		}
+		header.toggleAttribute("data-docking", isDocking);
+		header.toggleAttribute(
+			"data-animated",
+			isFloating && (header.hasAttribute("data-animated") || visible),
+		);
+		header.toggleAttribute("data-floating", isFloating);
+		header.toggleAttribute("data-revealed", isRevealed || focused);
+		strip.inert = isFloating && !visible;
+		if (isRevealed) {
+			revealedHeight += height;
+		}
+		state.floating = isFloating;
+		state.height = height;
+		floating ||= isFloating;
+		docking ||= isDocking;
+	}
+	// Keep every strip on the same trajectory, including while hidden.
+	for (const {
+		state: { header },
+	} of layout) {
+		header.style.setProperty("--reveal-travel", `${totalFloatingHeight}px`);
+	}
+	return { revealedHeight, floating, docking };
+}
+
+function updateFollowers(
+	layout: { element: HTMLElement; top: number; height: number }[],
+	y: number,
+	revealedHeight: number,
+	docking: boolean,
+) {
+	let followerHeight = 0;
+	for (const { element, top, height } of layout) {
+		const follows = element.hasAttribute("data-scroll-reveal-follow");
+		const stuck = follows
+			? revealedHeight > 0 || y > top + 1
+			: y + revealedHeight > top + 1;
+		if (follows) {
+			element.toggleAttribute("data-stuck", stuck);
+			element.toggleAttribute("data-revealed", revealedHeight > 0);
+			element.toggleAttribute("data-docking", docking);
+			element.style.setProperty(
+				"--reveal-follow-offset",
+				`${Math.max(0, revealedHeight - Math.max(0, top - y))}px`,
+			);
+		}
+		if (stuck) {
+			followerHeight += height;
+		}
+	}
+	return followerHeight;
+}
+
 /** Accumulate movement in one direction so trackpad jitter cannot toggle the bar. */
 export function scrollDirectionDistance(
 	distance: number,
@@ -75,78 +162,31 @@ export function setupScrollRevealBehavior(): void {
 							element.hasAttribute("data-scroll-reveal-follow") &&
 							element.contains(document.activeElement),
 					));
-			const visible = revealed || focused;
 			const followerLayout = followers.map((entry) => ({
 				...entry,
 				top: entry.anchor.getBoundingClientRect().top + y,
 				height: entry.element.offsetHeight,
 			}));
-			let stackHeight = 0;
-			let floatingHeight = 0;
-			let docking = false;
-			let floating = false;
-			for (const { state, top, height } of layout) {
-				const { header, strip } = state;
-				const threshold = top + height - stackHeight;
-				const returning = state.floating && visible && y > top - stackHeight;
-				const isFloating = y >= threshold || returning;
-				const isDocking = y < threshold;
-				const isRevealed = isFloating && visible;
-				header.style.setProperty("--reveal-height", `${height}px`);
-				header.style.setProperty(
-					"--reveal-offset",
-					`${isFloating ? floatingHeight : 0}px`,
-				);
-				if (isFloating) {
-					floatingHeight += height;
-				}
-				header.toggleAttribute("data-docking", isDocking);
-				header.toggleAttribute(
-					"data-animated",
-					isFloating && (header.hasAttribute("data-animated") || visible),
-				);
-				header.toggleAttribute("data-floating", isFloating);
-				header.toggleAttribute("data-revealed", isRevealed || focused);
-				strip.inert = isFloating && !visible;
-				if (isRevealed) {
-					stackHeight += height;
-				}
-				state.floating = isFloating;
-				state.height = height;
-				floating ||= isFloating;
-				docking ||= isDocking;
-			}
-			// Keep every strip on the same trajectory, including while hidden.
-			for (const { header } of entries) {
-				header.style.setProperty("--reveal-travel", `${floatingHeight}px`);
-			}
+			const { revealedHeight, floating, docking } = updateHeaders(
+				layout,
+				y,
+				revealed,
+				focused,
+			);
 			if (!floating) {
 				revealed = false;
 			}
-			let followerHeight = 0;
-			for (const { element, top, height } of followerLayout) {
-				const follows = element.hasAttribute("data-scroll-reveal-follow");
-				const stuck = follows
-					? stackHeight > 0 || y > top + 1
-					: y + stackHeight > top + 1;
-				if (follows) {
-					element.toggleAttribute("data-stuck", stuck);
-					element.toggleAttribute("data-revealed", stackHeight > 0);
-					element.toggleAttribute("data-docking", docking);
-					element.style.setProperty(
-						"--reveal-follow-offset",
-						`${Math.max(0, stackHeight - Math.max(0, top - y))}px`,
-					);
-				}
-				if (stuck) {
-					followerHeight += height;
-				}
-			}
+			const followerHeight = updateFollowers(
+				followerLayout,
+				y,
+				revealedHeight,
+				docking,
+			);
 			if (
 				root.style.getPropertyValue("--scroll-reveal-height") !==
-				`${stackHeight}px`
+				`${revealedHeight}px`
 			) {
-				root.style.setProperty("--scroll-reveal-height", `${stackHeight}px`);
+				root.style.setProperty("--scroll-reveal-height", `${revealedHeight}px`);
 				document.dispatchEvent(new Event("scroll-reveal:change"));
 			}
 			root.style.setProperty(
@@ -188,22 +228,19 @@ export function setupScrollRevealBehavior(): void {
 		for (const { element } of followers) {
 			observer.observe(element);
 		}
-		window.addEventListener("scroll", schedule, { passive: true });
-		window.addEventListener("resize", schedule);
-		window.addEventListener("pageshow", schedule);
-		document.addEventListener("focusin", schedule);
-		document.addEventListener("focusout", schedule);
-		document.addEventListener("click", revealFromMobileInput);
+		const controller = new AbortController();
+		const { signal } = controller;
+		window.addEventListener("scroll", schedule, { passive: true, signal });
+		window.addEventListener("resize", schedule, { signal });
+		window.addEventListener("pageshow", schedule, { signal });
+		document.addEventListener("focusin", schedule, { signal });
+		document.addEventListener("focusout", schedule, { signal });
+		document.addEventListener("click", revealFromMobileInput, { signal });
 		schedule();
 		dispose = () => {
 			observer.disconnect();
 			cancelAnimationFrame(frame);
-			window.removeEventListener("scroll", schedule);
-			window.removeEventListener("resize", schedule);
-			window.removeEventListener("pageshow", schedule);
-			document.removeEventListener("focusin", schedule);
-			document.removeEventListener("focusout", schedule);
-			document.removeEventListener("click", revealFromMobileInput);
+			controller.abort();
 			for (const { header, strip } of entries) {
 				for (const name of [
 					"data-floating",
