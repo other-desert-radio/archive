@@ -69,6 +69,7 @@
 	background: white;
 	color: inherit;
 	font: inherit;
+	font-size: max(1rem, var(--font-body));
 	resize: vertical;
 }
 
@@ -127,6 +128,18 @@
 .modal button svg {
 	width: var(--space-lg);
 	height: var(--space-lg);
+}
+
+.header button {
+	-webkit-tap-highlight-color: transparent;
+}
+
+.header button:focus {
+	outline: none;
+}
+
+.header button:focus-visible {
+	outline: var(--border-secondary) solid currentColor;
 }
 
 .playlist-row {
