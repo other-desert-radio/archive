@@ -312,7 +312,7 @@ try {
 		await browser("fill", input, "retained-playlist-query");
 		await browser("click", 'button[data-back]');
 		await browser("wait", likedPlaylist);
-		await browser("back");
+		await browser("forward");
 		await waitForQuery("retained-playlist-query");
 		await browser("click", 'button[aria-label="Clear search"]');
 		await waitForQuery("");

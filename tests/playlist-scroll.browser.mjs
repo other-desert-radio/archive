@@ -111,7 +111,7 @@ try {
  await evaluate("window.scrollTo(0,0); true");
  await browser("click", 'button[data-back]');
  await browser("wait", "[data-category-tabs]");
- await browser("back");
+ await browser("forward");
  await browser("wait", "[data-playlist-header]");
  await evaluate("document.activeElement?.blur(); window.scrollTo(0,600); true");
  await browser("wait", "[data-playlist-header][data-floating]:not([data-revealed])");

@@ -336,7 +336,7 @@ try {
   await browser("wait", 'section[aria-label="Playlist shows"]');
   await browser("click", 'button[data-back]');
   await browser("wait", `a[href="/playlists/?id=${id}"]`);
-  await browser("back");
+  await browser("forward");
   await browser("wait", 'section[aria-label="Playlist shows"]');
   await browser("reload");
   await browser("wait", 'section[aria-label="Playlist shows"]');
