@@ -28,13 +28,11 @@ const title = (() => {
 })();
 ---
 
-<header data-site-header data-playlist-nav={page.name === "playlist_page" ? "" : undefined}>
-  <nav
-    aria-label="Navigation title"
-    style={page.name === "tag_page" || page.name === "special_page"
-      ? { backgroundColor: page.color }
-      : undefined}
-  >
+<header
+  data-site-header
+  data-playlist-nav={page.name === "playlist_page" ? "" : undefined}
+>
+  <nav aria-label="Navigation title">
     <button
       type="button"
       class="leading-box"
@@ -96,35 +94,30 @@ const title = (() => {
 
 <style>
   header {
-    --nav-inline-padding: calc(var(--density-unit) * 3.125);
     position: sticky;
     top: 0;
     z-index: 100;
-    color: white;
+    color: black;
     pointer-events: none;
   }
 
   nav {
     pointer-events: auto;
-    min-height: var(--nav-height);
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin-inline: auto;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs) var(--space-sm);
     overflow-wrap: anywhere;
-    padding-top: env(safe-area-inset-top);
-    padding-left: max(var(--nav-inline-padding), env(safe-area-inset-left));
-    padding-right: max(var(--nav-inline-padding), env(safe-area-inset-right));
+    padding-top: max(var(--space-xs), env(safe-area-inset-top));
+    padding-bottom: var(--space-xs);
+    padding-inline: var(--page-inset-left) var(--page-inset-right);
     align-items: center;
 
     font-size: var(--font-small);
 
-    background: black;
-    color: white;
-  }
-
-  nav > span,
-  .leading-box {
-    padding-block: calc(var(--density-unit) * 1.5625);
+    color: black;
   }
 
   nav > span {
@@ -156,7 +149,9 @@ const title = (() => {
 
   .leading-box {
     border: 0;
-    padding-inline: 0;
+    padding: 0;
+    min-height: 2rem;
+    align-items: center;
     background: transparent;
     cursor: pointer;
     flex: 0 0 auto;
@@ -178,11 +173,6 @@ const title = (() => {
     }
     .leading-box:hover .back-label {
       border-bottom-color: currentColor;
-    }
-  }
-  @media (max-width: 750px) {
-    header {
-      --nav-inline-padding: var(--page-gutter);
     }
   }
   .miniplayer-slot:has([data-miniplayer], iframe) {

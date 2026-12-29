@@ -65,7 +65,7 @@ and floating search styles. The playlist header includes its title, rename/delet
 controls and storage notice; detail navigation scrolls away above it.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
-Category pages omit the black detail navbar and place the archive title inside the
+Category pages omit the detail navbar and place the archive title inside the
 tab strip at the top of the page. The title reveals with the tabs, and search sticks at the viewport top
 without changing width. After the tabs leave the viewport, 8px of upward movement
 reveals them above search; 8px downward hides them. Pointer movement does not reveal the tabs. Mobile overscroll beyond the page edges is ignored. A stationary copy of the page
@@ -96,7 +96,8 @@ while the image loads. `BaseLayout` selects the background on the root element. 
 the same image, and `viewport-fit=cover` allows it to
 extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
-Navigation vertical padding belongs to the return link and title text only.
+Detail navigation uses a transparent background, black text, compact vertical spacing,
+and the same width cap and page insets as the category tab strip.
 
 Player-specific layout and iframe persistence are documented in
 [Miniplayer](miniplayer.md).
