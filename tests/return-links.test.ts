@@ -54,8 +54,10 @@ test("detail pages render fixed category return links without context tracking",
 			assert.ok(link, `${page}: missing return link`);
 			const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
 			assert.ok(navigation);
-			assert.match(navigation, /<span\b[^>]*>OTHER DESERT RADIO<\/span>/);
-			assert.doesNotMatch(navigation, /OTHER DESERT RADIO \//);
+			assert.match(
+				navigation,
+				/<span\b[^>]*>OTHER DESERT RADIO \/ ARCHIVE<\/span>/,
+			);
 			assert.ok(link.includes(`href="${href}"`), `${page}: wrong destination`);
 			assert.equal(
 				link.match(/<b\b[^>]*>([^<]*)<\/b>/)?.[1],

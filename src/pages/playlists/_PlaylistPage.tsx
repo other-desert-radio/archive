@@ -118,7 +118,7 @@ export default function PlaylistPage() {
 
 	return (
 		<div>
-			<div data-scroll-reveal data-playlist-header>
+			<div data-scroll-reveal data-scroll-reveal-mask data-playlist-header>
 				<div data-scroll-reveal-strip>
 					<div className={styles["header-inset"]}>
 						{draftTitle !== undefined ? (

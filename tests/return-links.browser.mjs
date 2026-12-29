@@ -70,7 +70,7 @@ try {
 					assert.ok(Math.abs(layout.left - layout.inset) < 1, "outer inset uses space-md");
 					if (width <= 600) assert.ok(Math.abs(layout.right - (width - layout.left)) < 1, "mobile navbar fills the inset width");
 					assert.ok(layout.left > 0 && layout.right <= width, `${path} at ${width}px: bounded floating navbar`);
-					assert.equal(layout.label, "OTHER DESERT RADIO");
+					assert.equal(layout.label, "OTHER DESERT RADIO / ARCHIVE");
 					assert.equal(layout.overflow, false, `${path} at ${width}px: no overflow`);
 					if (width >= 750) assert.ok(layout.width < width / 2, "navbar fits its contents");
 				}

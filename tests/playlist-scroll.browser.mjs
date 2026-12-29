@@ -100,7 +100,7 @@ try {
  }
  await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
  await browser("click", 'main a[href*="/shows/"]');
- await browser("wait", "nav a.leading-box");
+ await browser("wait", 'a[aria-label="Return to SHOWS"]');
  assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), false);
  assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), false, "detail navigation clears playlist state");
  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "sticky");

@@ -11,19 +11,32 @@ export function setupScrollRevealBehavior(): void {
 	function initialize() {
 		dispose?.();
 		const root = document.documentElement;
-		root.style.removeProperty("--revealed-header-height");
-		root.style.removeProperty("--search-mask-height");
-		const header = document.querySelector<HTMLElement>("[data-scroll-reveal]");
-		const strip = header?.querySelector<HTMLElement>(
-			"[data-scroll-reveal-strip]",
-		);
-		if (!header || !strip) {
+		const entries = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-scroll-reveal]"),
+		).flatMap((header) => {
+			const strip = header.querySelector<HTMLElement>(
+				":scope > [data-scroll-reveal-strip]",
+			);
+			return strip
+				? [{ header, strip, floating: false, height: strip.offsetHeight }]
+				: [];
+		});
+		if (!entries.length) {
 			return;
 		}
+		const followers = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-scroll-reveal-follow]"),
+		).flatMap((element) => {
+			const anchor = element.previousElementSibling;
+			return anchor instanceof HTMLElement &&
+				anchor.matches("[data-scroll-reveal-anchor]")
+				? [{ element, anchor }]
+				: [];
+		});
 		function scrollPosition() {
 			// Ignore mobile rubber-band movement beyond either end of the document.
 			return Math.min(
-				Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+				Math.max(0, root.scrollHeight - window.innerHeight),
 				Math.max(0, window.scrollY),
 			);
 		}
@@ -31,67 +44,90 @@ export function setupScrollRevealBehavior(): void {
 		let distance = 0;
 		let revealed = false;
 		let frame = 0;
-		let threshold = 0;
 		const update = () => {
 			frame = 0;
 			const y = scrollPosition();
 			const delta = y - lastY;
-			if (delta) {
+			const layout = entries.map((entry) => ({
+				state: entry,
+				top: entry.header.getBoundingClientRect().top + y,
+				height: entry.strip.offsetHeight,
+			}));
+			const resized = layout.some(
+				({ state, height }) => state.height !== height,
+			);
+			if (delta && !resized) {
 				distance = scrollDirectionDistance(distance, delta);
 			}
 			lastY = y;
-			const search = document.querySelector<HTMLElement>(
-				"[data-archive-search]",
-			);
-			const anchor = document.querySelector<HTMLElement>(
-				"[data-search-anchor]",
-			);
-			const searchThreshold = anchor
-				? anchor.getBoundingClientRect().top + y
-				: undefined;
-			const focused =
-				strip.contains(document.activeElement) ||
-				(window.matchMedia("(max-width: 600px)").matches &&
-					!!search?.contains(document.activeElement));
-			const returning =
-				y < threshold &&
-				header.hasAttribute("data-floating") &&
-				(revealed || focused);
-			const floating =
-				y >= threshold || (returning && y > threshold - strip.offsetHeight);
-			// Hand the revealed strip back to flow when its natural top reaches the viewport.
-			header.toggleAttribute("data-docking", y < threshold);
-			search?.toggleAttribute(
-				"data-stuck",
-				(floating && (revealed || focused)) ||
-					(searchThreshold !== undefined && y > searchThreshold + 1),
-			);
-			root.style.setProperty(
-				"--search-mask-height",
-				`${search?.hasAttribute("data-stuck") ? search.offsetHeight : 0}px`,
-			);
-			if (!floating || distance >= 8) {
+			if (distance >= 8) {
 				revealed = false;
 			} else if (distance <= -8) {
 				revealed = true;
 			}
-			header.toggleAttribute(
-				"data-animated",
-				floating &&
-					(header.hasAttribute("data-animated") || revealed || focused),
-			);
-			header.toggleAttribute("data-floating", floating);
-			header.toggleAttribute("data-revealed", revealed || focused);
-			strip.inert = floating && !revealed && !focused;
+			const focused =
+				entries.some(({ strip }) => strip.contains(document.activeElement)) ||
+				(window.matchMedia("(max-width: 600px)").matches &&
+					followers.some(({ element }) =>
+						element.contains(document.activeElement),
+					));
+			const visible = revealed || focused;
+			const followerLayout = followers.map((entry) => ({
+				...entry,
+				top: entry.anchor.getBoundingClientRect().top + y,
+				height: entry.element.offsetHeight,
+			}));
+			let stackHeight = 0;
+			let docking = false;
+			let floating = false;
+			for (const { state, top, height } of layout) {
+				const { header, strip } = state;
+				const threshold = top + height - stackHeight;
+				const returning = state.floating && visible && y > top - stackHeight;
+				const isFloating = y >= threshold || returning;
+				const isDocking = y < threshold;
+				const isRevealed = isFloating && visible;
+				header.style.setProperty("--reveal-height", `${height}px`);
+				if (isRevealed || !isFloating) {
+					header.style.setProperty("--reveal-offset", `${stackHeight}px`);
+				}
+				header.toggleAttribute("data-docking", isDocking);
+				header.toggleAttribute(
+					"data-animated",
+					isFloating && (header.hasAttribute("data-animated") || visible),
+				);
+				header.toggleAttribute("data-floating", isFloating);
+				header.toggleAttribute("data-revealed", isRevealed || focused);
+				strip.inert = isFloating && !visible;
+				if (isRevealed) {
+					stackHeight += height;
+				}
+				state.floating = isFloating;
+				state.height = height;
+				floating ||= isFloating;
+				docking ||= isDocking;
+			}
+			if (!floating) {
+				revealed = false;
+			}
+			let followerHeight = 0;
+			for (const { element, top, height } of followerLayout) {
+				const stuck = stackHeight > 0 || y > top + 1;
+				element.toggleAttribute("data-stuck", stuck);
+				element.toggleAttribute("data-revealed", stackHeight > 0);
+				element.toggleAttribute("data-docking", docking);
+				element.style.setProperty(
+					"--reveal-follow-offset",
+					`${Math.max(0, stackHeight - Math.max(0, top - y))}px`,
+				);
+				if (stuck) {
+					followerHeight += height;
+				}
+			}
+			root.style.setProperty("--scroll-reveal-height", `${stackHeight}px`);
 			root.style.setProperty(
-				"--revealed-header-height",
-				floating && (revealed || focused) ? `${strip.offsetHeight}px` : "0px",
-			);
-			search?.style.setProperty(
-				"--search-reveal-offset",
-				floating && (revealed || focused)
-					? `${Math.max(0, strip.offsetHeight - Math.max(0, (searchThreshold ?? threshold) - y))}px`
-					: "0px",
+				"--scroll-reveal-follow-height",
+				`${followerHeight}px`,
 			);
 		};
 		function schedule() {
@@ -99,12 +135,13 @@ export function setupScrollRevealBehavior(): void {
 				frame = requestAnimationFrame(update);
 			}
 		}
-		function revealFromMobileSearch(event: MouseEvent) {
+		function revealFromMobileInput(event: MouseEvent) {
+			const target = event.target;
 			if (
 				window.matchMedia("(max-width: 600px)").matches &&
-				header?.hasAttribute("data-floating") &&
-				event.target instanceof HTMLInputElement &&
-				event.target.closest("[data-archive-search]")
+				entries.some(({ floating }) => floating) &&
+				target instanceof HTMLInputElement &&
+				followers.some(({ element }) => element.contains(target))
 			) {
 				revealed = true;
 				distance = 0;
@@ -112,27 +149,54 @@ export function setupScrollRevealBehavior(): void {
 			}
 		}
 		const observer = new ResizeObserver(() => {
-			header.style.setProperty("--reveal-height", `${strip.offsetHeight}px`);
-			threshold =
-				header.getBoundingClientRect().top +
-				window.scrollY +
-				strip.offsetHeight;
+			// Resizing placeholders can move scrollY through browser scroll anchoring.
+			lastY = scrollPosition();
 			schedule();
 		});
-		observer.observe(strip);
+		for (const { header, strip } of entries) {
+			observer.observe(header);
+			observer.observe(strip);
+		}
+		for (const { element } of followers) {
+			observer.observe(element);
+		}
 		window.addEventListener("scroll", schedule, { passive: true });
+		window.addEventListener("resize", schedule);
 		window.addEventListener("pageshow", schedule);
 		document.addEventListener("focusin", schedule);
 		document.addEventListener("focusout", schedule);
-		document.addEventListener("click", revealFromMobileSearch);
+		document.addEventListener("click", revealFromMobileInput);
+		schedule();
 		dispose = () => {
 			observer.disconnect();
 			cancelAnimationFrame(frame);
 			window.removeEventListener("scroll", schedule);
+			window.removeEventListener("resize", schedule);
 			window.removeEventListener("pageshow", schedule);
 			document.removeEventListener("focusin", schedule);
 			document.removeEventListener("focusout", schedule);
-			document.removeEventListener("click", revealFromMobileSearch);
+			document.removeEventListener("click", revealFromMobileInput);
+			for (const { header, strip } of entries) {
+				for (const name of [
+					"data-floating",
+					"data-revealed",
+					"data-docking",
+					"data-animated",
+				]) {
+					header.removeAttribute(name);
+				}
+				header.style.removeProperty("--reveal-height");
+				header.style.removeProperty("--reveal-offset");
+				strip.inert = false;
+			}
+			for (const { element } of followers) {
+				for (const name of ["data-stuck", "data-revealed", "data-docking"]) {
+					element.removeAttribute(name);
+				}
+				element.style.removeProperty("--reveal-follow-offset");
+			}
+			root.style.removeProperty("--scroll-reveal-height");
+			root.style.removeProperty("--scroll-reveal-follow-height");
 		};
 	}
 	initialize();

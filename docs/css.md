@@ -60,8 +60,21 @@ in place. DJ detail artwork uses a bounded fluid column at 40% of the available
 width, with a single-column layout at 600px and below. Verify these layouts in the browser, including long names and
 tags, at 320px, 332px, 750px, 1440px, and wide desktop widths.
 
-Category tabs and the playlist title/actions share the scroll reveal controller
-and floating search styles. The playlist header includes its title, rename/delete
+The page-level controller in `src/components/scroll-reveal.ts` coordinates all
+`data-scroll-reveal` containers in document order. Each container has a direct
+`data-scroll-reveal-strip` child: the container reserves its measured height,
+while the strip scrolls away and returns as part of a fixed stack on upscroll.
+A sticky follower uses `data-scroll-reveal-follow` immediately after an empty
+`data-scroll-reveal-anchor` element; its offset follows the revealed stack.
+Movement, focus pinning, inert state, resizing and Astro cleanup belong to the
+controller rather than individual components. The existing 8px directional
+threshold and 240ms easing apply to all strips and followers. A component opts
+into the stationary page-background mask with `data-scroll-reveal-mask` on its
+container; movement alone does not create a background mask.
+
+Category tabs and the playlist title/actions use this controller and opt into
+background masking. Search uses the generic follower markers and owns its field
+styling. The playlist header includes its title, rename/delete
 controls and storage notice; detail navigation scrolls away above it.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
@@ -98,7 +111,7 @@ extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
 Detail navigation fits its contents, with equal `--space-md` top and side insets
 that respect safe areas. The bar uses `--space-sm` vertical and `--space-md`
-horizontal padding and displays only OTHER DESERT RADIO beside the return link.
+horizontal padding and displays OTHER DESERT RADIO / ARCHIVE beside the return link.
 At 600px and below, the bar fills the available width inside those insets.
 
 Player-specific layout and iframe persistence are documented in

@@ -123,6 +123,12 @@ and checks query restoration after detail visits, fresh search on category-tab
 navigation, and playlist query restoration. It requires `agent-browser` and does
 not verify physical iOS focus zoom.
 
+For reusable scroll reveal, run `bun tests/scroll-reveal.browser.mjs` (requires
+`agent-browser`; no site build needed). Its isolated fixture checks multiple
+strips, document-order stacking, reserved flow height, a generic sticky follower,
+focus pinning, resize and scroll anchoring, return-to-flow docking, optional
+masking, and cleanup/rebinding across Astro navigation events.
+
 For playlist header reveal and content insets, build first, then run
 `bun tests/playlist-scroll.browser.mjs`. It checks floating search, title/action
 alignment, rename focus, mobile focus, and controller rebinding after navigation.
