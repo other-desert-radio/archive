@@ -10,11 +10,11 @@ type Props = {
 const { page, returning_page } = Astro.props;
 const base = getBasePath();
 const returnLabel = {
-  shows: "Shows",
+  shows: "SHOWS",
   djs: "DJs",
-  saved: "Saved",
-  explore: "Explore",
-  home: "Home",
+  saved: "SAVED",
+  explore: "EXPLORE",
+  home: "HOME",
 }[returning_page];
 const returnHref = (() => {
   switch (returning_page) {
@@ -51,7 +51,10 @@ const title = (() => {
 })();
 ---
 
-<header data-site-header data-playlist-nav={page.name === "playlist_page" ? "" : undefined}>
+<header
+  data-site-header
+  data-playlist-nav={page.name === "playlist_page" ? "" : undefined}
+>
   <nav
     aria-label="Navigation title"
     style={page.name === "tag_page" || page.name === "special_page"
