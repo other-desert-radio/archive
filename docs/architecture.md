@@ -112,14 +112,10 @@ Internal archive links use client routing to preserve playback.
 The site still builds to static HTML; initial visits load a full document.
 Tag and special pages share `layouts/ExploreDetail.astro` and return to Explore.
 Special routes preserve their published show-ID order, omit unavailable shows,
-and derive their DJ row from those shows. Their show and DJ links carry
-`fromSpecial`; navigation resolves known IDs from build-time special metadata. Their show and DJ links carry `fromTag`; shared
-navigation embeds tag IDs and titles during the build and resolves the query
-against that snapshot in the browser on initial load and
-`astro:page-load`, returning to the tag instead of the default listing.
-Missing or invalid IDs retain the default SHOWS or DJs return destination.
-Return-link resolution makes no catalog requests and does not depend on browser
-stores or IndexedDB.
+and derive their DJ row from those shows. Detail return links are static: tag and
+special details return to Explore, shows to Shows, DJs to DJs, and playlists to
+Saved (`/saved`). Show and DJ links carry no return-context query parameters.
+The navbar needs no client JavaScript or catalog metadata to choose a destination.
 
 `BaseLayout` mounts a persisted React miniplayer in `PlayerBar.astro`, separate
 from the navigation header and backed by the audio store.
@@ -182,7 +178,7 @@ search selects the view's default order.
 
 The archive listings use `src/pages/index.astro` for SHOWS and
 `src/pages/djs.astro` for DJs. Both use `CategoryTabs.astro` to select the
-active category. `src/pages/explore.astro` and `src/pages/history.astro`
+active category. `src/pages/explore.astro` and `src/pages/saved.astro`
 provide page shells for the remaining tabs, using the shared layout and their
 respective active category. Visible category tabs prefetch destination HTML
 using Astro's viewport strategy so touch navigation can reuse the HTTP cache

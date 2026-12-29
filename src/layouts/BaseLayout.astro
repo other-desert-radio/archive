@@ -9,7 +9,7 @@ type Props = {
   description?: string | undefined;
   image?: string | undefined;
   page: Page;
-  returning_page: "shows" | "djs" | "home" | "explore" | "history";
+  returning_page: "shows" | "djs" | "home" | "explore" | "saved";
 };
 
 const {
@@ -32,7 +32,7 @@ const shareImage =
   image && page.name !== "tag_page" && page.name !== "special_page"
     ? new URL(image, Astro.site).href
     : undefined;
-const noindex = page.name === "history" || page.name === "playlist_page";
+const noindex = page.name === "saved" || page.name === "playlist_page";
 
 const isExplorePage =
   page.name === "explore" ||
@@ -112,7 +112,7 @@ const isExplorePage =
     <main
       class:list={{
         "full-width":
-          page.name === "history" ||
+          page.name === "saved" ||
           page.name === "tag_page" ||
           page.name === "special_page" ||
           page.name === "dj_page",

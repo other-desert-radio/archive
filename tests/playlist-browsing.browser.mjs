@@ -21,8 +21,8 @@ const server = serve({
   port: 0,
   async fetch(request) {
     const path = new URL(request.url).pathname;
-    if (/^\/(history|playlists)(\/|$)/.test(path) || path.startsWith("/_astro/")) {
-      if (path === "/history") {
+    if (/^\/(saved|playlists)(\/|$)/.test(path) || path.startsWith("/_astro/")) {
+      if (path === "/saved") {
         await new Promise((resolve) => globalThis.setTimeout(resolve, 300));
       }
       const relative = path.slice("/".length);
@@ -239,7 +239,7 @@ try {
   await browser("open", `${server.url}?fail`);
   await browser("wait", 'section[aria-label="Playlists"] [role="alert"]');
   // Check the actual static Astro shell and its client router using the same storage.
-  await browser("open", `${server.url}history`);
+  await browser("open", `${server.url}saved`);
   await browser("wait", `a[href="/playlists/?id=${id}"]`);
   for (const width of [320, 1440]) {
     await browser("set", "viewport", String(width), "900");
@@ -334,7 +334,7 @@ try {
   );
   await browser("forward");
   await browser("wait", 'section[aria-label="Playlist shows"]');
-  await browser("click", 'a[aria-label="Return to history"]');
+  await browser("click", 'a[aria-label="Return to Saved"]');
   await browser("wait", `a[href="/playlists/?id=${id}"]`);
   await browser("back");
   await browser("wait", 'section[aria-label="Playlist shows"]');

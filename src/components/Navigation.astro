@@ -1,30 +1,21 @@
 ---
-import { pathToFileURL } from "node:url";
-import { fetchSpecials } from "../utils/fetch-specials";
-import { fetchTags } from "../utils/fetch-tags";
 import { getBasePath } from "../utils/get-base-path";
 import type { Page } from "../types/page";
 
 type Props = {
   page: Page;
-  returning_page: "shows" | "djs" | "home" | "explore" | "history";
+  returning_page: "shows" | "djs" | "home" | "explore" | "saved";
 };
 
 const { page, returning_page } = Astro.props;
 const base = getBasePath();
-const hasTagReturn = page.name === "show_page" || page.name === "dj_page";
-const returnTags = hasTagReturn
-  ? [
-      ...(
-        await fetchTags(pathToFileURL("public/resources/tags.json"))
-      ).values(),
-    ].map(({ id, title }) => ({ id, title }))
-  : undefined;
-const returnSpecials = hasTagReturn
-  ? (await fetchSpecials(pathToFileURL("public/resources/specials.json"))).map(
-      ({ id, title }) => ({ id, title }),
-    )
-  : undefined;
+const returnLabel = {
+  shows: "Shows",
+  djs: "DJs",
+  saved: "Saved",
+  explore: "Explore",
+  home: "Home",
+}[returning_page];
 const returnHref = (() => {
   switch (returning_page) {
     case "shows": {
@@ -32,8 +23,8 @@ const returnHref = (() => {
     }
     case "djs":
       return `${base}/djs`;
-    case "history":
-      return `${base}/history`;
+    case "saved":
+      return `${base}/saved`;
     case "explore":
       return `${base}/explore`;
     case "home":
@@ -44,7 +35,7 @@ const returnHref = (() => {
 const title = (() => {
   switch (page.name) {
     case "explore":
-    case "history":
+    case "saved":
     case "shows":
     case "djs": {
       return "archive";
@@ -69,62 +60,18 @@ const title = (() => {
   >
     <a
       class="leading-box"
-      title={`Return to ${returning_page}`}
-      aria-label={`Return to ${returning_page}`}
+      title={`Return to ${returnLabel}`}
+      aria-label={`Return to ${returnLabel}`}
       href={returnHref}
-      data-tag-return={hasTagReturn ? "" : undefined}
-      data-return-specials={returnSpecials
-        ? JSON.stringify(returnSpecials)
-        : undefined}
-      data-return-tags={returnTags ? JSON.stringify(returnTags) : undefined}
-      data-return-href={returnHref}
-      data-return-label={returning_page.toUpperCase()}
     >
       <span aria-hidden="true">←</span>
-      <b>{returning_page.toUpperCase()}</b>
+      <b>{returnLabel}</b>
     </a>
 
     <span>OTHER DESERT RADIO / {title.toUpperCase()}</span>
   </nav>
   <slot name="category-tabs" />
 </header>
-
-<script>
-  import type { Tag } from "../patterns";
-  import { getTagReturn } from "../utils/tag-return";
-
-  function updateTagReturn() {
-    const link = document.querySelector<HTMLAnchorElement>("[data-tag-return]");
-    const label = link?.querySelector("b");
-    if (!link || !label) {
-      return;
-    }
-
-    const tags: Pick<Tag, "id" | "title">[] = JSON.parse(
-      link.dataset["returnTags"] ?? "[]",
-    );
-
-    const destination = getTagReturn(
-      location.search,
-      import.meta.env.BASE_URL,
-      tags,
-      JSON.parse(link.dataset["returnSpecials"] ?? "[]"),
-    );
-    const href = destination?.href ?? link.dataset["returnHref"];
-    const text = destination?.label ?? link.dataset["returnLabel"];
-    if (!href || !text) {
-      return;
-    }
-
-    link.href = href;
-    label.textContent = text;
-    link.title = `Return to ${text}`;
-    link.setAttribute("aria-label", `Return to ${text}`);
-  }
-
-  updateTagReturn();
-  document.addEventListener("astro:page-load", updateTagReturn);
-</script>
 
 <style>
   header {

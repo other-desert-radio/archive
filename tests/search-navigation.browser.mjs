@@ -145,9 +145,9 @@ async function historyChecks() {
 }
 async function sortRestorationChecks() {
 	for (const [label, select, links, returnLink, defaultSort] of [
-		["Browse shows", 'select[aria-label="Sort shows"]', 'main article a[href*="/shows/"]', 'a[data-tag-return]', "newest"],
-		["Browse DJs", 'select[aria-label="Sort DJs"]', 'main h2 a[href*="/djs/"]', 'a[data-tag-return]', "most"],
-		["Explore archive", 'select[aria-label="Sort Explore"]', '[data-explore-tags] a', 'a[aria-label="Return to explore"]', "most"],
+		["Browse shows", 'select[aria-label="Sort shows"]', 'main article a[href*="/shows/"]', 'nav a.leading-box', "newest"],
+		["Browse DJs", 'select[aria-label="Sort DJs"]', 'main h2 a[href*="/djs/"]', 'nav a.leading-box', "most"],
+		["Explore archive", 'select[aria-label="Sort Explore"]', '[data-explore-tags] a', 'a[aria-label="Return to Explore"]', "most"],
 	]) {
 		await category(label);
 		await browser("wait", "--fn", `!document.querySelector('${select}').disabled`);
@@ -220,8 +220,8 @@ async function sortChecks(shows) {
 	assert.deepEqual(await ids(), shows.filter(show => /a/i.test(show.title)).slice(0, 20).map(show => show.id));
 	const relevanceIds = await ids();
 	await browser("click", `main article a[href="/shows/${relevanceIds[0]}"]`);
-	await browser("wait", 'a[data-tag-return]');
-	await browser("click", 'a[data-tag-return]');
+	await browser("wait", 'nav a.leading-box');
+	await browser("click", 'nav a.leading-box');
 	await waitForQuery("a");
 	await browser("wait", "--fn", `document.querySelector('${select}')?.value === 'relevance' && !document.querySelector('${select}').disabled`);
 	assert.deepEqual(await ids(), relevanceIds);
@@ -237,7 +237,7 @@ async function sortChecks(shows) {
 	const destination = await browser("eval", `document.querySelectorAll('${links}')[25].getAttribute('href')`);
 	const scroll = Number(await browser("eval", "scrollY"));
 	await browser("click", `main article a[href="${destination}"]`);
-	await browser("wait", 'a[data-tag-return]');
+	await browser("wait", 'nav a.leading-box');
 	await browser("back");
 	await waitForQuery("a");
 	await browser("wait", "--fn", `document.querySelectorAll('${links}').length >= ${before.length} && Math.abs(scrollY - ${scroll}) < 2`);
@@ -271,8 +271,8 @@ try {
 		await browser("eval", "window.searchNavigationDocument = true");
 		await detailAndBack('main article a[href*="/shows/"]', shows[0].title);
 		await browser("click", 'main article a[href*="/shows/"]');
-		await browser("wait", 'a[data-tag-return]');
-		await browser("click", 'a[data-tag-return]');
+		await browser("wait", 'nav a.leading-box');
+		await browser("click", 'nav a.leading-box');
 		await waitForQuery(shows[0].title);
 		assert.equal(await browser("get", "value", 'select[aria-label="Sort shows"]'), "relevance");
 		await category("Browse DJs");
@@ -303,14 +303,14 @@ try {
 		await waitForQuery("");
 		await category("Explore archive");
 		await waitForQuery("");
-		await browser("click", 'a[aria-label="View listening history"]');
+		await browser("click", 'a[aria-label="View saved shows"]');
 		const likedPlaylist = 'a[aria-label="View playlist Liked Shows"]';
 		await browser("wait", likedPlaylist);
 		await browser("eval", `document.querySelector(${JSON.stringify(likedPlaylist)}).focus()`);
 		await browser("press", "Enter");
 		await browser("wait", input);
 		await browser("fill", input, "retained-playlist-query");
-		await browser("click", 'a[aria-label="Return to history"]');
+		await browser("click", 'a[aria-label="Return to Saved"]');
 		await browser("wait", likedPlaylist);
 		await browser("back");
 		await waitForQuery("retained-playlist-query");

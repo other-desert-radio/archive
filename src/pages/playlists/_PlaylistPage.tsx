@@ -113,7 +113,7 @@ export default function PlaylistPage() {
 		}
 		deleteModal.current?.close();
 		const { navigate } = await import("astro:transitions/client");
-		await navigate(`${getBasePath()}/history`);
+		await navigate(`${getBasePath()}/saved`);
 	}
 
 	return (

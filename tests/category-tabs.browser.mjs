@@ -40,10 +40,10 @@ async function state() {
  })()`);
 }
 try {
- for (const path of ["", "djs", "explore", "history"]) {
+ for (const path of ["", "djs", "explore", "saved"]) {
   await browser("open", new URL(path, server.url).href);
   await browser("wait", "[data-category-tabs]");
-  if (path !== "history") {
+  if (path !== "saved") {
    await browser("wait", "--fn", "!!document.querySelector('[data-archive-search]') && !document.querySelector('main astro-island[ssr]')");
   }
   for (const width of [320, 332, 750, 1440, 1920]) {
@@ -74,7 +74,7 @@ try {
    assert.equal(up.revealed, true);
    assert.equal(up.inert, false);
    assert.equal(up.pageHeight, height, "reveal preserves document geometry");
-   if (path !== "history") {
+   if (path !== "saved") {
     assert.ok(Math.abs(up.searchTop - up.tabsBottom) < 2, JSON.stringify(up));
     assert.equal(up.searchWidth, initial.searchWidth);
     assert.equal(await evaluate("getComputedStyle(document.querySelector('main input')).backgroundColor"), "rgb(255, 255, 255)");
@@ -82,7 +82,7 @@ try {
    assert.notEqual(await evaluate("getComputedStyle(document.querySelector('main'), '::before').clipPath"), "inset(0px 0px 100%)");
    await scroll(600);
    assert.equal((await state()).revealed, false);
-   if (path !== "history") {
+   if (path !== "saved") {
     async function approach(pointerType, distance) {
      await evaluate(`(() => {
       const search = document.querySelector('[data-archive-search]');

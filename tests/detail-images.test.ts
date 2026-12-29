@@ -87,19 +87,16 @@ test("built show and DJ detail pages render large artwork with alt text and page
 		assert.match(html, /data-background="explore"/);
 		assert.match(html, /data-kind="special"/);
 		assert.match(html, />special<\/span>/);
-		assert.match(html, /aria-label="Return to explore"/);
+		assert.match(html, /aria-label="Return to Explore"/);
 		const related = special.showIds.filter((id) =>
 			shows.some((show) => show.id === id),
 		);
-		const links = [
-			...html.matchAll(/href="[^"?]*\/shows\/(\d+)\?fromSpecial=(\d+)"/g),
-		];
+		const links = [...html.matchAll(/href="[^"?]*\/shows\/(\d+)"/g)];
 		assert.deepEqual(
 			links.map((match) => Number(match[1])),
 			related,
 		);
-		assert.ok(links.every((match) => Number(match[2]) === special.id));
-		assert.doesNotMatch(html, /fromTag=/);
+		assert.doesNotMatch(html, /fromTag=|fromSpecial=/);
 	}
 	const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 	const tag = tags.values().next().value;

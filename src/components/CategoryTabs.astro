@@ -2,7 +2,7 @@
 import { getBasePath } from "../utils/get-base-path";
 const base = `${getBasePath()}/`;
 type Props = {
-  active: "explore" | "shows" | "djs" | "history";
+  active: "explore" | "shows" | "djs" | "saved";
 };
 
 const { active } = Astro.props;
@@ -43,9 +43,9 @@ const { active } = Astro.props;
           >
           <a
             data-astro-prefetch="viewport"
-            aria-label="View listening history"
-            href={`${base}history`}
-            aria-current={active === "history" ? "page" : undefined}>SAVED</a
+            aria-label="View saved shows"
+            href={`${base}saved`}
+            aria-current={active === "saved" ? "page" : undefined}>SAVED</a
           >
         </div>
       </nav>

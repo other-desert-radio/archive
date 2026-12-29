@@ -22,7 +22,7 @@ const bundle = await build({
 assert.ok(bundle.success, bundle.logs.join("\n"));
 const markup = ["playback", "details"].map(mode =>
   `<div id="${mode}">${renderToString(createElement(SquareShowCard, {
-    mode, show, ...(mode === "details" ? { fromTag: 7, tags: [{id: 1, title: "Ambient", color: "#ff0000"}] } : {}),
+    mode, show, ...(mode === "details" ? { tags: [{id: 1, title: "Ambient", color: "#ff0000"}] } : {}),
   }))}</div>`,
 ).join("");
 const server = serve({
@@ -98,10 +98,10 @@ try {
   })()`);
   await browser("click", "#details a");
   assert.equal(new URL(await browser("get", "url")).pathname, `/shows/${show.id}`);
-  assert.equal(new URL(await browser("get", "url")).search, "?fromTag=7");
+  assert.equal(new URL(await browser("get", "url")).search, "");
   for (const [page, suffix] of [
     [`djs/${realShow.djs[0].id}`, ""],
-    [`tags/${realShow.tagIds[0]}`, `?fromTag=${realShow.tagIds[0]}`],
+    [`tags/${realShow.tagIds[0]}`, ""],
   ]) {
     await browser("open", new URL(`/${page}`, server.url).href);
     const href = `/shows/${realShow.id}${suffix}`;

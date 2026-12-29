@@ -5,11 +5,11 @@ import HistoryPane from "../components/history/HistoryPane";
 ---
 
 <BaseLayout
-  title="History | Other Desert Radio"
+  title="Saved | Other Desert Radio"
   description="Your local playback history of shows on the Other Desert Radio archive."
-  page={{ name: "history" }}
+  page={{ name: "saved" }}
   returning_page="home"
 >
-  <CategoryTabs slot="category-tabs" active="history" />
+  <CategoryTabs slot="category-tabs" active="saved" />
   <HistoryPane client:load />
 </BaseLayout>

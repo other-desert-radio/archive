@@ -18,8 +18,6 @@ type Props = (
 const entry = Astro.props;
 const { kind, item, shows, djs } = entry;
 const color = entry.kind === "tag" ? entry.item.color : "#000000";
-const fromTag = kind === "tag" ? item.id : undefined;
-const fromSpecial = kind === "special" ? item.id : undefined;
 const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 ---
 
@@ -42,11 +40,7 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
           gap="calc(var(--space-lg) * 2)"
         >
           {djs.map((dj) => (
-            <DJExploreCard
-              dj={dj}
-              fromTag={fromTag}
-              fromSpecial={fromSpecial}
-            />
+            <DJExploreCard dj={dj} />
           ))}
         </HorizontalScroll>
       </>
@@ -68,8 +62,6 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
               image_large: show.image_large,
               tags: hydrateTags(show, tags),
             }))}
-            fromTag={fromTag}
-            fromSpecial={fromSpecial}
             client:load
           />
         </div>

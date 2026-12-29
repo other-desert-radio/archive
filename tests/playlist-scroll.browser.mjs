@@ -21,7 +21,7 @@ async function browser(...args) {
 async function evaluate(code) { return JSON.parse(await browser("eval", code)); }
 const input = "main input[type=search]";
 try {
- await browser("open", new URL("history", server.url).href);
+ await browser("open", new URL("saved", server.url).href);
  await browser("wait", 'a[aria-label="View playlist Liked Shows"]');
  const ids = (await file("public/resources/shows.json").json()).data.slice(0, 30).map(show => show.id);
  await evaluate(`(async () => {
@@ -100,7 +100,7 @@ try {
  }
  await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
  await browser("click", 'main a[href*="/shows/"]');
- await browser("wait", "[data-tag-return]");
+ await browser("wait", "nav a.leading-box");
  assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), false);
  assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), false, "detail navigation clears playlist state");
  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "sticky");
@@ -109,7 +109,7 @@ try {
  await browser("wait", "[data-playlist-header]");
  assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true);
  await evaluate("window.scrollTo(0,0); true");
- await browser("click", 'a[aria-label="Return to history"]');
+ await browser("click", 'a[aria-label="Return to Saved"]');
  await browser("wait", "[data-category-tabs]");
  await browser("back");
  await browser("wait", "[data-playlist-header]");
