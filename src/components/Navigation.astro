@@ -110,8 +110,15 @@ const returnLink =
   }
 
   @media (max-width: 600px) {
+    .navigation-strip {
+      padding: 0;
+    }
+
     nav {
       width: 100%;
+      padding-top: env(safe-area-inset-top);
+      padding-left: max(var(--space-md), env(safe-area-inset-left));
+      padding-right: max(var(--space-md), env(safe-area-inset-right));
     }
   }
 

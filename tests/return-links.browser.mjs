@@ -67,9 +67,14 @@ try {
 							overflow:document.documentElement.scrollWidth > innerWidth};
 					})()`));
 					assert.ok(Math.abs(layout.top - layout.left) < 1, `${path} at ${width}px: equal top/left inset`);
-					assert.ok(Math.abs(layout.left - layout.inset) < 1, "outer inset uses space-md");
-					if (width <= 600) assert.ok(Math.abs(layout.right - (width - layout.left)) < 1, "mobile navbar fills the inset width");
-					assert.ok(layout.left > 0 && layout.right <= width, `${path} at ${width}px: bounded floating navbar`);
+					if (width <= 600) {
+						assert.equal(layout.top, 0, "mobile navbar has no top inset");
+						assert.equal(layout.left, 0, "mobile navbar has no side inset");
+						assert.ok(Math.abs(layout.right - width) < 1, "mobile navbar fills the viewport");
+					} else {
+						assert.ok(Math.abs(layout.left - layout.inset) < 1, "outer inset uses space-md");
+						assert.ok(layout.left > 0 && layout.right <= width, `${path} at ${width}px: bounded floating navbar`);
+					}
 					assert.equal(layout.label, "OTHER DESERT RADIO / ARCHIVE");
 					assert.equal(layout.overflow, false, `${path} at ${width}px: no overflow`);
 					if (width >= 750) assert.ok(layout.width < width / 2, "navbar fits its contents");

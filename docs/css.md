@@ -118,7 +118,8 @@ Use neither fixed background attachment nor a negative-z-index pseudo-element.
 Detail navigation fits its contents, with equal `--space-md` top and side insets
 that respect safe areas. The bar uses zero vertical padding via `--nav-padding-block`, a density-scaled
 `--nav-height` minimum height, and `--space-md` horizontal padding and displays OTHER DESERT RADIO / ARCHIVE beside the return link.
-At 600px and below, the bar fills the available width inside those insets.
+At 600px and below, the bar spans the viewport with no outer insets;
+safe-area padding moves inside the bar.
 
 Player-specific layout and iframe persistence are documented in
 [Miniplayer](miniplayer.md).
