@@ -26,8 +26,10 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
   returning_page="explore"
   title={`${item.title} | Other Desert Radio`}
 >
-  <div class="explore-header">
-    <LargeExploreHeader {...entry} />
+  <div data-explore-header data-scroll-reveal data-scroll-reveal-mask>
+    <div data-scroll-reveal-strip>
+      <LargeExploreHeader {...entry} />
+    </div>
   </div>
 
   {
@@ -70,7 +72,7 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 </BaseLayout>
 
 <style>
-  .explore-header {
+  [data-explore-header] > [data-scroll-reveal-strip] {
     padding-block: var(--space-md);
   }
 
@@ -87,6 +89,10 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 
   .dj-row {
     min-height: var(--space-lg);
+  }
+
+  :global([data-explore-header][data-revealed]) ~ .dj-row {
+    background-color: transparent;
   }
 
   .shows-grid {

@@ -92,9 +92,11 @@ document order, with search below their combined height; neither remains pinned
 while scrolling downward. DJ detail names use the same reveal markers below the
 navbar, with the sticky tag row following their combined height. The DJ tag row
 uses a transparent background over the extended page-background mask while the
-name is revealed, and a white background when pinned on its own. Explore detail tag and special blocks remain ordinary page content: they keep their
-large size and scroll away. Their wrapper preserves `--space-md` spacing above
-and below the block. Detail reveal movement uses 400ms with the same easing as
+name is revealed, and a white background when pinned on its own. Explore detail tag and special blocks keep their large size: they scroll away
+on downscroll and reveal beneath the navbar on upscroll. Their strip preserves
+`--space-md` spacing above and below the block, with a transparent DJ row over the
+extended background mask. Compact resizing and permanently pinned tag modes are
+not part of this behavior. Detail reveal movement uses 400ms with the same easing as
 category tabs, which retain 240ms.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
