@@ -138,8 +138,8 @@
 	outline: none;
 }
 
-.header button:focus-visible {
-	outline: var(--border-secondary) solid currentColor;
+.header :focus-visible svg {
+	stroke-width: 2.5;
 }
 
 .playlist-row {
