@@ -174,7 +174,7 @@ body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 				100% -
 				var(--scroll-reveal-height, 0px) -
 				var(--scroll-reveal-follow-height, 0px) -
-				var(--space-sm) -
+				var(--space-xs) -
 				env(safe-area-inset-top, 0px)
 			)
 	);

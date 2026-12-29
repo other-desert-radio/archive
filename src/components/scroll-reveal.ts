@@ -25,7 +25,9 @@ export function setupScrollRevealBehavior(): void {
 			return;
 		}
 		const followers = Array.from(
-			document.querySelectorAll<HTMLElement>("[data-scroll-reveal-follow]"),
+			document.querySelectorAll<HTMLElement>(
+				"[data-scroll-reveal-follow], [data-scroll-reveal-mask-follow]",
+			),
 		).flatMap((element) => {
 			const anchor = element.previousElementSibling;
 			return anchor instanceof HTMLElement &&
@@ -68,8 +70,10 @@ export function setupScrollRevealBehavior(): void {
 			const focused =
 				entries.some(({ strip }) => strip.contains(document.activeElement)) ||
 				(window.matchMedia("(max-width: 600px)").matches &&
-					followers.some(({ element }) =>
-						element.contains(document.activeElement),
+					followers.some(
+						({ element }) =>
+							element.hasAttribute("data-scroll-reveal-follow") &&
+							element.contains(document.activeElement),
 					));
 			const visible = revealed || focused;
 			const followerLayout = followers.map((entry) => ({
@@ -121,14 +125,19 @@ export function setupScrollRevealBehavior(): void {
 			}
 			let followerHeight = 0;
 			for (const { element, top, height } of followerLayout) {
-				const stuck = stackHeight > 0 || y > top + 1;
-				element.toggleAttribute("data-stuck", stuck);
-				element.toggleAttribute("data-revealed", stackHeight > 0);
-				element.toggleAttribute("data-docking", docking);
-				element.style.setProperty(
-					"--reveal-follow-offset",
-					`${Math.max(0, stackHeight - Math.max(0, top - y))}px`,
-				);
+				const follows = element.hasAttribute("data-scroll-reveal-follow");
+				const stuck = follows
+					? stackHeight > 0 || y > top + 1
+					: y + stackHeight > top + 1;
+				if (follows) {
+					element.toggleAttribute("data-stuck", stuck);
+					element.toggleAttribute("data-revealed", stackHeight > 0);
+					element.toggleAttribute("data-docking", docking);
+					element.style.setProperty(
+						"--reveal-follow-offset",
+						`${Math.max(0, stackHeight - Math.max(0, top - y))}px`,
+					);
+				}
 				if (stuck) {
 					followerHeight += height;
 				}
@@ -156,7 +165,11 @@ export function setupScrollRevealBehavior(): void {
 				window.matchMedia("(max-width: 600px)").matches &&
 				entries.some(({ floating }) => floating) &&
 				target instanceof HTMLInputElement &&
-				followers.some(({ element }) => element.contains(target))
+				followers.some(
+					({ element }) =>
+						element.hasAttribute("data-scroll-reveal-follow") &&
+						element.contains(target),
+				)
 			) {
 				revealed = true;
 				distance = 0;

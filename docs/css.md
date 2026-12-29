@@ -71,6 +71,9 @@ keep their immediate handoff. Sticky card rows share the search follower layer
 above the background mask and below revealed titles.
 A sticky follower uses `data-scroll-reveal-follow` immediately after an empty
 `data-scroll-reveal-anchor` element; its offset follows the revealed stack.
+A row that already owns its sticky positioning uses `data-scroll-reveal-mask-follow`
+instead to extend the background mask through its height when pinned, without
+changing its movement. It uses the same preceding anchor.
 Movement, focus pinning, inert state, resizing and Astro cleanup belong to the
 controller rather than individual components. The page publishes the visible
 stack height as `--scroll-reveal-height` and emits `scroll-reveal:change` when it
@@ -88,8 +91,8 @@ every detail page. On playlist details the navbar and title/actions reveal in
 document order, with search below their combined height; neither remains pinned
 while scrolling downward. DJ detail names use the same reveal markers below the
 navbar, with the sticky tag row following their combined height. The DJ tag row
-uses a transparent background while the name is revealed and a white background
-when pinned on its own.
+uses a transparent background over the extended page-background mask while the
+name is revealed, and a white background when pinned on its own.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
 Category pages omit the black detail navbar and place the archive title inside the

@@ -130,11 +130,14 @@ try {
 									revealed:slot.hasAttribute('data-revealed'), top:rect.top, bottom:rect.bottom,
 									navbarBottom:document.querySelector('[data-detail-nav]').firstElementChild.getBoundingClientRect().bottom,
 									tagOffset:parseFloat(document.querySelector('.dj-tags').style.getPropertyValue('--scroll-sticky-top')),
-									tagBackground:getComputedStyle(document.querySelector('.dj-tags')).backgroundColor};
+									tagBackground:getComputedStyle(document.querySelector('.dj-tags')).backgroundColor,
+									tagHeight:document.querySelector('.dj-tags').offsetHeight,
+									maskFollowHeight:parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-follow-height'))};
 							})()`));
 							assert.equal(title.text, dj.title);
 							assert.equal(title.revealed, true);
 							assert.equal(title.tagBackground, "rgba(0, 0, 0, 0)", "DJ tags are transparent beside the revealed name");
+							assert.ok(title.maskFollowHeight >= title.tagHeight, "page background mask extends through the transparent tag row");
 							assert.equal(title.height, hidden.titleHeight, "DJ name reserves its flow height");
 							assert.ok(Math.abs(title.top-title.navbarBottom) < 1, "DJ name reveals below navbar");
 							assert.ok(Math.abs(title.tagOffset-title.bottom) < 1, "DJ tags follow the navbar and name");
