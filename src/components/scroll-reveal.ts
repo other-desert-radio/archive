@@ -127,7 +127,6 @@ export function setupScrollRevealBehavior(): void {
 				header.toggleAttribute("data-docking", isDocking);
 				header.toggleAttribute(
 					"data-animated",
-					"data-expanded",
 					isFloating && (header.hasAttribute("data-animated") || visible),
 				);
 				header.toggleAttribute("data-revealed", isRevealed || focused);

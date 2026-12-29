@@ -85,11 +85,11 @@ const { item, kind } = entry;
   @media (prefers-reduced-motion: no-preference) {
     .large-explore-header {
       min-width: 0;
-      transition: min-width 240ms cubic-bezier(0.22, 1, 0.36, 1), padding 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: min-width var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1), padding var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     h1 {
-      transition: font-size 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: font-size var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 </style>

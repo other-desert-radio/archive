@@ -150,6 +150,10 @@ button {
 	}
 }
 
+body:has([data-detail-nav]) {
+	--scroll-reveal-duration: 400ms;
+}
+
 /* Keep one stationary canvas behind the upward navigation reveal. */
 body:has([data-scroll-reveal-mask]) main::before {
 	content: "";
@@ -162,12 +166,13 @@ body:has([data-scroll-reveal-mask]) main::before {
 		var(--site-background-color) var(--site-background-image) center / cover
 		no-repeat;
 	clip-path: inset(0 0 100%);
-	transition: clip-path 240ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: clip-path var(--scroll-reveal-duration, 240ms)
+		cubic-bezier(0.22, 1, 0.36, 1);
 }
+body:has([data-scroll-reveal-mask][data-docking]) main::before,
 html[data-scroll-reveal-tracking]
 	body:has([data-scroll-reveal-mask])
-	main::before,
-body:has([data-scroll-reveal-mask][data-docking]) main::before {
+	main::before {
 	transition: none;
 }
 body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
@@ -215,8 +220,9 @@ body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 [data-scroll-reveal][data-floating][data-animated]
 	> [data-scroll-reveal-strip] {
 	transition:
-		transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-		visibility 0s 240ms;
+		transform var(--scroll-reveal-duration, 240ms)
+		cubic-bezier(0.22, 1, 0.36, 1),
+		visibility 0s var(--scroll-reveal-duration, 240ms);
 }
 
 [data-scroll-reveal][data-floating][data-revealed]
@@ -238,6 +244,14 @@ body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 	}
 }
 
+@media (prefers-reduced-motion: no-preference) {
+	[data-scroll-reveal-sticky][data-floating]:not([data-docking])
+		> [data-scroll-reveal-strip] {
+		transition: top var(--scroll-reveal-duration, 240ms)
+			cubic-bezier(0.22, 1, 0.36, 1);
+	}
+}
+
 [data-scroll-reveal-anchor] {
 	display: block;
 	height: 0;
@@ -249,7 +263,8 @@ body:has([data-scroll-reveal]) [data-scroll-reveal-follow] {
 	top: env(safe-area-inset-top, 0px);
 	z-index: 50;
 	transform: translateY(var(--reveal-follow-offset, 0px));
-	transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform var(--scroll-reveal-duration, 240ms)
+		cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-scroll-reveal-tracking] [data-scroll-reveal-follow],
