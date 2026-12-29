@@ -59,7 +59,21 @@ try {
   assert.equal(await evaluate("[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.inert)"), true);
   await scroll(596);
   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 0, "jitter does not reveal");
-  await scroll(588);
+  const frames = await evaluate(`(async () => {
+   window.scrollTo(0, 588);
+   const frames = []; const start = performance.now();
+   while (performance.now() - start < 350) {
+    await new Promise(requestAnimationFrame);
+    if (!document.querySelector('#second').hasAttribute('data-revealed')) continue;
+    const first = document.querySelector('#first > div').getBoundingClientRect();
+    const second = document.querySelector('#second > div').getBoundingClientRect();
+    frames.push({gap:second.top-first.bottom, top:first.top});
+   }
+   return frames;
+  })()`);
+  assert.ok(frames.length > 2);
+  assert.ok(frames.some(frame => frame.top < -1), "reveal interpolates before settling");
+  assert.ok(frames.every(frame => Math.abs(frame.gap) < 1), "strips stay together throughout the animation");
   await settled();
   const floating = await geometry();
   assert.equal(floating.firstTop, 0);

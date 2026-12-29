@@ -78,6 +78,7 @@ export function setupScrollRevealBehavior(): void {
 				height: entry.element.offsetHeight,
 			}));
 			let stackHeight = 0;
+			let floatingHeight = 0;
 			let docking = false;
 			let floating = false;
 			for (const { state, top, height } of layout) {
@@ -88,8 +89,12 @@ export function setupScrollRevealBehavior(): void {
 				const isDocking = y < threshold;
 				const isRevealed = isFloating && visible;
 				header.style.setProperty("--reveal-height", `${height}px`);
-				if (isRevealed || !isFloating) {
-					header.style.setProperty("--reveal-offset", `${stackHeight}px`);
+				header.style.setProperty(
+					"--reveal-offset",
+					`${isFloating ? floatingHeight : 0}px`,
+				);
+				if (isFloating) {
+					floatingHeight += height;
 				}
 				header.toggleAttribute("data-docking", isDocking);
 				header.toggleAttribute(
@@ -106,6 +111,10 @@ export function setupScrollRevealBehavior(): void {
 				state.height = height;
 				floating ||= isFloating;
 				docking ||= isDocking;
+			}
+			// Keep every strip on the same trajectory, including while hidden.
+			for (const { header } of entries) {
+				header.style.setProperty("--reveal-travel", `${floatingHeight}px`);
 			}
 			if (!floating) {
 				revealed = false;
@@ -193,6 +202,7 @@ export function setupScrollRevealBehavior(): void {
 				}
 				header.style.removeProperty("--reveal-height");
 				header.style.removeProperty("--reveal-offset");
+				header.style.removeProperty("--reveal-travel");
 				strip.inert = false;
 			}
 			for (const { element } of followers) {

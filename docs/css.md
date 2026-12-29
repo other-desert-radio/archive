@@ -64,6 +64,10 @@ The page-level controller in `src/components/scroll-reveal.ts` coordinates all
 `data-scroll-reveal` containers in document order. Each container has a direct
 `data-scroll-reveal-strip` child: the container reserves its measured height,
 while the strip scrolls away and returns as part of a fixed stack on upscroll.
+Floating strips retain their offsets while hidden and share one travel distance,
+so the stack moves together with the same easing as a single category strip.
+Sticky card-row offsets animate with that easing too; docking and reduced motion
+keep their immediate handoff.
 A sticky follower uses `data-scroll-reveal-follow` immediately after an empty
 `data-scroll-reveal-anchor` element; its offset follows the revealed stack.
 Movement, focus pinning, inert state, resizing and Astro cleanup belong to the

@@ -71,6 +71,14 @@ const { label, class: className, gap = "var(--space-xs)", ...rest } = Astro.prop
     background-color: white;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    :global(body:not(:has([data-scroll-reveal][data-docking]))) .horizontal-scroll {
+      transition:
+        background-color 200ms ease,
+        top 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .horizontal-scroll {
       transition: none;

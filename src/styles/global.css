@@ -205,7 +205,7 @@ body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 [data-scroll-reveal][data-floating] > [data-scroll-reveal-strip] {
 	position: fixed;
 	inset: var(--reveal-offset, 0px) 0 auto;
-	transform: translateY(calc(-100% - var(--reveal-offset, 0px)));
+	transform: translateY(calc(-1 * var(--reveal-travel, var(--reveal-height))));
 	visibility: hidden;
 }
 
