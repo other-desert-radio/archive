@@ -164,6 +164,9 @@
 	background: transparent;
 }
 
+:global(body:has([data-scroll-reveal]))
+	.search[data-search-category="explore"]
+	:is(input, select),
 :global(body:has([data-scroll-reveal])) .search[data-stuck] :is(input, select),
 :global(body:has([data-scroll-reveal])) .search select:focus,
 :global(body:has([data-scroll-reveal])) .field:focus-within input,

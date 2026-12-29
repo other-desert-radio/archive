@@ -132,39 +132,43 @@ export function setupScrollRevealBehavior(): void {
 		let lastY = scrollPosition();
 		let distance = 0;
 		let revealed = false;
+		let searchCollapsed = false;
 		let frame = 0;
 		const update = () => {
 			frame = 0;
 			const y = scrollPosition();
+			const topOffset = Number.parseFloat(
+				getComputedStyle(document.body).paddingTop,
+			);
 			const delta = y - lastY;
 			const layout = entries.map((entry) => ({
 				state: entry,
-				top: entry.header.getBoundingClientRect().top + y,
+				top:
+					entry.header.getBoundingClientRect().top + window.scrollY - topOffset,
 				height: entry.strip.offsetHeight,
 			}));
 			const resized = layout.some(
 				({ state, height }) => state.height !== height,
 			);
-			if (delta && !resized) {
+			if (delta && !resized && !searchCollapsed) {
 				distance = scrollDirectionDistance(distance, delta);
 			}
 			lastY = y;
-			if (distance >= 8) {
+			if (searchCollapsed || distance >= 8) {
 				revealed = false;
 			} else if (distance <= -8) {
 				revealed = true;
 			}
 			const focused =
 				entries.some(({ strip }) => strip.contains(document.activeElement)) ||
-				(window.matchMedia("(max-width: 600px)").matches &&
-					followers.some(
-						({ element }) =>
-							element.hasAttribute("data-scroll-reveal-follow") &&
-							element.contains(document.activeElement),
+				(window.matchMedia("(any-pointer: coarse)").matches &&
+					followers.some(({ element }) =>
+						element.contains(document.activeElement),
 					));
 			const followerLayout = followers.map((entry) => ({
 				...entry,
-				top: entry.anchor.getBoundingClientRect().top + y,
+				top:
+					entry.anchor.getBoundingClientRect().top + window.scrollY - topOffset,
 				height: entry.element.offsetHeight,
 			}));
 			const { revealedHeight, floating, docking } = updateHeaders(
@@ -202,7 +206,7 @@ export function setupScrollRevealBehavior(): void {
 		function revealFromMobileInput(event: MouseEvent) {
 			const target = event.target;
 			if (
-				window.matchMedia("(max-width: 600px)").matches &&
+				window.matchMedia("(any-pointer: coarse)").matches &&
 				entries.some(({ floating }) => floating) &&
 				target instanceof HTMLInputElement &&
 				followers.some(
@@ -211,6 +215,7 @@ export function setupScrollRevealBehavior(): void {
 						element.contains(target),
 				)
 			) {
+				searchCollapsed = false;
 				revealed = true;
 				distance = 0;
 				schedule();
@@ -233,6 +238,40 @@ export function setupScrollRevealBehavior(): void {
 		window.addEventListener("scroll", schedule, { passive: true, signal });
 		window.addEventListener("resize", schedule, { signal });
 		window.addEventListener("pageshow", schedule, { signal });
+		let touchY = 0;
+		window.addEventListener(
+			"touchstart",
+			(event) => {
+				touchY = event.touches[0]?.clientY ?? 0;
+				searchCollapsed = false;
+				lastY = scrollPosition();
+				distance = 0;
+			},
+			{ passive: true, signal },
+		);
+		window.addEventListener(
+			"touchmove",
+			(event) => {
+				const target = document.activeElement;
+				if (
+					Math.abs((event.touches[0]?.clientY ?? touchY) - touchY) >= 8 &&
+					window.matchMedia("(any-pointer: coarse)").matches &&
+					target instanceof HTMLInputElement &&
+					followers.some(({ element }) => element.contains(target)) &&
+					!followers.some(({ element }) =>
+						element.contains(event.target as Node),
+					)
+				) {
+					// Keyboard dismissal can scroll in either direction until the next gesture.
+					searchCollapsed = true;
+					target.blur();
+					revealed = false;
+					distance = 8;
+					schedule();
+				}
+			},
+			{ passive: true, signal },
+		);
 		document.addEventListener("focusin", schedule, { signal });
 		document.addEventListener("focusout", schedule, { signal });
 		document.addEventListener("click", revealFromMobileInput, { signal });

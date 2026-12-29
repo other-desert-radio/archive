@@ -1,4 +1,5 @@
 ---
+import { statusBarColors } from "../utils/status-bar";
 import { metadataText } from "../utils/metadata-text";
 import { getBasePath } from "../utils/get-base-path";
 import { ClientRouter } from "astro:transitions";
@@ -54,16 +55,15 @@ const isExplorePage =
     />
     <meta
       name="theme-color"
-      content={page.name === "tag_page" || page.name === "special_page"
-        ? page.color
-        : "#000000"}
+      content={statusBarColors[page.name]}
+      data-page-color={statusBarColors[page.name]}
     />
     <title>{title}</title>
     <meta name="apple-mobile-web-app-title" content="Other Desert Radio" />
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href={`${base}/assets/favicon/apple-touch-icon.png`}
+      href={`${base}/apple-touch-icon.png`}
     />
     <!-- A single ICO size lets Chrome prefer the adaptive SVG below. -->
     <link
@@ -106,6 +106,7 @@ const isExplorePage =
   </head>
   <body transition:animate="none">
     <div class="site-background" aria-hidden="true"></div>
+    <div class="safari-status-bar-tint" aria-hidden="true" style={{ "--status-bar-color": statusBarColors[page.name] }}></div>
     <Navigation returning_page={returning_page}>
       <slot name="category-tabs" slot="category-tabs" />
     </Navigation>
@@ -127,8 +128,12 @@ const isExplorePage =
 <script>
   import "../utils/preserve-player-navigation";
   import { setupScrollRevealBehavior } from "../components/scroll-reveal";
+  import { updateStatusBar } from "../utils/status-bar";
 
   setupScrollRevealBehavior();
+  updateStatusBar();
+  document.addEventListener("astro:page-load", updateStatusBar);
+  window.addEventListener("pageshow", updateStatusBar);
 
   document.addEventListener("astro:before-swap", (event) => {
     event.newDocument.documentElement.setAttribute(

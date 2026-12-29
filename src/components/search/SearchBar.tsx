@@ -119,6 +119,7 @@ export default function SearchBar({
 			<span data-scroll-reveal-anchor aria-hidden="true" />
 			<search
 				data-archive-search
+				data-search-category={historyCategory}
 				data-scroll-reveal-follow
 				ref={root}
 				className={styles["search"]}
@@ -148,7 +149,7 @@ export default function SearchBar({
 						onClick={(event) => {
 							setOpen(true);
 							if (
-								matchMedia("(max-width: 600px)").matches &&
+								matchMedia("(any-pointer: coarse)").matches &&
 								root.current?.hasAttribute("data-stuck")
 							) {
 								event.currentTarget.focus({ preventScroll: true });

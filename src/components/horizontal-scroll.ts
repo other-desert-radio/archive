@@ -123,11 +123,11 @@ export function setupStickyRow(row: HTMLElement) {
 	let observer: IntersectionObserver | undefined;
 	function update() {
 		const top =
-			Number.parseFloat(
+			(Number.parseFloat(
 				document.documentElement.style.getPropertyValue(
 					"--scroll-reveal-height",
 				),
-			) || 0;
+			) || 0) + Number.parseFloat(getComputedStyle(document.body).paddingTop);
 		row.style.setProperty("--scroll-sticky-top", `${top}px`);
 		observer?.disconnect();
 		observer = new IntersectionObserver(
