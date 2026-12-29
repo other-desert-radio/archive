@@ -29,8 +29,10 @@ const server = serve({
 
 async function expectTrail(labels) {
 	const expected = ["OTHER DESERT RADIO", "ARCHIVE", ...labels].join(" / ");
-	await browser("wait", "--fn", `document.querySelector('[data-navigation-trail]')?.textContent === ${JSON.stringify(expected)} && JSON.stringify(history.state?.odrNavigationTrail) === ${JSON.stringify(JSON.stringify(labels))}`);
-	assert.equal(await evaluate("document.querySelector('[data-navigation-trail]').textContent"), expected);
+	await browser("wait", "--fn", `document.querySelector('[data-navigation-trail]')?.textContent.replace(/\\s+/g, ' ').trim() === ${JSON.stringify(expected)} && JSON.stringify(history.state?.odrNavigationTrail?.map(entry => entry.label)) === ${JSON.stringify(JSON.stringify(labels))}`);
+	assert.equal(await evaluate("document.querySelector('[data-navigation-trail]').textContent.replace(/\\s+/g, ' ').trim()"), expected);
+	assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[data-navigation-trail] a'), link => link.textContent)"), ["OTHER DESERT RADIO", "ARCHIVE", ...labels]);
+	assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[data-navigation-entry]'), link => link.href)"), await evaluate("history.state.odrNavigationTrail.map(entry => entry.href)"));
 }
 
 async function follow(path, replace = false) {
@@ -82,9 +84,21 @@ try {
 	await expectTrail([dj.title, tag.title]);
 	await follow(showPath);
 	await expectTrail([dj.title, tag.title, show.title]);
+	await browser("click", '[data-navigation-entry="0"]');
+	await expectTrail([dj.title]);
+	await browser("back");
+	await expectTrail([dj.title, tag.title, show.title]);
+	await browser("forward");
+	await expectTrail([dj.title]);
+	await follow(tagPath);
+	await expectTrail([dj.title, tag.title]);
+	await browser("click", '[data-navigation-entry="0"]');
+	await expectTrail([dj.title]);
 	await browser("set", "viewport", "320", "844");
 	assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
 	await browser("set", "viewport", "1440", "900");
+	await browser("click", '[data-navigation-trail] a[aria-label="Browse archive"]');
+	await expectTrail([]);
 
 	for (const root of ["/explore", "/", "/djs", "/history"]) {
 		await follow(root);
@@ -105,6 +119,9 @@ try {
 	await follow(tagPath, true);
 	await expectTrail([tag.title]);
 	assert.equal(await evaluate("history.state.index"), index);
+	await evaluate("history.replaceState({...history.state, odrNavigationTrail: [{label: 'Unsafe', href: 'javascript:alert(1)'}]}, ''); true");
+	await browser("reload");
+	await expectTrail([tag.title]);
 	console.log("Navigation trails append actual labels, survive refresh and Back/Forward, reset on every root view, and preserve Astro history fields.");
 } finally {
 	await browser("close");

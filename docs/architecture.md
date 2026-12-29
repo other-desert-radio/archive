@@ -206,12 +206,13 @@ As routes are added, place them under `src/pages/` using Astro's file-based rout
 
 ## Related boundaries
 
-Detail navigation displays a trail of visited page titles after
+Detail navigation displays links to visited pages after
 `OTHER DESERT RADIO / ARCHIVE`. `Page` supplies each detail label explicitly;
 `navigation-trail.ts` appends it on client navigation and stores the trail in
-`history.state.odrNavigationTrail`, preserving Astro's history and scroll fields.
+`history.state.odrNavigationTrail` as labels and URLs, preserving Astro's history and scroll fields.
 Back/Forward and refresh restore that entry's trail. Replacing an entry replaces
-its last label. Direct detail visits start with their own label, and entering
+its last entry. Clicking an earlier breadcrumb trims the trail to that entry.
+Direct detail visits start with their own label, and entering
 Explore, Shows, DJs or Saved resets the trail. Category pages retain their own
 title/tab strip; the shared detail navbar remains hidden there.
 

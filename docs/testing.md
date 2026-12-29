@@ -107,9 +107,9 @@ assertions instead of Bun’s default five-second test timeout.
 
 For navigation trails, build first, then run
 `bun tests/navigation-trail.browser.mjs` (requires `agent-browser`). It checks
-actual DJ/tag/show labels, repeated visits, refresh, Back/Forward, branching,
-replacement, all four root resets, malformed saved trails and preservation of
-Astro's history fields.
+actual DJ/tag/show links, ancestor clicks, repeated visits, refresh, Back/Forward,
+branching, replacement, all four root resets, malformed saved trails, unsafe URLs,
+small-screen overflow and preservation of Astro's history fields and player iframe.
 
 For the split show-details dataset, build first, then run
 `bun tests/show-details.browser.mjs` (requires `agent-browser`). It serves its own
