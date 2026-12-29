@@ -72,7 +72,7 @@ try {
  const geometry = await evaluate(`(() => {
   const tabs = document.querySelector('[data-category-tabs]');
   return { height: tabs.offsetHeight, bottom: tabs.getBoundingClientRect().bottom + scrollY,
-   searchAnchor: document.querySelector('[data-search-anchor]').getBoundingClientRect().top + scrollY };
+   searchAnchor: document.querySelector('[data-scroll-reveal-anchor]').getBoundingClientRect().top + scrollY };
  })()`);
  for (const y of [geometry.bottom + 1, geometry.bottom - 1, geometry.bottom - geometry.height / 2, geometry.bottom - geometry.height, geometry.bottom - geometry.height - 1, 0]) {
   await evaluate(`window.scrollTo(0, ${y}); true`);

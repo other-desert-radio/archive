@@ -1,13 +1,11 @@
 ---
 import { getBasePath } from "../utils/get-base-path";
-import type { Page } from "../types/page";
 
 type Props = {
-  page: Page;
   returning_page?: "shows" | "djs" | "explore" | "saved" | undefined;
 };
 
-const { page, returning_page } = Astro.props;
+const { returning_page } = Astro.props;
 const base = getBasePath();
 
 // TODO: if stack is empty, use this
@@ -22,34 +20,28 @@ const returnLink =
   }[returning_page];
 ---
 
-<header
-  data-site-header
-  data-playlist-nav={page.name === "playlist_page" ? "" : undefined}
->
+<header data-site-header>
   {
     returnLink && (
-      <nav
-        aria-label="Navigation title"
-        style={
-          page.name === "tag_page" || page.name === "special_page"
-            ? { backgroundColor: page.color }
-            : undefined
-        }
-      >
-        <a
-          class="leading-box"
-          title={`Return to ${returnLink.label}`}
-          aria-label={`Return to ${returnLink.label}`}
-          href={returnLink.href}
-        >
-          <span class="back-label">
-            <span aria-hidden="true">←</span>
-            <b>{returnLink.label}</b>
-          </span>
-        </a>
+      <div data-detail-nav data-scroll-reveal>
+        <div class="navigation-strip" data-scroll-reveal-strip>
+          <nav aria-label="Navigation title">
+            <a
+              class="leading-box"
+              title={`Return to ${returnLink.label}`}
+              aria-label={`Return to ${returnLink.label}`}
+              href={returnLink.href}
+            >
+              <span class="back-label">
+                <span aria-hidden="true">←</span>
+                <b>{returnLink.label}</b>
+              </span>
+            </a>
 
-        <span>OTHER DESERT RADIO / {page.name.toUpperCase()}</span>
-      </nav>
+            <span>OTHER DESERT RADIO / ARCHIVE</span>
+          </nav>
+        </div>
+      </div>
     )
   }
   <slot name="category-tabs" />
@@ -57,45 +49,41 @@ const returnLink =
 
 <style>
   header {
-    --nav-inline-padding: calc(var(--density-unit) * 3.125);
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 100;
     color: white;
     pointer-events: none;
   }
 
+  .navigation-strip {
+    pointer-events: none;
+    padding-top: max(var(--space-md), env(safe-area-inset-top));
+    padding-left: max(var(--space-md), env(safe-area-inset-left));
+    padding-right: max(var(--space-md), env(safe-area-inset-right));
+  }
+
   nav {
     pointer-events: auto;
+    width: fit-content;
+    max-width: 100%;
     min-height: var(--nav-height);
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs) var(--space-sm);
     overflow-wrap: anywhere;
-    padding-top: env(safe-area-inset-top);
-    padding-left: max(var(--nav-inline-padding), env(safe-area-inset-left));
-    padding-right: max(var(--nav-inline-padding), env(safe-area-inset-right));
+    padding: var(--nav-padding-block) var(--space-md);
     align-items: center;
 
     font-size: var(--font-small);
 
     background: black;
     color: white;
-  }
-
-  nav > span,
-  .leading-box {
-    padding-block: calc(var(--density-unit) * 1.5625);
+    transition: box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   nav > span {
     min-width: 0;
     max-width: 100%;
-  }
-
-  header:has([data-category-tabs]),
-  header[data-playlist-nav] {
-    position: relative;
   }
 
   .leading-box {
@@ -112,7 +100,24 @@ const returnLink =
     border-bottom: 0.0625rem solid transparent;
   }
 
+  @media (max-width: 600px) {
+    .navigation-strip {
+      padding: 0;
+    }
+
+    nav {
+      width: 100%;
+      padding-top: env(safe-area-inset-top);
+      padding-left: max(var(--space-md), env(safe-area-inset-left));
+      padding-right: max(var(--space-md), env(safe-area-inset-right));
+    }
+  }
+
   @media (hover: hover) and (pointer: fine) {
+    nav:hover {
+      box-shadow: 0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
+    }
+
     .leading-box:hover {
       font-weight: bold;
     }
@@ -120,9 +125,9 @@ const returnLink =
       border-bottom-color: currentColor;
     }
   }
-  @media (max-width: 750px) {
-    header {
-      --nav-inline-padding: var(--page-gutter);
+  @media (prefers-reduced-motion: reduce) {
+    nav {
+      transition: none;
     }
   }
 </style>

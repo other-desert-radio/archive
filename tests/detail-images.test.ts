@@ -41,6 +41,12 @@ test("built show and DJ detail pages render large artwork with alt text and page
 				`dist/${category}/${record.id}/index.html`,
 				"utf8",
 			);
+			if (category === "djs") {
+				assert.match(
+					html,
+					/data-dj-header[^>]*data-scroll-reveal[^>]*data-scroll-reveal-mask/,
+				);
+			}
 			const tagClass = "tag tag-large";
 			const tags =
 				html.match(new RegExp(`<a\\b[^>]*class="${tagClass}"[^>]*>`, "g")) ??
@@ -86,6 +92,11 @@ test("built show and DJ detail pages render large artwork with alt text and page
 		);
 		assert.match(html, /data-background="explore"/);
 		assert.match(html, /data-kind="special"/);
+		assert.match(
+			html,
+			/data-explore-header[^>]*data-scroll-reveal[^>]*data-scroll-reveal-mask/,
+		);
+		assert.doesNotMatch(html, /data-scroll-reveal-sticky/);
 		assert.match(html, />special<\/span>/);
 		assert.match(html, /aria-label="Return to EXPLORE"/);
 		const related = special.showIds.filter((id) =>
@@ -103,5 +114,10 @@ test("built show and DJ detail pages render large artwork with alt text and page
 	assert.ok(tag);
 	const tagHtml = await readFile(`dist/tags/${tag.id}/index.html`, "utf8");
 	assert.match(tagHtml, /data-kind="tag"/);
+	assert.match(
+		tagHtml,
+		/data-explore-header[^>]*data-scroll-reveal[^>]*data-scroll-reveal-mask/,
+	);
+	assert.doesNotMatch(tagHtml, /data-scroll-reveal-sticky/);
 	assert.doesNotMatch(tagHtml, />special<\/span>|fromSpecial=/);
 });

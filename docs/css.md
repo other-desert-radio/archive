@@ -60,9 +60,44 @@ in place. DJ detail artwork uses a bounded fluid column at 40% of the available
 width, with a single-column layout at 600px and below. Verify these layouts in the browser, including long names and
 tags, at 320px, 332px, 750px, 1440px, and wide desktop widths.
 
-Category tabs and the playlist title/actions share the scroll reveal controller
-and floating search styles. The playlist header includes its title, rename/delete
-controls and storage notice; detail navigation scrolls away above it.
+The page-level controller in `src/components/scroll-reveal.ts` coordinates all
+`data-scroll-reveal` containers in document order. Each container has a direct
+`data-scroll-reveal-strip` child: the container reserves its measured height,
+while the strip scrolls away and returns as part of a fixed stack on upscroll.
+Floating strips retain their offsets while hidden and share one travel distance,
+so the stack moves together with the same easing as a single category strip.
+Sticky card-row offsets animate with that easing too; docking and reduced motion
+keep their immediate handoff. Sticky card rows share the search follower layer
+above the background mask and below revealed titles.
+A sticky follower uses `data-scroll-reveal-follow` immediately after an empty
+`data-scroll-reveal-anchor` element; its offset follows the revealed stack.
+A row that already owns its sticky positioning uses `data-scroll-reveal-mask-follow`
+instead to extend the background mask through its height when pinned, without
+changing its movement. It uses the same preceding anchor.
+Movement, focus pinning, inert state, resizing and Astro cleanup belong to the
+controller rather than individual components. The page publishes the visible
+stack height as `--scroll-reveal-height` and emits `scroll-reveal:change` when it
+changes; existing sticky card rows use that notification to update their offset
+and intersection boundary without tracking scroll direction themselves. The
+existing 8px directional threshold and 240ms easing apply to all strips and followers. A component opts
+into the stationary page-background mask with `data-scroll-reveal-mask` on its
+container; movement alone does not create a background mask.
+
+Category tabs and the playlist title/actions use this controller and opt into
+background masking. Search uses the generic follower markers and owns its field
+styling. The playlist header includes its title, rename/delete
+controls and storage notice. Detail navigation uses the same reveal markers on
+every detail page. On playlist details the navbar and title/actions reveal in
+document order, with search below their combined height; neither remains pinned
+while scrolling downward. DJ detail names use the same reveal markers below the
+navbar, with the sticky tag row following their combined height. The DJ tag row
+uses a transparent background over the extended page-background mask while the
+name is revealed, and a white background when pinned on its own. Explore detail tag and special blocks keep their large size: they scroll away
+on downscroll and reveal beneath the navbar on upscroll. Their strip preserves
+`--space-md` spacing above and below the block, with a transparent DJ row over the
+extended background mask. Compact resizing and permanently pinned tag modes are
+not part of this behavior. Detail reveal movement uses 400ms with the same easing as
+category tabs, which retain 240ms.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
 Category pages omit the black detail navbar and place the archive title inside the
@@ -96,7 +131,11 @@ while the image loads. `BaseLayout` selects the background on the root element. 
 the same image, and `viewport-fit=cover` allows it to
 extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
-Navigation vertical padding belongs to the return link and title text only.
+Detail navigation fits its contents, with equal `--space-md` top and side insets
+that respect safe areas. The bar uses zero vertical padding via `--nav-padding-block`, a density-scaled
+`--nav-height` minimum height, and `--space-md` horizontal padding and displays OTHER DESERT RADIO / ARCHIVE beside the return link.
+At 600px and below, the bar spans the viewport with no outer insets;
+safe-area padding moves inside the bar.
 
 Player-specific layout and iframe persistence are documented in
 [Miniplayer](miniplayer.md).

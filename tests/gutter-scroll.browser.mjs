@@ -66,7 +66,7 @@ function verifyStickyRow(selector) {
 		window.scrollTo(0, row.getBoundingClientRect().top + scrollY + 200);
 		await new Promise(resolve => setTimeout(resolve, 350));
 		return {top:row.getBoundingClientRect().top,
-			header:document.querySelector('[data-site-header]').getBoundingClientRect().bottom,
+			header:parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-height')) || 0,
 			background:getComputedStyle(row).backgroundColor};
 	})()`);
 	near(layout.top, layout.header, "row sticks below navigation");

@@ -54,7 +54,6 @@ try {
  await browser("click", 'a[href="/playlists/?id=scroll-fixture"]');
  await browser("wait", 'section[aria-label="Playlist shows"]');
  assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), false);
- assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true, "new header receives playlist navigation state");
  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "relative");
  assert.equal(await evaluate("window.playlistPlayerProbe.contentWindow.playbackMarker"), 123);
 
@@ -72,19 +71,23 @@ try {
   assert.ok(initial.left > 0 && Math.abs(initial.left-initial.right) < 1, JSON.stringify(initial));
   await evaluate("window.scrollTo(0,600); true");
   await browser("wait", "[data-playlist-header][data-floating]:not([data-revealed])");
+  assert.equal(await evaluate("document.querySelector('[data-detail-nav] > [data-scroll-reveal-strip]').inert"), true, "navbar hides with playlist title");
   await evaluate("window.scrollTo(0,580); true");
   await browser("wait", "[data-playlist-header][data-revealed]");
-  await browser("wait", "--fn", "document.querySelector('[data-archive-search]').getAnimations().length === 0");
+  await browser("wait", "--fn", "[...document.querySelectorAll('[data-scroll-reveal-strip], [data-archive-search]')].every(el => el.getAnimations().length === 0)");
   const floating = await evaluate(`(() => {
    const header = document.querySelector('[data-playlist-header]');
    const strip = header.querySelector('[data-scroll-reveal-strip]');
    const search = document.querySelector('[data-archive-search]');
    return {height:header.offsetHeight, top:search.getBoundingClientRect().top,
-    bottom:strip.getBoundingClientRect().bottom, width:search.getBoundingClientRect().width};
+    bottom:strip.getBoundingClientRect().bottom, width:search.getBoundingClientRect().width,
+    titleTop:strip.getBoundingClientRect().top,
+    navbarBottom:document.querySelector('[data-detail-nav] > [data-scroll-reveal-strip]').getBoundingClientRect().bottom};
   })()`);
   assert.equal(floating.height, initial.height, "header flow height is stable");
   assert.equal(floating.width, initial.width, "floating search retains width");
   assert.ok(Math.abs(floating.top-floating.bottom) < 2, JSON.stringify(floating));
+  assert.ok(Math.abs(floating.titleTop-floating.navbarBottom) < 2, "playlist title stacks below navbar");
   await browser("click", 'button[aria-label="Rename playlist"]');
   await browser("wait", 'textarea[aria-label="Playlist title"]');
   await evaluate("window.scrollTo(0,650); true");
@@ -100,14 +103,12 @@ try {
  }
  await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
  await browser("click", 'main a[href*="/shows/"]');
- await browser("wait", "nav a.leading-box");
+ await browser("wait", 'a[aria-label="Return to SHOWS"]');
  assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), false);
- assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), false, "detail navigation clears playlist state");
- assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "sticky");
+ assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "relative");
  assert.equal(await evaluate("window.playlistPlayerProbe.contentWindow.playbackMarker"), 123);
  await browser("back");
  await browser("wait", "[data-playlist-header]");
- assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true);
  await evaluate("window.scrollTo(0,0); true");
  await browser("click", 'a[aria-label="Return to SAVED"]');
  await browser("wait", "[data-category-tabs]");

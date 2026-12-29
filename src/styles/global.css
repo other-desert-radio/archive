@@ -150,8 +150,12 @@ button {
 	}
 }
 
+body:has([data-detail-nav]) {
+	--scroll-reveal-duration: 400ms;
+}
+
 /* Keep one stationary canvas behind the upward navigation reveal. */
-body:has([data-scroll-reveal]) main::before {
+body:has([data-scroll-reveal-mask]) main::before {
 	content: "";
 	position: fixed;
 	inset: 0 0 auto;
@@ -162,30 +166,31 @@ body:has([data-scroll-reveal]) main::before {
 		var(--site-background-color) var(--site-background-image) center / cover
 		no-repeat;
 	clip-path: inset(0 0 100%);
-	transition: clip-path 240ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: clip-path var(--scroll-reveal-duration, 240ms)
+		cubic-bezier(0.22, 1, 0.36, 1);
 }
-body:has([data-scroll-reveal][data-docking]) main::before {
+body:has([data-scroll-reveal-mask][data-docking]) main::before {
 	transition: none;
 }
-body:has([data-scroll-reveal][data-floating][data-revealed]) main::before {
+body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 	clip-path: inset(
 		0 0
 			calc(
 				100% -
-				var(--revealed-header-height, 0px) -
-				var(--search-mask-height, 0px) -
-				var(--space-sm) -
+				var(--scroll-reveal-height, 0px) -
+				var(--scroll-reveal-follow-height, 0px) -
+				var(--space-xs) -
 				env(safe-area-inset-top, 0px)
 			)
 	);
 }
 @media (prefers-reduced-motion: reduce) {
-	body:has([data-scroll-reveal]) main::before {
+	body:has([data-scroll-reveal-mask]) main::before {
 		transition: none;
 	}
 }
 @supports (height: 100lvh) {
-	body:has([data-scroll-reveal]) main::before {
+	body:has([data-scroll-reveal-mask]) main::before {
 		height: 100lvh;
 	}
 }
@@ -204,16 +209,17 @@ body:has([data-scroll-reveal][data-floating][data-revealed]) main::before {
 
 [data-scroll-reveal][data-floating] > [data-scroll-reveal-strip] {
 	position: fixed;
-	inset: 0 0 auto;
-	transform: translateY(-100%);
+	inset: var(--reveal-offset, 0px) 0 auto;
+	transform: translateY(calc(-1 * var(--reveal-travel, var(--reveal-height))));
 	visibility: hidden;
 }
 
 [data-scroll-reveal][data-floating][data-animated]
 	> [data-scroll-reveal-strip] {
 	transition:
-		transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-		visibility 0s 240ms;
+		transform var(--scroll-reveal-duration, 240ms)
+		cubic-bezier(0.22, 1, 0.36, 1),
+		visibility 0s var(--scroll-reveal-duration, 240ms);
 }
 
 [data-scroll-reveal][data-floating][data-revealed]
@@ -231,6 +237,31 @@ body:has([data-scroll-reveal][data-floating][data-revealed]) main::before {
 @media (prefers-reduced-motion: reduce) {
 	[data-scroll-reveal][data-floating][data-animated]
 		> [data-scroll-reveal-strip] {
+		transition: none;
+	}
+}
+
+[data-scroll-reveal-anchor] {
+	display: block;
+	height: 0;
+	pointer-events: none;
+}
+
+body:has([data-scroll-reveal]) [data-scroll-reveal-follow] {
+	position: sticky;
+	top: env(safe-area-inset-top, 0px);
+	z-index: 50;
+	transform: translateY(var(--reveal-follow-offset, 0px));
+	transition: transform var(--scroll-reveal-duration, 240ms)
+		cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:has([data-scroll-reveal]) [data-scroll-reveal-follow][data-docking] {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body:has([data-scroll-reveal]) [data-scroll-reveal-follow] {
 		transition: none;
 	}
 }

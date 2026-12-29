@@ -50,8 +50,12 @@ const hydratedTags = hydrateTags(dj, tags);
   description={dj.bio}
   image={dj.image_large}
 >
-  <div class="page-inset">
-    <h1 class="dj-header">{dj.title}</h1>
+  <div data-dj-header data-scroll-reveal data-scroll-reveal-mask>
+    <div data-scroll-reveal-strip>
+      <div class="page-inset">
+        <h1 class="dj-header">{dj.title}</h1>
+      </div>
+    </div>
   </div>
   <HorizontalScroll class="gutter-scroll dj-tags" label="DJ tags">
     {hydratedTags.map((tag) => <TagView tag={tag} size="large" />)}
@@ -141,6 +145,10 @@ const hydratedTags = hydrateTags(dj, tags);
 
   .dj-tags {
     margin-bottom: var(--space-md);
+  }
+
+  :global([data-dj-header][data-revealed]) ~ .dj-tags {
+    background-color: transparent;
   }
 
   @media (max-width: 750px) {

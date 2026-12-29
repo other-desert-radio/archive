@@ -8,8 +8,8 @@ type Props = {
 const { label, class: className, gap = "var(--space-xs)", ...rest } = Astro.props;
 ---
 
-<div class="scroll-anchor" aria-hidden="true"></div>
-<div {...rest} class:list={["horizontal-scroll", className]} style={{ gap }} role="region" aria-label={label} tabindex="0">
+<div class="scroll-anchor" data-scroll-reveal-anchor aria-hidden="true"></div>
+<div {...rest} data-scroll-reveal-mask-follow class:list={["horizontal-scroll", className]} style={{ gap }} role="region" aria-label={label} tabindex="0">
   <slot />
 </div>
 
@@ -53,9 +53,9 @@ const { label, class: className, gap = "var(--space-xs)", ...rest } = Astro.prop
     position: sticky;
     /* Keep the sticky scroller on its own layer during iOS page scrolling. */
     will-change: transform;
-    /* Overlap the header to avoid a seam from fractional-pixel rounding. */
+    /* Overlap the revealed stack to avoid a seam from fractional-pixel rounding. */
     top: calc(var(--scroll-sticky-top, 0px) - 1px);
-    z-index: 2;
+    z-index: 50;
     background-color: transparent;
     transition: background-color 200ms ease;
     display: flex;
@@ -69,6 +69,14 @@ const { label, class: className, gap = "var(--space-xs)", ...rest } = Astro.prop
 
   .horizontal-scroll.is-stuck {
     background-color: white;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(body:not(:has([data-scroll-reveal][data-docking]))) .horizontal-scroll {
+      transition:
+        background-color 200ms ease,
+        top var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

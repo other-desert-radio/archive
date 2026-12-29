@@ -116,9 +116,10 @@ export default function SearchBar({
 
 	return (
 		<>
-			<span data-search-anchor aria-hidden="true" />
+			<span data-scroll-reveal-anchor aria-hidden="true" />
 			<search
 				data-archive-search
+				data-scroll-reveal-follow
 				ref={root}
 				className={styles["search"]}
 				onFocus={(event) =>
