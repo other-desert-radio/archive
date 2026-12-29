@@ -65,9 +65,9 @@ const returnLink =
   }
 
   header:has(> nav) {
-    padding-top: max(var(--space-lg), env(safe-area-inset-top));
-    padding-left: max(var(--space-lg), env(safe-area-inset-left));
-    padding-right: max(var(--space-lg), env(safe-area-inset-right));
+    padding-top: max(var(--space-md), env(safe-area-inset-top));
+    padding-left: max(var(--space-md), env(safe-area-inset-left));
+    padding-right: max(var(--space-md), env(safe-area-inset-right));
   }
 
   nav {
@@ -110,6 +110,12 @@ const returnLink =
     display: flex;
     gap: calc(var(--density-unit) * 0.3125);
     border-bottom: 0.0625rem solid transparent;
+  }
+
+  @media (max-width: 600px) {
+    nav {
+      width: 100%;
+    }
   }
 
   @media (hover: hover) and (pointer: fine) {

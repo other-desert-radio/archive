@@ -96,9 +96,10 @@ while the image loads. `BaseLayout` selects the background on the root element. 
 the same image, and `viewport-fit=cover` allows it to
 extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
-Detail navigation fits its contents, with equal `--space-lg` top and side insets
+Detail navigation fits its contents, with equal `--space-md` top and side insets
 that respect safe areas. The bar uses `--space-sm` vertical and `--space-md`
 horizontal padding and displays only OTHER DESERT RADIO beside the return link.
+At 600px and below, the bar fills the available width inside those insets.
 
 Player-specific layout and iframe persistence are documented in
 [Miniplayer](miniplayer.md).
