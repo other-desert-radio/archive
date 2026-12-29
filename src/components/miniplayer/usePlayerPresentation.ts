@@ -6,6 +6,7 @@ import {
 	useState,
 } from "react";
 import { flushSync } from "react-dom";
+import { updateStatusBar } from "../../utils/status-bar";
 import { lockBackgroundScroll } from "./scroll-lock";
 
 export type PlayerPresentation = "compact" | "fullscreen";
@@ -27,11 +28,17 @@ export function usePlayerPresentation(): PlayerPresentationState {
 	const playerRef = useRef<HTMLDivElement>(null);
 
 	useLayoutEffect(() => {
+		updateStatusBar();
 		if (presentation !== "fullscreen") {
 			return;
 		}
 
-		return lockBackgroundScroll();
+		const unlock = lockBackgroundScroll();
+		return () => {
+			unlock();
+			// Recompute after React removes fullscreen DOM, including player unmounts.
+			queueMicrotask(updateStatusBar);
+		};
 	}, [presentation]);
 
 	const transition = useRef<Animation | undefined>(undefined);

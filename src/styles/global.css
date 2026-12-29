@@ -95,6 +95,10 @@ html[data-background="explore"] .site-background {
 	background-color: rgb(205, 194, 187);
 }
 
+html[data-black-status-bar] {
+	background: #000;
+}
+
 @supports (height: 100dvh) {
 	body {
 		min-height: 100dvh;

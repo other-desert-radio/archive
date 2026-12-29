@@ -1,3 +1,5 @@
+import { updateStatusBar } from "../utils/status-bar";
+
 type HeaderState = {
 	header: HTMLElement;
 	strip: HTMLElement;
@@ -191,6 +193,7 @@ export function setupScrollRevealBehavior(): void {
 				"--scroll-reveal-follow-height",
 				`${followerHeight}px`,
 			);
+			updateStatusBar();
 		};
 		function schedule() {
 			if (!frame) {

@@ -17,9 +17,10 @@ const server = serve({ hostname: "127.0.0.1", port: 0, fetch(request) {
  if (path === "/styles.css") return new Response(file("src/styles/styles.css"));
  if (path.startsWith("/fonts/") || path.startsWith("/backgrounds/")) return new Response(file(`public${path}`));
  return new Response(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#000000" data-page-color="#ffcc00">
  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/global.css">
  <style>#first > div {height:64px} #second > div {height:96px} [data-scroll-reveal-follow] {height:44px;background:white} main {height:2000px}</style>
- <div id="first" data-scroll-reveal><div data-scroll-reveal-strip><button type="button">First strip</button></div></div>
+ <div id="first" data-detail-nav data-scroll-reveal><div data-scroll-reveal-strip><button type="button">First strip</button></div></div>
  <div style="height:40px"></div>
  <div id="second" data-scroll-reveal><div data-scroll-reveal-strip><input aria-label="Strip field"></div></div>
  <span data-scroll-reveal-anchor></span><div data-scroll-reveal-follow><input aria-label="Follower field"></div>
@@ -55,8 +56,19 @@ try {
   await browser("wait", "--fn", "document.querySelector('#second').style.getPropertyValue('--reveal-height') === '96px'");
   await evaluate("window.publishedRevealHeights = []; document.addEventListener('scroll-reveal:change', () => publishedRevealHeights.push(parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-height')))); true");
   const initial = await geometry();
+  assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#000000", "visible navbar makes status bar black");
+  assert.equal(await evaluate("getComputedStyle(document.documentElement).backgroundColor"), "rgb(0, 0, 0)", "Safari root canvas matches navbar");
   await scroll(600);
   assert.equal(await evaluate("[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.inert)"), true);
+  assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#ffcc00", "hidden navbar restores page color");
+  await evaluate("const player = document.createElement('div'); player.dataset.miniplayer = ''; player.dataset.presentation = 'fullscreen'; document.body.append(player); true");
+  await scroll(620);
+  assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#000000", "fullscreen overrides hidden navbar");
+  await evaluate("document.querySelector('[data-miniplayer]').remove(); true");
+  await scroll(640);
+  assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#ffcc00", "closing fullscreen restores page color");
+  await scroll(0);
+  await scroll(600);
   await scroll(596);
   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 0, "jitter does not reveal");
   const frames = await evaluate(`(async () => {
@@ -127,7 +139,9 @@ try {
   await evaluate("document.dispatchEvent(new Event('astro:before-swap')); true");
   assert.equal(await evaluate("document.querySelectorAll('[data-floating], [data-revealed], [inert]').length"), 0, "swap releases state and focus restrictions");
   assert.equal(await evaluate("document.documentElement.style.getPropertyValue('--scroll-reveal-height')"), "");
-  await evaluate("document.dispatchEvent(new Event('astro:page-load')); true");
+  await evaluate("document.querySelector('[name=theme-color]').outerHTML = '<meta name=theme-color content=#000000 data-page-color=#aabbcc>'; document.dispatchEvent(new Event('astro:page-load')); true");
+  await scroll(620);
+  assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#aabbcc", "navigation uses replacement metadata and current navbar state");
   await scroll(580);
   await settled();
   assert.equal((await geometry()).total, 176, "page load rebinds the coordinator");
