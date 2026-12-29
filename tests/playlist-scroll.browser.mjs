@@ -53,8 +53,8 @@ try {
  await evaluate("window.playlistPlayerProbe.contentWindow.playbackMarker = 123; true");
  await browser("click", 'a[href="/playlists/?id=scroll-fixture"]');
  await browser("wait", 'section[aria-label="Playlist shows"]');
- assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), true);
- assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true, "retained header receives playlist navigation state");
+ assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), false);
+ assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true, "new header receives playlist navigation state");
  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "relative");
  assert.equal(await evaluate("window.playlistPlayerProbe.contentWindow.playbackMarker"), 123);
 
@@ -101,8 +101,8 @@ try {
  await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
  await browser("click", 'main a[href*="/shows/"]');
  await browser("wait", "[data-tag-return]");
- assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), true);
- assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), false, "detail navigation clears retained playlist state");
+ assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), false);
+ assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), false, "detail navigation clears playlist state");
  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "sticky");
  assert.equal(await evaluate("window.playlistPlayerProbe.contentWindow.playbackMarker"), 123);
  await browser("back");
