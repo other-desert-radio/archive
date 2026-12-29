@@ -157,10 +157,8 @@ export function setupScrollRevealBehavior(): void {
 			const focused =
 				entries.some(({ strip }) => strip.contains(document.activeElement)) ||
 				(window.matchMedia("(max-width: 600px)").matches &&
-					followers.some(
-						({ element }) =>
-							element.hasAttribute("data-scroll-reveal-follow") &&
-							element.contains(document.activeElement),
+					followers.some(({ element }) =>
+						element.contains(document.activeElement),
 					));
 			const followerLayout = followers.map((entry) => ({
 				...entry,
@@ -233,6 +231,35 @@ export function setupScrollRevealBehavior(): void {
 		window.addEventListener("scroll", schedule, { passive: true, signal });
 		window.addEventListener("resize", schedule, { signal });
 		window.addEventListener("pageshow", schedule, { signal });
+		let touchY = 0;
+		window.addEventListener(
+			"touchstart",
+			(event) => {
+				touchY = event.touches[0]?.clientY ?? 0;
+			},
+			{ passive: true, signal },
+		);
+		window.addEventListener(
+			"touchmove",
+			(event) => {
+				const target = document.activeElement;
+				if (
+					Math.abs((event.touches[0]?.clientY ?? touchY) - touchY) >= 8 &&
+					window.matchMedia("(max-width: 600px)").matches &&
+					target instanceof HTMLInputElement &&
+					followers.some(({ element }) => element.contains(target)) &&
+					!followers.some(({ element }) =>
+						element.contains(event.target as Node),
+					)
+				) {
+					target.blur();
+					revealed = false;
+					distance = 8;
+					schedule();
+				}
+			},
+			{ passive: true, signal },
+		);
 		document.addEventListener("focusin", schedule, { signal });
 		document.addEventListener("focusout", schedule, { signal });
 		document.addEventListener("click", revealFromMobileInput, { signal });

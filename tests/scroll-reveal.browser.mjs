@@ -90,6 +90,21 @@ try {
   await evaluate("document.activeElement.blur(); true");
   await scroll(680);
   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 0, "downscroll hides after blur");
+  if (width === 390) {
+   await evaluate("document.querySelector('[data-scroll-reveal-follow] input').focus({preventScroll:true}); document.querySelector('[data-scroll-reveal-follow] input').click(); true");
+   await settled();
+   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 2, "focus reveals full tabs");
+   await evaluate("document.querySelector('main').dispatchEvent(new TouchEvent('touchstart', {bubbles:true, touches:[new Touch({identifier:1,target:document.querySelector('main'),clientY:300})]})); document.querySelector('main').dispatchEvent(new TouchEvent('touchmove', {bubbles:true, touches:[new Touch({identifier:1,target:document.querySelector('main'),clientY:270})]})); true");
+   assert.equal(await evaluate("document.activeElement.tagName"), "BODY", "scroll gesture dismisses search keyboard");
+   await scroll(720);
+   await settled();
+   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 0, "downscroll hides tabs while search has focus");
+   assert.equal((await geometry()).followerTop, 0, "focused search stays pinned after tabs hide");
+   await evaluate("document.querySelector('[data-scroll-reveal-follow] input').value = 'test'; true");
+   await scroll(760);
+   assert.equal((await geometry()).followerTop, 0, "search stays pinned with a query");
+   await evaluate("document.activeElement.blur(); true");
+  }
   await scroll(660);
   await settled();
   await evaluate("document.querySelector('#first > div').style.height = '80px'; true");
