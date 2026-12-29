@@ -70,6 +70,16 @@ try {
   await evaluate("document.querySelector('[data-miniplayer]').remove(); true");
   await scroll(640);
   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#ffcc00", "closing fullscreen restores page color");
+  for (const color of ["#ffffff", "#cdc2bb"]) {
+   await evaluate(`(() => { document.querySelector('[name=theme-color]').dataset.pageColor = '${color}'; const player = document.createElement('div'); player.dataset.miniplayer = ''; player.dataset.presentation = 'fullscreen'; document.body.append(player); return true; })()`);
+   await scroll(660);
+   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#000000", "fullscreen overrides white and Explore backgrounds");
+   await evaluate("document.querySelector('[data-miniplayer]').remove(); true");
+   await scroll(680);
+   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), color, "dismissal restores the page color");
+   await scroll(640);
+  }
+  await evaluate("document.querySelector('[name=theme-color]').dataset.pageColor = '#ffcc00'; true");
   await scroll(0);
   await scroll(600);
   await scroll(596);

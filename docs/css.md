@@ -32,6 +32,8 @@ navigation and fullscreen playback. Scroll reveal, player
 presentation changes, and page navigation refresh that state; hidden detail
 navigation restores the page's metadata color. The root canvas and fixed
 page-background layer retain the page background beneath Safari's controls.
+Closing fullscreen restores the current navbar color, or white/Explore brown
+when no black navbar is visible (tag and special details retain their item color).
 
 ## Breakpoints
 

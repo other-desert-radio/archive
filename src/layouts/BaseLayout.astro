@@ -57,7 +57,7 @@ const isExplorePage =
       content="#000000"
       data-page-color={page.name === "tag_page" || page.name === "special_page"
         ? page.color
-        : "#000000"}
+        : isExplorePage ? "#cdc2bb" : "#ffffff"}
     />
     <title>{title}</title>
     <meta name="apple-mobile-web-app-title" content="Other Desert Radio" />
