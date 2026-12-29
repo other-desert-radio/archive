@@ -55,6 +55,24 @@ try {
 				return link?.pathname === ${JSON.stringify(href)} && link.querySelector('b').textContent === ${JSON.stringify(label)};
 			})()`);
 			assert.equal(await browser("eval", "document.querySelector('nav a.leading-box').getAttribute('aria-label')"), JSON.stringify(`Return to ${label}`));
+			if (!storageUnavailable) {
+				for (const width of [320, 332, 750, 1440, 1920]) {
+					await browser("set", "viewport", String(width), "900");
+					const layout = JSON.parse(await browser("eval", `(() => {
+						window.scrollTo(0, 0);
+						const nav = document.querySelector('[data-site-header] > nav');
+						const rect = nav.getBoundingClientRect();
+						return {top:rect.top, left:rect.left, right:rect.right, width:rect.width,
+							label:nav.lastElementChild.textContent,
+							overflow:document.documentElement.scrollWidth > innerWidth};
+					})()`));
+					assert.ok(Math.abs(layout.top - layout.left) < 1, `${path} at ${width}px: equal top/left inset`);
+					assert.ok(layout.left > 0 && layout.right <= width, `${path} at ${width}px: bounded floating navbar`);
+					assert.equal(layout.label, "OTHER DESERT RADIO");
+					assert.equal(layout.overflow, false, `${path} at ${width}px: no overflow`);
+					if (width >= 750) assert.ok(layout.width < width / 2, "navbar fits its contents");
+				}
+			}
 		}
 	}
 	console.log("Fixed detail return links ignore legacy context and work without catalogs or IndexedDB.");
