@@ -124,7 +124,13 @@ export function setupScrollRevealBehavior(): void {
 					followerHeight += height;
 				}
 			}
-			root.style.setProperty("--scroll-reveal-height", `${stackHeight}px`);
+			if (
+				root.style.getPropertyValue("--scroll-reveal-height") !==
+				`${stackHeight}px`
+			) {
+				root.style.setProperty("--scroll-reveal-height", `${stackHeight}px`);
+				document.dispatchEvent(new Event("scroll-reveal:change"));
+			}
 			root.style.setProperty(
 				"--scroll-reveal-follow-height",
 				`${followerHeight}px`,

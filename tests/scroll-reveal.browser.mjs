@@ -53,6 +53,7 @@ try {
   await browser("set", "viewport", String(width), "844");
   await browser("open", String(server.url));
   await browser("wait", "--fn", "document.querySelector('#second').style.getPropertyValue('--reveal-height') === '96px'");
+  await evaluate("window.publishedRevealHeights = []; document.addEventListener('scroll-reveal:change', () => publishedRevealHeights.push(parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-height')))); true");
   const initial = await geometry();
   await scroll(600);
   assert.equal(await evaluate("[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.inert)"), true);
@@ -65,6 +66,7 @@ try {
   assert.equal(floating.secondTop, floating.firstBottom, "strips stack in document order");
   assert.equal(floating.followerTop, floating.secondBottom, "generic follower sits below both strips");
   assert.equal(floating.total, floating.firstHeight + floating.secondHeight);
+  assert.equal(await evaluate("publishedRevealHeights.at(-1)"), floating.total, "sticky consumers receive the revealed stack height");
   assert.equal(floating.firstHeight, initial.firstHeight, "first placeholder reserves height");
   assert.equal(floating.secondHeight, initial.secondHeight, "second placeholder reserves height");
   assert.equal(await evaluate("getComputedStyle(document.querySelector('main'), '::before').content"), "none", "masking is opt-in");
@@ -91,6 +93,7 @@ try {
   await scroll(0);
   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-floating]').length"), 0);
   assert.equal((await geometry()).total, 0);
+  assert.equal(await evaluate("publishedRevealHeights.at(-1)"), 0, "sticky consumers lose the offset after docking");
   await scroll(600);
   await evaluate("document.dispatchEvent(new Event('astro:before-swap')); true");
   assert.equal(await evaluate("document.querySelectorAll('[data-floating], [data-revealed], [inert]').length"), 0, "swap releases state and focus restrictions");

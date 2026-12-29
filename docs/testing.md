@@ -130,13 +130,14 @@ focus pinning, resize and scroll anchoring, return-to-flow docking, optional
 masking, and cleanup/rebinding across Astro navigation events.
 
 For playlist header reveal and content insets, build first, then run
-`bun tests/playlist-scroll.browser.mjs`. It checks floating search, title/action
-alignment, rename focus, mobile focus, and controller rebinding after navigation.
+`bun tests/playlist-scroll.browser.mjs`. It checks navbar/title/search stacking, floating search, title/action alignment,
+rename focus, mobile focus, and controller rebinding after navigation.
 
 For return-link independence from runtime catalogs, build first, then run
 `bun tests/return-links.browser.mjs`. It verifies the fixed labels and destinations
 for all detail types with failed catalog requests, unavailable IndexedDB and legacy
-return-context query parameters.
+return-context query parameters. It also checks navbar hide/reveal, reserved
+height, mobile width and equal insets on detail pages.
 
 For player navigation and the viewport background, start `bun run preview`
 after building, then run `bun tests/player-navigation.browser.mjs` (requires

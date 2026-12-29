@@ -141,31 +141,22 @@ test("Horizontal scrolling eases, reverses, pauses for interaction and cleans up
 	assert.equal(cancelled, true);
 });
 
-test("sticky rows follow header height, switch background at the anchor and clean up", () => {
+test("sticky rows follow the revealed stack height, switch background at the anchor and clean up", () => {
 	let intersect: (entries: { boundingClientRect: { top: number } }[]) => void =
 		() => {};
-	let resize: () => void = () => {};
 	let height = 80;
 	let offset = "";
 	let stuck = false;
 	let disconnected = 0;
 	const anchor = {};
+	const documentEvents = new EventTarget();
 	const source = readFileSync("src/components/horizontal-scroll.ts", "utf8");
 	const setup = runInNewContext(
 		`${transpileModule(source.replaceAll("export function", "function"), { compilerOptions: {} }).outputText}\nsetupStickyRow`,
 		{
-			document: {
-				querySelector: () => ({ getBoundingClientRect: () => ({ height }) }),
-			},
-			ResizeObserver: class {
-				constructor(callback: () => void) {
-					resize = callback;
-				}
-				observe() {}
-				disconnect() {
-					disconnected++;
-				}
-			},
+			document: Object.assign(documentEvents, {
+				documentElement: { style: { getPropertyValue: () => `${height}px` } },
+			}),
 			IntersectionObserver: class {
 				constructor(
 					callback: typeof intersect,
@@ -202,8 +193,11 @@ test("sticky rows follow header height, switch background at the anchor and clea
 	intersect([{ boundingClientRect: { top: 100 } }]);
 	assert.equal(stuck, false);
 	height = 120;
-	resize();
+	documentEvents.dispatchEvent(new Event("scroll-reveal:change"));
 	assert.equal(offset, "120px");
 	cleanup();
-	assert.equal(disconnected, 3);
+	assert.equal(disconnected, 2);
+	height = 0;
+	documentEvents.dispatchEvent(new Event("scroll-reveal:change"));
+	assert.equal(offset, "120px", "cleanup removes the stack subscription");
 });

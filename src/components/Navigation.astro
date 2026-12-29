@@ -22,34 +22,35 @@ const returnLink =
   }[returning_page];
 ---
 
-<header
-  data-site-header
-  data-playlist-nav={page.name === "playlist_page" ? "" : undefined}
->
+<header data-site-header>
   {
     returnLink && (
-      <nav
-        aria-label="Navigation title"
-        style={
-          page.name === "tag_page" || page.name === "special_page"
-            ? { backgroundColor: page.color }
-            : undefined
-        }
-      >
-        <a
-          class="leading-box"
-          title={`Return to ${returnLink.label}`}
-          aria-label={`Return to ${returnLink.label}`}
-          href={returnLink.href}
-        >
-          <span class="back-label">
-            <span aria-hidden="true">←</span>
-            <b>{returnLink.label}</b>
-          </span>
-        </a>
+      <div data-detail-nav data-scroll-reveal>
+        <div class="navigation-strip" data-scroll-reveal-strip>
+          <nav
+            aria-label="Navigation title"
+            style={
+              page.name === "tag_page" || page.name === "special_page"
+                ? { backgroundColor: page.color }
+                : undefined
+            }
+          >
+            <a
+              class="leading-box"
+              title={`Return to ${returnLink.label}`}
+              aria-label={`Return to ${returnLink.label}`}
+              href={returnLink.href}
+            >
+              <span class="back-label">
+                <span aria-hidden="true">←</span>
+                <b>{returnLink.label}</b>
+              </span>
+            </a>
 
-        <span>OTHER DESERT RADIO / ARCHIVE</span>
-      </nav>
+            <span>OTHER DESERT RADIO / ARCHIVE</span>
+          </nav>
+        </div>
+      </div>
     )
   }
   <slot name="category-tabs" />
@@ -57,14 +58,14 @@ const returnLink =
 
 <style>
   header {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 100;
     color: white;
     pointer-events: none;
   }
 
-  header:has(> nav) {
+  .navigation-strip {
+    pointer-events: none;
     padding-top: max(var(--space-md), env(safe-area-inset-top));
     padding-left: max(var(--space-md), env(safe-area-inset-left));
     padding-right: max(var(--space-md), env(safe-area-inset-right));
@@ -92,11 +93,6 @@ const returnLink =
   nav > span {
     min-width: 0;
     max-width: 100%;
-  }
-
-  header:has([data-category-tabs]),
-  header[data-playlist-nav] {
-    position: relative;
   }
 
   .leading-box {

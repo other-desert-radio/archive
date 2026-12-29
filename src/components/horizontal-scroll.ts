@@ -120,10 +120,14 @@ export function setupHorizontalScroll(row: HTMLElement) {
 
 export function setupStickyRow(row: HTMLElement) {
 	const anchor = row.previousElementSibling;
-	const header = document.querySelector<HTMLElement>("[data-site-header]");
 	let observer: IntersectionObserver | undefined;
 	function update() {
-		const top = header?.getBoundingClientRect().height ?? 0;
+		const top =
+			Number.parseFloat(
+				document.documentElement.style.getPropertyValue(
+					"--scroll-reveal-height",
+				),
+			) || 0;
 		row.style.setProperty("--scroll-sticky-top", `${top}px`);
 		observer?.disconnect();
 		observer = new IntersectionObserver(
@@ -138,13 +142,10 @@ export function setupStickyRow(row: HTMLElement) {
 			observer.observe(anchor);
 		}
 	}
-	const resize = new ResizeObserver(update);
-	if (header) {
-		resize.observe(header);
-	}
+	document.addEventListener("scroll-reveal:change", update);
 	update();
 	return () => {
 		observer?.disconnect();
-		resize.disconnect();
+		document.removeEventListener("scroll-reveal:change", update);
 	};
 }

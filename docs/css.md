@@ -67,15 +67,21 @@ while the strip scrolls away and returns as part of a fixed stack on upscroll.
 A sticky follower uses `data-scroll-reveal-follow` immediately after an empty
 `data-scroll-reveal-anchor` element; its offset follows the revealed stack.
 Movement, focus pinning, inert state, resizing and Astro cleanup belong to the
-controller rather than individual components. The existing 8px directional
-threshold and 240ms easing apply to all strips and followers. A component opts
+controller rather than individual components. The page publishes the visible
+stack height as `--scroll-reveal-height` and emits `scroll-reveal:change` when it
+changes; existing sticky card rows use that notification to update their offset
+and intersection boundary without tracking scroll direction themselves. The
+existing 8px directional threshold and 240ms easing apply to all strips and followers. A component opts
 into the stationary page-background mask with `data-scroll-reveal-mask` on its
 container; movement alone does not create a background mask.
 
 Category tabs and the playlist title/actions use this controller and opt into
 background masking. Search uses the generic follower markers and owns its field
 styling. The playlist header includes its title, rename/delete
-controls and storage notice; detail navigation scrolls away above it.
+controls and storage notice. Detail navigation uses the same reveal markers on
+every detail page. On playlist details the navbar and title/actions reveal in
+document order, with search below their combined height; neither remains pinned
+while scrolling downward.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
 Category pages omit the black detail navbar and place the archive title inside the

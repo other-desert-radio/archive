@@ -60,7 +60,7 @@ try {
 					await browser("set", "viewport", String(width), "900");
 					const layout = JSON.parse(await browser("eval", `(() => {
 						window.scrollTo(0, 0);
-						const nav = document.querySelector('[data-site-header] > nav');
+						const nav = document.querySelector('[data-site-header] nav');
 						const rect = nav.getBoundingClientRect();
 						return {top:rect.top, left:rect.left, right:rect.right, width:rect.width,
 							label:nav.lastElementChild.textContent, inset:parseFloat(getComputedStyle(nav).paddingLeft),
@@ -73,6 +73,29 @@ try {
 					assert.equal(layout.label, "OTHER DESERT RADIO / ARCHIVE");
 					assert.equal(layout.overflow, false, `${path} at ${width}px: no overflow`);
 					if (width >= 750) assert.ok(layout.width < width / 2, "navbar fits its contents");
+					if (width === 320 || width === 1440) {
+						await browser("eval", "document.querySelector('main').style.minHeight = '2400px'; document.activeElement?.blur(); window.scrollTo(0,600); true");
+						await browser("wait", "[data-detail-nav][data-floating]:not([data-revealed])");
+						const hidden = JSON.parse(await browser("eval", `(() => {
+							const slot = document.querySelector('[data-detail-nav]');
+							return {inert:slot.firstElementChild.inert, height:slot.offsetHeight};
+						})()`));
+						assert.equal(hidden.inert, true, "hidden navbar cannot receive focus");
+						await browser("eval", "window.scrollTo(0,580); true");
+						await browser("wait", "[data-detail-nav][data-revealed]");
+						await browser("wait", "--fn", "document.querySelector('[data-detail-nav] > [data-scroll-reveal-strip]').getAnimations().length === 0");
+						const revealed = JSON.parse(await browser("eval", `(() => {
+							const slot = document.querySelector('[data-detail-nav]');
+							const nav = slot.querySelector('nav');
+							return {inert:slot.firstElementChild.inert, height:slot.offsetHeight,
+								top:nav.getBoundingClientRect().top, left:nav.getBoundingClientRect().left};
+						})()`));
+						assert.equal(revealed.inert, false);
+						assert.equal(revealed.height, hidden.height, "navbar reserves its flow height");
+						assert.ok(Math.abs(revealed.top - revealed.left) < 1, "revealed navbar retains its insets");
+						await browser("eval", "window.scrollTo(0,0); true");
+						await browser("wait", "--fn", "!document.querySelector('[data-detail-nav]').hasAttribute('data-floating')");
+					}
 				}
 			}
 		}
