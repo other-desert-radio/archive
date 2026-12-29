@@ -105,6 +105,12 @@ assertions instead of Bun’s default five-second test timeout.
 
 ## Responsive browser checks
 
+For navigation trails, build first, then run
+`bun tests/navigation-trail.browser.mjs` (requires `agent-browser`). It checks
+actual DJ/tag/show labels, repeated visits, refresh, Back/Forward, branching,
+replacement, all four root resets, malformed saved trails and preservation of
+Astro's history fields.
+
 For the split show-details dataset, build first, then run
 `bun tests/show-details.browser.mjs` (requires `agent-browser`). It serves its own
 production fixture and checks browsing and playback selection while details are

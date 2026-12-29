@@ -9,23 +9,7 @@ type Props = {
 
 const { page } = Astro.props;
 const base = getBasePath();
-const title = (() => {
-  switch (page.name) {
-    case "explore":
-    case "history":
-    case "shows":
-    case "djs": {
-      return "archive";
-    }
-    case "dj_page":
-    case "tag_page":
-    case "special_page":
-    case "show_page":
-    case "playlist_page": {
-      return page.name;
-    }
-  }
-})();
+const title = "title" in page ? page.title : undefined;
 ---
 
 <header
@@ -46,7 +30,9 @@ const title = (() => {
       </span>
     </button>
 
-    <span>OTHER DESERT RADIO / {title.toUpperCase()}</span>
+    <span data-navigation-trail data-navigation-label={title}>
+      OTHER DESERT RADIO / ARCHIVE{title ? ` / ${title}` : ""}
+    </span>
   </nav>
   <div class="miniplayer-slot" data-miniplayer-bar>
     <Miniplayer base={base} client:load transition:persist="miniplayer" />
@@ -55,6 +41,10 @@ const title = (() => {
 </header>
 
 <script>
+  import { setupNavigationTrail } from "./navigation-trail";
+
+  setupNavigationTrail();
+
   // Publishes the bar's full height (including bottom safe-area padding) as
   // --miniplayer-height on the root, so BaseLayout can reserve bottom space.
   // The returned cleanup releases the observer when this bar is replaced.

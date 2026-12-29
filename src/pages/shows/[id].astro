@@ -65,7 +65,7 @@ const hydratedTags = hydrateTags(show, tags);
 ---
 
 <BaseLayout
-  page={{ name: "show_page" }}
+  page={{ name: "show_page", title: show.title }}
   title={`${show.title}${djs.length ? ` - ${djs.map((dj) => dj.title).join(", ")}` : ""} | Other Desert Radio`}
   description={description}
   image={show.image_large}

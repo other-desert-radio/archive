@@ -24,7 +24,7 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 ---
 
 <BaseLayout
-  page={{ name: kind === "tag" ? "tag_page" : "special_page", color }}
+  page={{ name: kind === "tag" ? "tag_page" : "special_page", title: item.title, color }}
   title={`${item.title} | Other Desert Radio`}
 >
   <LargeExploreHeader {...entry} />
