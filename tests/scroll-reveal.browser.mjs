@@ -140,6 +140,12 @@ try {
    assert.equal((await geometry()).followerTop, 0, "search stays pinned with a query");
    await evaluate("document.activeElement.blur(); true");
   }
+  // Model viewport expansion reducing the scroll limit before Safari adjusts scrollY.
+  await evaluate("Object.defineProperty(window, 'innerHeight', {configurable:true, value:document.documentElement.scrollHeight}); window.dispatchEvent(new Event('resize')); true");
+  await browser("wait", "--fn", "document.querySelectorAll('[data-scroll-reveal][data-floating]').length === 0");
+  assert.equal(await evaluate("document.querySelector('[data-scroll-reveal-follow]').hasAttribute('data-stuck')"), false, "viewport expansion does not invent negative document offsets");
+  await evaluate("Object.defineProperty(window, 'innerHeight', {configurable:true, value:844}); window.dispatchEvent(new Event('resize')); true");
+  await evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))");
   await scroll(660);
   await settled();
   await evaluate("document.querySelector('#first > div').style.height = '80px'; true");

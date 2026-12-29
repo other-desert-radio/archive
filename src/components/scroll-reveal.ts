@@ -142,7 +142,7 @@ export function setupScrollRevealBehavior(): void {
 			const delta = y - lastY;
 			const layout = entries.map((entry) => ({
 				state: entry,
-				top: entry.header.getBoundingClientRect().top + y,
+				top: entry.header.getBoundingClientRect().top + window.scrollY,
 				height: entry.strip.offsetHeight,
 			}));
 			const resized = layout.some(
@@ -165,7 +165,7 @@ export function setupScrollRevealBehavior(): void {
 					));
 			const followerLayout = followers.map((entry) => ({
 				...entry,
-				top: entry.anchor.getBoundingClientRect().top + y,
+				top: entry.anchor.getBoundingClientRect().top + window.scrollY,
 				height: entry.element.offsetHeight,
 			}));
 			const { revealedHeight, floating, docking } = updateHeaders(
