@@ -17,24 +17,8 @@ const title = "title" in page ? page.title : undefined;
   data-playlist-nav={page.name === "playlist_page" ? "" : undefined}
 >
   <nav aria-label="Navigation title">
-    <button
-      type="button"
-      class="leading-box"
-      data-back
-      aria-label="Back"
-      onclick="history.back()"
-    >
-      <span class="back-label">
-        <span aria-hidden="true">←</span>
-        <b>Back</b>
-      </span>
-    </button>
-
     <span data-navigation-trail data-navigation-label={title}>
-      <a
-        href="https://otherdesertradio.com"
-        aria-label="Visit Other Desert Radio">OTHER DESERT RADIO</a
-      > / <a href={`${base}/`} aria-label="Browse archive">ARCHIVE</a><span
+      <a href={`${base}/`} aria-label="Browse archive">ARCHIVE</a><span
         data-navigation-entries
         >{
           title && (
@@ -114,6 +98,9 @@ const title = "title" in page ? page.title : undefined;
 
   nav {
     pointer-events: auto;
+    min-height: calc(
+      2rem + max(var(--space-xs), env(safe-area-inset-top)) + var(--space-xs)
+    );
     width: 100%;
     max-width: var(--page-max-width);
     margin-inline: auto;
@@ -169,35 +156,9 @@ const title = "title" in page ? page.title : undefined;
     font-size: var(--font-small);
   }
 
-  .leading-box {
-    border: 0;
-    padding: 0;
-    min-height: 2rem;
-    align-items: center;
-    background: transparent;
-    cursor: pointer;
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: row;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .back-label {
-    display: flex;
-    gap: calc(var(--density-unit) * 0.3125);
-    border-bottom: 1px solid transparent;
-  }
-
   @media (hover: hover) and (pointer: fine) {
     [data-navigation-trail] :global(a:hover) {
       text-decoration: underline;
-    }
-    .leading-box:hover {
-      font-weight: bold;
-    }
-    .leading-box:hover .back-label {
-      border-bottom-color: currentColor;
     }
   }
   .miniplayer-slot:has([data-miniplayer], iframe) {

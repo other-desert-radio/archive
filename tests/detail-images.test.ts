@@ -87,7 +87,8 @@ test("built show and DJ detail pages render large artwork with alt text and page
 		assert.match(html, /data-background="explore"/);
 		assert.match(html, /data-kind="special"/);
 		assert.match(html, />special<\/span>/);
-		assert.match(html, /aria-label="Back"/);
+		assert.match(html, /aria-label="Browse archive"/);
+		assert.doesNotMatch(html, /aria-label="Back"|Visit Other Desert Radio/);
 		const related = special.showIds.filter((id) =>
 			shows.some((show) => show.id === id),
 		);

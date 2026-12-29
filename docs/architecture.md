@@ -207,7 +207,9 @@ As routes are added, place them under `src/pages/` using Astro's file-based rout
 ## Related boundaries
 
 Detail navigation displays links to visited pages after
-`OTHER DESERT RADIO / ARCHIVE`. `Page` supplies each detail label explicitly;
+`ARCHIVE`. Detail navigation has no Back button or radio-site prefix; root
+category pages retain their `OTHER DESERT RADIO / ARCHIVE` title.
+`Page` supplies each detail label explicitly;
 `navigation-trail.ts` appends it on client navigation and stores the trail in
 `history.state.odrNavigationTrail` as labels and URLs, preserving Astro's history and scroll fields.
 Back/Forward and refresh restore that entry's trail. Replacing an entry replaces

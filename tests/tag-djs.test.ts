@@ -29,7 +29,7 @@ test("tag pages render only matching DJ cards with names, images and detail link
 	const shows = await fetchShows(pathToFileURL("public/resources/shows.json"));
 	for (const tag of tags.values()) {
 		const html = await readFile(`dist/tags/${tag.id}/index.html`, "utf8");
-		assert.match(html, /<button\b[^>]*\bdata-back\b[^>]*aria-label="Back"/);
+		assert.match(html, /<a\b[^>]*aria-label="Browse archive"/);
 		for (const show of shows.filter((show) => show.tagIds.includes(tag.id))) {
 			assert.ok(html.includes(`href="/shows/${show.id}?fromTag=${tag.id}"`));
 		}

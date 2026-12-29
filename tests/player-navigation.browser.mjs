@@ -491,7 +491,7 @@ for (const [listing, detailSelector] of [
 	const previousPath = evaluate("location.pathname");
 	followLink(detailSelector);
 	markDocument();
-	evaluate("document.querySelector('button[data-back]').click(); true");
+	browser("back");
 	verifyClientNavigation(previousPath);
 	assert.equal(evaluate("location.pathname.replace(/\\/$/, '')"), `${basePath}${listing}`);
 }
@@ -504,7 +504,7 @@ for (const kind of ["shows", "djs"]) {
 	browser("wait", selector);
 	followLink(selector);
 	markDocument();
-	evaluate("document.querySelector('button[data-back]').click(); true");
+	browser("back");
 	verifyClientNavigation(tagPath);
 	assert.equal(evaluate("location.pathname"), tagPath);
 }

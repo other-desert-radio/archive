@@ -43,14 +43,14 @@ try {
 				const previous = `http://127.0.0.1:${server.port}/explore?previous=${kind}`;
 				await browser("open", previous);
 				await browser("eval", `location.href = ${JSON.stringify(`http://127.0.0.1:${server.port}/${kind}/${entity.id}${query}`)}`);
-				await browser("wait", "button[data-back]");
-				assert.equal(await browser("eval", "document.querySelector('button[data-back] b').textContent"), JSON.stringify("Back"));
-				await browser("click", "button[data-back]");
-				await browser("wait", "--fn", `location.href === ${JSON.stringify(previous)}`);
+				await browser("wait", '[data-navigation-trail][data-navigation-label]');
+				assert.equal(await browser("eval", "document.querySelector('a[aria-label=\"Browse archive\"]').textContent"), JSON.stringify("ARCHIVE"));
+				await browser("click", 'a[aria-label="Browse archive"]');
+				await browser("wait", "--fn", `location.pathname === "/"`);
 			}
 		}
 	}
-	console.log("Back returns to the previous page regardless of tag context, catalog failures or unavailable storage.");
+	console.log("ARCHIVE links return to Shows regardless of tag context, catalog failures or unavailable storage.");
 } finally {
 	await browser("close");
 	server.stop(true);

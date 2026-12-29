@@ -287,11 +287,10 @@ async function detailNavigation() {
 			);
 			await browser("wait", selector);
 			touch ??= await touchClient();
-			const previousPath = await evaluate("location.pathname");
-			for (const link of [selector, "nav button.leading-box"]) {
-				const destination = link === selector ? await evaluate(
+			for (const link of [selector, "nav a[aria-label=\"Browse archive\"]"]) {
+				const destination = await evaluate(
 					`new URL(document.querySelector(${JSON.stringify(link)}).href).pathname`,
-				) : previousPath;
+				);
 				const before = requests.filter((path) => path === destination).length;
 				const point = await evaluate(`(() => {
           window.contentReadyAt = undefined;

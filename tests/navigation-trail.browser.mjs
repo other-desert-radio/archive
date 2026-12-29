@@ -28,10 +28,11 @@ const server = serve({
 });
 
 async function expectTrail(labels) {
-	const expected = ["OTHER DESERT RADIO", "ARCHIVE", ...labels].join(" / ");
+	const expected = ["ARCHIVE", ...labels].join(" / ");
 	await browser("wait", "--fn", `document.querySelector('[data-navigation-trail]')?.textContent.replace(/\\s+/g, ' ').trim() === ${JSON.stringify(expected)} && JSON.stringify(history.state?.odrNavigationTrail?.map(entry => entry.label)) === ${JSON.stringify(JSON.stringify(labels))}`);
 	assert.equal(await evaluate("document.querySelector('[data-navigation-trail]').textContent.replace(/\\s+/g, ' ').trim()"), expected);
-	assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[data-navigation-trail] a'), link => link.textContent)"), ["OTHER DESERT RADIO", "ARCHIVE", ...labels]);
+	assert.equal(await evaluate("!!document.querySelector('[data-back], [data-navigation-trail] [aria-label=\"Visit Other Desert Radio\"]')"), false);
+	assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[data-navigation-trail] a'), link => link.textContent)"), ["ARCHIVE", ...labels]);
 	assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[data-navigation-entry]'), link => link.href)"), await evaluate("history.state.odrNavigationTrail.map(entry => entry.href)"));
 }
 
@@ -74,7 +75,7 @@ try {
 		document.querySelector('[data-miniplayer-bar]').append(window.trailPlayerFrame);
 		return true;
 	})()`);
-	await browser("click", "button[data-back]");
+	await browser("back");
 	await expectTrail([dj.title]);
 	await browser("forward");
 	await expectTrail([dj.title, tag.title]);
@@ -103,6 +104,7 @@ try {
 	for (const root of ["/explore", "/", "/djs", "/history"]) {
 		await follow(root);
 		await expectTrail([]);
+		assert.equal(await evaluate("document.querySelector('[data-category-tabs] h1').textContent.replace(/\\s+/g, ' ').trim()"), "OTHER DESERT RADIO / ARCHIVE");
 		await follow(djPath);
 		await expectTrail([dj.title]);
 		await browser("back");

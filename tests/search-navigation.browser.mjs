@@ -144,10 +144,10 @@ async function historyChecks() {
 	await browser("press", "Escape");
 }
 async function sortRestorationChecks() {
-	for (const [label, select, links, returnLink, defaultSort] of [
-		["Browse shows", 'select[aria-label="Sort shows"]', 'main article a[href*="/shows/"]', 'button[data-back]', "newest"],
-		["Browse DJs", 'select[aria-label="Sort DJs"]', 'main h2 a[href*="/djs/"]', 'button[data-back]', "most"],
-		["Explore archive", 'select[aria-label="Sort Explore"]', '[data-explore-tags] a', 'button[data-back]', "most"],
+	for (const [label, select, links, detailNav, defaultSort] of [
+		["Browse shows", 'select[aria-label="Sort shows"]', 'main article a[href*="/shows/"]', '[data-navigation-trail][data-navigation-label]', "newest"],
+		["Browse DJs", 'select[aria-label="Sort DJs"]', 'main h2 a[href*="/djs/"]', '[data-navigation-trail][data-navigation-label]', "most"],
+		["Explore archive", 'select[aria-label="Sort Explore"]', '[data-explore-tags] a', '[data-navigation-trail][data-navigation-label]', "most"],
 	]) {
 		await category(label);
 		await browser("wait", "--fn", `!document.querySelector('${select}').disabled`);
@@ -158,15 +158,12 @@ async function sortRestorationChecks() {
 		await browser("select", select, "za");
 		const rendered = `Array.from(document.querySelectorAll('${links}'), link => link.getAttribute('href'))`;
 		const expected = JSON.parse(await browser("eval", rendered));
-		for (const viaBack of [true, false]) {
-			await browser("click", `${links}[href="${expected[0]}"]`);
-			await browser("wait", returnLink);
-			if (viaBack) await browser("back");
-			else await browser("click", returnLink);
-			await waitForQuery("a");
-			await browser("wait", "--fn", `document.querySelector('${select}')?.value === 'za' && !document.querySelector('${select}').disabled`);
-			assert.deepEqual(JSON.parse(await browser("eval", rendered)), expected);
-		}
+		await browser("click", `${links}[href="${expected[0]}"]`);
+		await browser("wait", detailNav);
+		await browser("back");
+		await waitForQuery("a");
+		await browser("wait", "--fn", `document.querySelector('${select}')?.value === 'za' && !document.querySelector('${select}').disabled`);
+		assert.deepEqual(JSON.parse(await browser("eval", rendered)), expected);
 		await browser("click", 'button[aria-label="Clear search"]');
 		assert.equal(await browser("get", "value", select), defaultSort);
 		await browser("select", select, "za");
@@ -175,7 +172,7 @@ async function sortRestorationChecks() {
 		await browser("wait", "--fn", `document.querySelector('${select}')?.value === '${defaultSort}'`);
 	}
 	await category("Browse shows");
-	console.log("All listing sorts survive Back and return links; clearing and category tabs restore defaults.");
+	console.log("All listing sorts survive browser Back; clearing and category tabs restore defaults.");
 }
 async function sortChecks(shows) {
 	const select = 'select[aria-label="Sort shows"]';
@@ -220,8 +217,8 @@ async function sortChecks(shows) {
 	assert.deepEqual(await ids(), shows.filter(show => /a/i.test(show.title)).slice(0, 20).map(show => show.id));
 	const relevanceIds = await ids();
 	await browser("click", `main article a[href="/shows/${relevanceIds[0]}"]`);
-	await browser("wait", 'button[data-back]');
-	await browser("click", 'button[data-back]');
+	await browser("wait", '[data-navigation-trail][data-navigation-label]');
+	await browser("back");
 	await waitForQuery("a");
 	await browser("wait", "--fn", `document.querySelector('${select}')?.value === 'relevance' && !document.querySelector('${select}').disabled`);
 	assert.deepEqual(await ids(), relevanceIds);
@@ -237,7 +234,7 @@ async function sortChecks(shows) {
 	const destination = await browser("eval", `document.querySelectorAll('${links}')[25].getAttribute('href')`);
 	const scroll = Number(await browser("eval", "scrollY"));
 	await browser("click", `main article a[href="${destination}"]`);
-	await browser("wait", 'button[data-back]');
+	await browser("wait", '[data-navigation-trail][data-navigation-label]');
 	await browser("back");
 	await waitForQuery("a");
 	await browser("wait", "--fn", `document.querySelectorAll('${links}').length >= ${before.length} && Math.abs(scrollY - ${scroll}) < 2`);
@@ -271,8 +268,8 @@ try {
 		await browser("eval", "window.searchNavigationDocument = true");
 		await detailAndBack('main article a[href*="/shows/"]', shows[0].title);
 		await browser("click", 'main article a[href*="/shows/"]');
-		await browser("wait", 'button[data-back]');
-		await browser("click", 'button[data-back]');
+		await browser("wait", '[data-navigation-trail][data-navigation-label]');
+		await browser("back");
 		await waitForQuery(shows[0].title);
 		assert.equal(await browser("get", "value", 'select[aria-label="Sort shows"]'), "relevance");
 		await category("Browse DJs");
@@ -310,7 +307,7 @@ try {
 		await browser("press", "Enter");
 		await browser("wait", input);
 		await browser("fill", input, "retained-playlist-query");
-		await browser("click", 'button[data-back]');
+		await browser("back");
 		await browser("wait", likedPlaylist);
 		await browser("forward");
 		await waitForQuery("retained-playlist-query");
