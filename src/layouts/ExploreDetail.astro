@@ -26,10 +26,8 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
   returning_page="explore"
   title={`${item.title} | Other Desert Radio`}
 >
-  <div data-explore-header={kind} data-scroll-reveal data-scroll-reveal-mask data-scroll-reveal-sticky={kind === "tag" ? "" : undefined}>
-    <div data-scroll-reveal-strip>
-      <LargeExploreHeader {...entry} />
-    </div>
+  <div class="explore-header">
+    <LargeExploreHeader {...entry} />
   </div>
 
   {
@@ -72,18 +70,8 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 </BaseLayout>
 
 <style>
-  [data-explore-header] > [data-scroll-reveal-strip] {
+  .explore-header {
     padding-block: var(--space-md);
-  }
-
-  [data-explore-header="tag"][data-floating]:not([data-expanded]) > [data-scroll-reveal-strip] {
-    padding-block: 0;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-explore-header="tag"][data-floating][data-animated] > [data-scroll-reveal-strip] {
-      transition: top var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1), padding var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1);
-    }
   }
 
   section,
@@ -99,10 +87,6 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 
   .dj-row {
     min-height: var(--space-lg);
-  }
-
-  :global([data-explore-header="tag"][data-expanded]) ~ .dj-row {
-    background-color: transparent;
   }
 
   .shows-grid {

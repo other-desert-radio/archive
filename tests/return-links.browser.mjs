@@ -88,26 +88,9 @@ try {
 						await browser("eval", "(() => { document.querySelector('main').style.minHeight = '2400px'; document.activeElement?.blur(); const row = document.querySelector('.horizontal-scroll'); window.revealTestY = Math.max(600, row ? row.previousElementSibling.getBoundingClientRect().top + scrollY + 200 : 0); window.scrollTo(0,window.revealTestY); return true; })()");
 						await browser("wait", "[data-detail-nav][data-floating]:not([data-revealed])");
 						await browser("wait", "--fn", "[...document.querySelectorAll('[data-scroll-reveal-strip], .horizontal-scroll')].every(el => el.getAnimations({subtree:true}).length === 0)");
-						if (path.startsWith("tags/")) {
-							const compact = JSON.parse(await browser("eval", `(() => {
-								const slot = document.querySelector('[data-explore-header]');
-								const block = slot.querySelector('.large-explore-header');
-								const rect = block.getBoundingClientRect();
-								return {top:rect.top,left:rect.left,right:rect.right,bottom:rect.bottom,
-									font:parseFloat(getComputedStyle(slot.querySelector('h1')).fontSize),
-									rowTop:document.querySelector('.dj-row').getBoundingClientRect().top,
-									rowBackground:getComputedStyle(document.querySelector('.dj-row')).backgroundColor};
-							})()`));
-							assert.ok(Math.abs(compact.font-layout.exploreFont/4) < 0.1, "downscroll compacts the tag font");
-							assert.equal(compact.top, 0, "compact tag touches viewport top");
-							assert.equal(compact.left, 0);
-							assert.ok(Math.abs(compact.right-width) < 1);
-							assert.ok(Math.abs(compact.rowTop-compact.bottom) < 2, "DJs touch the compact tag");
-							assert.equal(compact.rowBackground, "rgb(255, 255, 255)");
-						}
 						const hidden = JSON.parse(await browser("eval", `(() => {
 							const slot = document.querySelector('[data-detail-nav]');
-							const title = document.querySelector('[data-dj-header], [data-explore-header]');
+							const title = document.querySelector('[data-dj-header]');
 							return {inert:slot.firstElementChild.inert, height:slot.offsetHeight,
 								titleHeight:title?.offsetHeight, titleHidden:title?.firstElementChild.inert};
 						})()`));
@@ -165,31 +148,14 @@ try {
 						}
 						if (path.startsWith("tags/") || path.startsWith("specials/")) {
 							const block = JSON.parse(await browser("eval", `(() => {
-								const slot = document.querySelector('[data-explore-header]');
-								const rect = slot.firstElementChild.getBoundingClientRect();
-								const colored = slot.querySelector('.large-explore-header').getBoundingClientRect();
-								return {text:slot.querySelector('h1').textContent, height:slot.offsetHeight,
-									revealed:slot.hasAttribute('data-revealed'), top:rect.top,
-									topGap:colored.top-rect.top, bottomGap:rect.bottom-colored.bottom,
-									font:parseFloat(getComputedStyle(slot.querySelector('h1')).fontSize),
-									left:colored.left, right:colored.right,
-									rowTop:document.querySelector('.dj-row')?.getBoundingClientRect().top,
-									bottom:colored.bottom,
-									rowBackground:document.querySelector('.dj-row') ? getComputedStyle(document.querySelector('.dj-row')).backgroundColor : null,
-									navbarBottom:document.querySelector('[data-detail-nav]').firstElementChild.getBoundingClientRect().bottom};
+								const header = document.querySelector('.large-explore-header');
+								return {bottom:header.getBoundingClientRect().bottom,
+									font:parseFloat(getComputedStyle(header.querySelector('h1')).fontSize),
+									inReveal:!!header.closest('[data-scroll-reveal]')};
 							})()`));
-							assert.equal(block.text, path.startsWith("tags/") ? tag.title : special.title);
-							assert.equal(block.revealed, true, "large Explore block returns on upscroll");
-							assert.equal(block.height, hidden.titleHeight, "Explore block reserves its flow height");
-							assert.ok(Math.abs(block.top-block.navbarBottom) < 1, "Explore block reveals below navbar");
-							assert.ok(block.topGap > 0, "gap separates navbar and colored Explore block");
-							if (path.startsWith("tags/")) {
-								assert.ok(Math.abs(block.font-layout.exploreFont) < 0.1, "upscroll restores the large font");
-								assert.ok(Math.abs(block.topGap-block.bottomGap) < 1, "expanded tag retains its normal gaps");
-								assert.equal(block.rowBackground, "rgba(0, 0, 0, 0)", "DJs are transparent during expanded reveal");
-							} else {
-								assert.ok(Math.abs(block.topGap-block.bottomGap) < 1, "special block retains both gaps");
-							}
+							assert.equal(block.inReveal, false, "Explore header is ordinary page content");
+							assert.ok(block.bottom < 0, "Explore header stays scrolled out on upscroll");
+							assert.ok(Math.abs(block.font-layout.exploreFont) < 0.1, "Explore header does not resize");
 						}
 						await browser("eval", "window.scrollTo(0,0); true");
 						await browser("wait", "--fn", "!document.querySelector('[data-detail-nav]').hasAttribute('data-floating')");

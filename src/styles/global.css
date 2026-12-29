@@ -169,10 +169,7 @@ body:has([data-scroll-reveal-mask]) main::before {
 	transition: clip-path var(--scroll-reveal-duration, 240ms)
 		cubic-bezier(0.22, 1, 0.36, 1);
 }
-body:has([data-scroll-reveal-mask][data-docking]) main::before,
-html[data-scroll-reveal-tracking]
-	body:has([data-scroll-reveal-mask])
-	main::before {
+body:has([data-scroll-reveal-mask][data-docking]) main::before {
 	transition: none;
 }
 body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
@@ -244,14 +241,6 @@ body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 	}
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	[data-scroll-reveal-sticky][data-floating]:not([data-docking])
-		> [data-scroll-reveal-strip] {
-		transition: top var(--scroll-reveal-duration, 240ms)
-			cubic-bezier(0.22, 1, 0.36, 1);
-	}
-}
-
 [data-scroll-reveal-anchor] {
 	display: block;
 	height: 0;
@@ -267,7 +256,6 @@ body:has([data-scroll-reveal]) [data-scroll-reveal-follow] {
 		cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html[data-scroll-reveal-tracking] [data-scroll-reveal-follow],
 body:has([data-scroll-reveal]) [data-scroll-reveal-follow][data-docking] {
 	transition: none;
 }
