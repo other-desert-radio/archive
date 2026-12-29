@@ -95,9 +95,13 @@ uses a transparent background over the extended page-background mask while the
 name is revealed, and a white background when pinned on its own. Explore detail tag and special blocks also join the
 reveal stack beneath the navbar, with their DJ row following below. Their reveal
 strip includes `--space-md` padding above and below the colored block, preserving
-both gaps in normal flow. Floating tags use quarter-size text and full-width
-color, retain the top gap below navigation, and remove the bottom gap before the
-DJ row. The original large heading height remains reserved in the document. Special
+both gaps in normal flow. On tag details, `data-scroll-reveal-sticky` keeps the tag pinned while the navbar
+is hidden. Downscroll uses quarter-size text and full-width color at the viewport
+top, with no gap before the DJs. Upscroll reveals the navbar, restores the large
+tag and its spacing, and makes the DJ row transparent over the background mask.
+The controller tracks the strip's rendered bottom during resizing so the row and
+mask remain aligned; the original flow height stays reserved. Detail movement
+uses 400ms with the same easing as category tabs, which retain 240ms. Special
 blocks keep their normal presentation during reveal.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.

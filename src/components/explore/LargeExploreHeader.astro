@@ -23,6 +23,7 @@ const { item, kind } = entry;
     --explore-title-size: clamp(2rem, 7vw, calc(var(--density-unit) * 8));
     position: relative;
     width: fit-content;
+    min-width: 0;
     max-width: 100%;
     padding-block: var(--space-lg);
     padding-left: max(
@@ -83,12 +84,11 @@ const { item, kind } = entry;
     font-size: calc(var(--explore-title-size) / 4);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .large-explore-header {
-      min-width: 0;
+    :global([data-explore-header="tag"][data-animated]) .large-explore-header {
       transition: min-width var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1), padding var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    h1 {
+    :global([data-explore-header="tag"][data-animated]) h1 {
       transition: font-size var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1);
     }
   }

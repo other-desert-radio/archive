@@ -109,6 +109,10 @@ export function setupScrollRevealBehavior(): void {
 					"data-expanded",
 					state.sticky && isFloating && visible,
 				);
+				header.toggleAttribute(
+					"data-animated",
+					isFloating && (header.hasAttribute("data-animated") || visible),
+				);
 				const visualHeight =
 					state.floating === isFloating &&
 					wasExpanded === header.hasAttribute("data-expanded")
@@ -125,10 +129,7 @@ export function setupScrollRevealBehavior(): void {
 					floatingHeight += visualHeight;
 				}
 				header.toggleAttribute("data-docking", isDocking);
-				header.toggleAttribute(
-					"data-animated",
-					isFloating && (header.hasAttribute("data-animated") || visible),
-				);
+
 				header.toggleAttribute("data-revealed", isRevealed || focused);
 				strip.inert = isFloating && !isRevealed;
 				if (isRevealed) {

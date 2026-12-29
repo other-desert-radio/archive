@@ -61,6 +61,8 @@ try {
 			if (!storageUnavailable) {
 				for (const width of [320, 332, 600, 601, 750, 1440, 1920]) {
 					await browser("set", "viewport", String(width), "900");
+					await browser("eval", "window.scrollTo(0,0); true");
+					await browser("wait", "--fn", "!document.querySelector('[data-detail-nav]').hasAttribute('data-floating') && [...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.getAnimations({subtree:true}).length === 0)");
 					const layout = JSON.parse(await browser("eval", `(() => {
 						window.scrollTo(0, 0);
 						const nav = document.querySelector('[data-site-header] nav');
@@ -85,6 +87,24 @@ try {
 					if (width === 320 || width === 1440) {
 						await browser("eval", "(() => { document.querySelector('main').style.minHeight = '2400px'; document.activeElement?.blur(); const row = document.querySelector('.horizontal-scroll'); window.revealTestY = Math.max(600, row ? row.previousElementSibling.getBoundingClientRect().top + scrollY + 200 : 0); window.scrollTo(0,window.revealTestY); return true; })()");
 						await browser("wait", "[data-detail-nav][data-floating]:not([data-revealed])");
+						await browser("wait", "--fn", "[...document.querySelectorAll('[data-scroll-reveal-strip], .horizontal-scroll')].every(el => el.getAnimations({subtree:true}).length === 0)");
+						if (path.startsWith("tags/")) {
+							const compact = JSON.parse(await browser("eval", `(() => {
+								const slot = document.querySelector('[data-explore-header]');
+								const block = slot.querySelector('.large-explore-header');
+								const rect = block.getBoundingClientRect();
+								return {top:rect.top,left:rect.left,right:rect.right,bottom:rect.bottom,
+									font:parseFloat(getComputedStyle(slot.querySelector('h1')).fontSize),
+									rowTop:document.querySelector('.dj-row').getBoundingClientRect().top,
+									rowBackground:getComputedStyle(document.querySelector('.dj-row')).backgroundColor};
+							})()`));
+							assert.ok(Math.abs(compact.font-layout.exploreFont/4) < 0.1, "downscroll compacts the tag font");
+							assert.equal(compact.top, 0, "compact tag touches viewport top");
+							assert.equal(compact.left, 0);
+							assert.ok(Math.abs(compact.right-width) < 1);
+							assert.ok(Math.abs(compact.rowTop-compact.bottom) < 2, "DJs touch the compact tag");
+							assert.equal(compact.rowBackground, "rgb(255, 255, 255)");
+						}
 						const hidden = JSON.parse(await browser("eval", `(() => {
 							const slot = document.querySelector('[data-detail-nav]');
 							const title = document.querySelector('[data-dj-header], [data-explore-header]');
@@ -98,8 +118,8 @@ try {
 							const row = document.querySelector('.horizontal-scroll');
 							if (!row) return [];
 							const frames = []; const start = performance.now();
-							while (performance.now() - start < 350) {
-								await new Promise(resolve => requestAnimationFrame(resolve));
+							while (performance.now() - start < 500) {
+								await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
 								const strips = [...document.querySelectorAll('[data-scroll-reveal][data-floating][data-revealed] > [data-scroll-reveal-strip]')];
 								if (!strips.length) continue;
 								const mask = getComputedStyle(document.querySelector('main'), '::before');
@@ -113,7 +133,7 @@ try {
 							assert.ok(motion.every(frame => frame.aboveMask), `${path}: sticky row background stays above the reveal mask`);
 						}
 						await browser("wait", "[data-detail-nav][data-revealed]");
-						await browser("wait", "--fn", "[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.getAnimations().length === 0)");
+						await browser("wait", "--fn", "[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.getAnimations({subtree:true}).length === 0)");
 						const revealed = JSON.parse(await browser("eval", `(() => {
 							const slot = document.querySelector('[data-detail-nav]');
 							const nav = slot.querySelector('nav');
@@ -155,6 +175,7 @@ try {
 									left:colored.left, right:colored.right,
 									rowTop:document.querySelector('.dj-row')?.getBoundingClientRect().top,
 									bottom:colored.bottom,
+									rowBackground:document.querySelector('.dj-row') ? getComputedStyle(document.querySelector('.dj-row')).backgroundColor : null,
 									navbarBottom:document.querySelector('[data-detail-nav]').firstElementChild.getBoundingClientRect().bottom};
 							})()`));
 							assert.equal(block.text, path.startsWith("tags/") ? tag.title : special.title);
@@ -163,11 +184,9 @@ try {
 							assert.ok(Math.abs(block.top-block.navbarBottom) < 1, "Explore block reveals below navbar");
 							assert.ok(block.topGap > 0, "gap separates navbar and colored Explore block");
 							if (path.startsWith("tags/")) {
-								assert.ok(Math.abs(block.font-layout.exploreFont / 4) < 0.1, "floating tag font is one quarter of its flow size");
-								assert.equal(block.left, 0);
-								assert.ok(Math.abs(block.right-width) < 1, "floating tag color spans the viewport");
-								assert.ok(Math.abs(block.bottomGap) < 1, "no gap below floating tag");
-								assert.ok(Math.abs(block.rowTop-block.bottom) < 2, "DJ row touches the compact tag");
+								assert.ok(Math.abs(block.font-layout.exploreFont) < 0.1, "upscroll restores the large font");
+								assert.ok(Math.abs(block.topGap-block.bottomGap) < 1, "expanded tag retains its normal gaps");
+								assert.equal(block.rowBackground, "rgba(0, 0, 0, 0)", "DJs are transparent during expanded reveal");
 							} else {
 								assert.ok(Math.abs(block.topGap-block.bottomGap) < 1, "special block retains both gaps");
 							}

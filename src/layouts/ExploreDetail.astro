@@ -81,7 +81,7 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-explore-header="tag"][data-floating] > [data-scroll-reveal-strip] {
+    [data-explore-header="tag"][data-floating][data-animated] > [data-scroll-reveal-strip] {
       transition: top var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1), padding var(--scroll-reveal-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
@@ -99,6 +99,10 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 
   .dj-row {
     min-height: var(--space-lg);
+  }
+
+  :global([data-explore-header="tag"][data-expanded]) ~ .dj-row {
+    background-color: transparent;
   }
 
   .shows-grid {

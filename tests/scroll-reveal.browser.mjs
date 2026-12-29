@@ -120,7 +120,7 @@ try {
   await scroll(0);
   const flow = await geometry();
   const pageHeight = await evaluate("document.documentElement.scrollHeight");
-  await evaluate("(() => { const compactStyle = document.createElement('style'); compactStyle.textContent = '#second[data-floating] > div {height:24px}'; document.head.append(compactStyle); return true; })()");
+  await evaluate("(() => { const compactStyle = document.createElement('style'); compactStyle.textContent = '#second[data-floating]:not([data-expanded]) > div {height:24px}'; document.head.append(compactStyle); return true; })()");
   await scroll(600);
   assert.equal((await geometry()).secondHeight, flow.secondHeight, "compact strip preserves its natural placeholder");
   assert.equal(await evaluate("document.documentElement.scrollHeight"), pageHeight, "compression does not change page height");
@@ -132,6 +132,21 @@ try {
   assert.equal(compact.followerTop, compact.secondBottom, "follower sits below compact presentation");
   await scroll(0);
   assert.equal((await geometry()).secondVisualHeight, flow.secondVisualHeight, "return to flow restores full size");
+  await evaluate("document.dispatchEvent(new Event('astro:before-swap')); document.querySelector('#second').setAttribute('data-scroll-reveal-sticky',''); document.dispatchEvent(new Event('astro:page-load')); true");
+  await scroll(600);
+  await settled();
+  assert.equal((await geometry()).secondTop, 0, "persistent strip pins to viewport top without navbar");
+  assert.equal((await geometry()).total, 24);
+  assert.equal(await evaluate("document.querySelector('#second > div').inert"), false);
+  await scroll(580);
+  await settled();
+  assert.equal((await geometry()).total, 176, "upscroll expands persistent strip beneath navbar");
+  assert.equal((await geometry()).followerTop, (await geometry()).secondBottom);
+  await scroll(600);
+  await settled();
+  assert.equal((await geometry()).total, 24, "downscroll compacts persistent strip and hides navbar");
+  assert.equal((await geometry()).secondTop, 0);
+  await scroll(0);
  }
  console.log("Reusable strips stack, preserve flow height, follow focus/resize, dock, opt out of masking and clean up across navigation.");
 } finally { await browser("close"); server.stop(true); }
