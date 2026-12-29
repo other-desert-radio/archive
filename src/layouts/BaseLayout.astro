@@ -9,7 +9,6 @@ type Props = {
   description?: string | undefined;
   image?: string | undefined;
   page: Page;
-  returning_page: "shows" | "djs" | "home" | "explore" | "history";
 };
 
 const {
@@ -17,7 +16,6 @@ const {
   description,
   image,
   page = { name: "shows" },
-  returning_page = "home",
 } = Astro.props;
 import "../styles/global.css";
 import "../styles/styles.css";
@@ -105,7 +103,7 @@ const isExplorePage =
   </head>
   <body transition:animate="none">
     <div class="site-background" aria-hidden="true"></div>
-    <Navigation page={page} returning_page={returning_page}>
+    <Navigation page={page}>
       <slot name="category-tabs" slot="category-tabs" />
     </Navigation>
     <main

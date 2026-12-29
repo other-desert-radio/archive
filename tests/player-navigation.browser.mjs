@@ -488,8 +488,11 @@ for (const [listing, detailSelector] of [
 ]) {
 	browser("open", `${base}${listing}/`);
 	browser("wait", detailSelector);
+	const previousPath = evaluate("location.pathname");
 	followLink(detailSelector);
-	followLink("nav a.leading-box");
+	markDocument();
+	evaluate("document.querySelector('button[data-back]').click(); true");
+	verifyClientNavigation(previousPath);
 	assert.equal(evaluate("location.pathname.replace(/\\/$/, '')"), `${basePath}${listing}`);
 }
 
@@ -500,8 +503,9 @@ for (const kind of ["shows", "djs"]) {
 	const selector = `a[href^='${basePath}/${kind}/'][href*='fromTag=']`;
 	browser("wait", selector);
 	followLink(selector);
-	browser("wait", "--fn", `document.querySelector('[data-tag-return]').pathname === ${JSON.stringify(tagPath)}`);
-	followLink("[data-tag-return]");
+	markDocument();
+	evaluate("document.querySelector('button[data-back]').click(); true");
+	verifyClientNavigation(tagPath);
 	assert.equal(evaluate("location.pathname"), tagPath);
 }
 console.log("Show, DJ and tag details preserve the document on entry and return, including fromTag context.");

@@ -334,7 +334,7 @@ try {
   );
   await browser("forward");
   await browser("wait", 'section[aria-label="Playlist shows"]');
-  await browser("click", 'a[aria-label="Return to history"]');
+  await browser("click", 'button[data-back]');
   await browser("wait", `a[href="/playlists/?id=${id}"]`);
   await browser("back");
   await browser("wait", 'section[aria-label="Playlist shows"]');

@@ -127,16 +127,16 @@ For playlist header reveal and content insets, build first, then run
 `bun tests/playlist-scroll.browser.mjs`. It checks floating search, title/action
 alignment, rename focus, mobile focus, and controller rebinding after navigation.
 
-For return-link independence from runtime catalogs, build first, then run
-`bun tests/tag-return.browser.mjs`. It verifies direct show/DJ visits with failed
-catalog requests and unavailable IndexedDB, plus invalid-tag fallback links.
+For Back navigation independence from runtime catalogs, build first, then run
+`bun tests/tag-return.browser.mjs`. It verifies show/DJ Back buttons return to the previous page with failed
+catalog requests and unavailable IndexedDB, regardless of tag query parameters.
 
 For player navigation and the viewport background, start `bun run preview`
 after building, then run `bun tests/player-navigation.browser.mjs` (requires
 `agent-browser`). The browser regression uses a same-origin iframe to verify
 its document and playback marker survive category-tab and back/forward
 navigation without reloading. Detail links must preserve the document and playback
-and return links must restore the correct category/tag destination.
+and Back buttons must restore the previous page.
 It also checks viewport background sizing and
 horizontal overflow at 320px, 332px, 750px and 1440px. Physical iOS rendering
 and external Mixcloud playback require a device check.

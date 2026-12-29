@@ -100,7 +100,7 @@ try {
  }
  await evaluate("document.activeElement?.blur(); window.scrollTo(0,0); true");
  await browser("click", 'main a[href*="/shows/"]');
- await browser("wait", "[data-tag-return]");
+ await browser("wait", "button[data-back]");
  assert.equal(await evaluate("document.querySelector('[data-site-header]') === window.retainedPlaylistHeader"), true);
  assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), false, "detail navigation clears retained playlist state");
  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header]')).position"), "sticky");
@@ -109,7 +109,7 @@ try {
  await browser("wait", "[data-playlist-header]");
  assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true);
  await evaluate("window.scrollTo(0,0); true");
- await browser("click", 'a[aria-label="Return to history"]');
+ await browser("click", 'button[data-back]');
  await browser("wait", "[data-category-tabs]");
  await browser("back");
  await browser("wait", "[data-playlist-header]");

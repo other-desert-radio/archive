@@ -38,21 +38,19 @@ try {
 	const dj = (await file("public/resources/djs_brief.json").json()).data[0];
 	for (const storageUnavailable of [false, true]) {
 		denyStorage = storageUnavailable;
-		for (const [kind, entity, fallback] of [["shows", show, "/"], ["djs", dj, "/djs"]]) {
-			for (const [query, href, label] of [
-				[`?fromTag=${tag.id}`, `/tags/${tag.id}`, tag.title.toUpperCase()],
-				["?fromTag=invalid", fallback, kind.toUpperCase()],
-			]) {
-				await browser("open", `http://127.0.0.1:${server.port}/${kind}/${entity.id}${query}`);
-				await browser("wait", "--fn", `(() => {
-					const link = document.querySelector('[data-tag-return]');
-					return link?.pathname === ${JSON.stringify(href)} && link.querySelector('b').textContent === ${JSON.stringify(label)};
-				})()`);
-				assert.equal(await browser("eval", "document.querySelector('[data-tag-return]').pathname"), JSON.stringify(href));
+		for (const [kind, entity] of [["shows", show], ["djs", dj]]) {
+			for (const query of [`?fromTag=${tag.id}`, "?fromTag=invalid"]) {
+				const previous = `http://127.0.0.1:${server.port}/explore?previous=${kind}`;
+				await browser("open", previous);
+				await browser("eval", `location.href = ${JSON.stringify(`http://127.0.0.1:${server.port}/${kind}/${entity.id}${query}`)}`);
+				await browser("wait", "button[data-back]");
+				assert.equal(await browser("eval", "document.querySelector('button[data-back] b').textContent"), JSON.stringify("Back"));
+				await browser("click", "button[data-back]");
+				await browser("wait", "--fn", `location.href === ${JSON.stringify(previous)}`);
 			}
 		}
 	}
-	console.log("Direct show/DJ returns resolve from built HTML with failed catalog requests and unavailable IndexedDB; invalid tags retain listing defaults.");
+	console.log("Back returns to the previous page regardless of tag context, catalog failures or unavailable storage.");
 } finally {
 	await browser("close");
 	server.stop(true);
