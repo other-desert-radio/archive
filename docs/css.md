@@ -102,7 +102,8 @@ navbar, with the sticky tag row following their combined height. The DJ tag row
 uses a transparent background over the extended page-background mask while the
 name is revealed, and a white background when pinned on its own. Explore detail tag and special blocks keep their large size: they scroll away
 on downscroll and reveal beneath the navbar on upscroll. Their strip preserves
-`--space-md` spacing above and below the block, with a transparent DJ row over the
+`--space-md` spacing above and below the block (no top spacing on iOS at 600px
+and below), with a transparent DJ row over the
 extended background mask. Compact resizing and permanently pinned tag modes are
 not part of this behavior. Detail reveal movement uses 400ms with the same easing as
 category tabs, which retain 240ms.

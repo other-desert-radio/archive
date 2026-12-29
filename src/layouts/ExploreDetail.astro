@@ -121,6 +121,12 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
   }
 
   @media (max-width: 600px) {
+    @supports (-webkit-touch-callout: none) {
+      [data-explore-header] > [data-scroll-reveal-strip] {
+        padding-top: 0;
+      }
+    }
+
     .shows-grid {
       gap: var(--space-sm);
     }
