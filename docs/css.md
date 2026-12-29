@@ -96,8 +96,9 @@ while the image loads. `BaseLayout` selects the background on the root element. 
 the same image, and `viewport-fit=cover` allows it to
 extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
-Detail navigation uses a transparent background, black text, compact vertical spacing,
-and the same width cap and page insets as the category tab strip.
+Detail navigation uses compact vertical spacing and the same width cap and page
+insets as the category tab strip. On tag detail pages, its background matches the
+tag color.
 
 Player-specific layout and iframe persistence are documented in
 [Miniplayer](miniplayer.md).

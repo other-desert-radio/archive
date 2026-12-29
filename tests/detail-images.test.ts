@@ -106,6 +106,10 @@ test("built show and DJ detail pages render large artwork with alt text and page
 	const tag = tags.values().next().value;
 	assert.ok(tag);
 	const tagHtml = await readFile(`dist/tags/${tag.id}/index.html`, "utf8");
+	const tagNav = tagHtml.match(
+		/<nav\b[^>]*aria-label="Navigation title"[^>]*>/,
+	)?.[0];
+	assert.ok(tagNav?.includes(`background-color:${tag.color}`));
 	assert.match(tagHtml, /data-kind="tag"/);
 	assert.doesNotMatch(tagHtml, />special<\/span>|fromSpecial=/);
 });

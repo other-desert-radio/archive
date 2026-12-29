@@ -16,7 +16,10 @@ const title = "title" in page ? page.title : undefined;
   data-site-header
   data-playlist-nav={page.name === "playlist_page" ? "" : undefined}
 >
-  <nav aria-label="Navigation title">
+  <nav
+    aria-label="Navigation title"
+    style={page.name === "tag_page" ? { backgroundColor: page.color } : undefined}
+  >
     <span data-navigation-trail data-navigation-label={title}>
       <a href={`${base}/`} aria-label="Browse archive">ARCHIVE</a><span
         data-navigation-entries
