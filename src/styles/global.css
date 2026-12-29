@@ -31,6 +31,7 @@
 }
 
 :root {
+	--safari-content-offset: 0px;
 	--site-background-color: white;
 	--site-background-image: url("/backgrounds/background-white.webp");
 	font-family: "Space Mono", monospace;
@@ -75,7 +76,28 @@ html {
 }
 
 body {
+	padding-top: var(--safari-content-offset);
 	min-height: 100vh;
+}
+
+.safari-status-bar-tint {
+	display: none;
+	position: fixed;
+	inset: 0 0 auto;
+	height: var(--safari-content-offset);
+	z-index: 101;
+	pointer-events: none;
+	background-color: var(--status-bar-color);
+}
+
+@supports (-webkit-touch-callout: none) {
+	:root {
+		--safari-content-offset: max(0.5rem, env(safe-area-inset-top, 0px));
+	}
+
+	.safari-status-bar-tint {
+		display: block;
+	}
 }
 
 /* Keep the image in front of the root canvas, behind the page content. */
@@ -178,6 +200,7 @@ body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 			calc(
 				100% -
 				var(--scroll-reveal-height, 0px) -
+				var(--safari-content-offset) -
 				var(--scroll-reveal-follow-height, 0px) -
 				var(--space-xs) -
 				env(safe-area-inset-top, 0px)
@@ -209,7 +232,7 @@ body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 
 [data-scroll-reveal][data-floating] > [data-scroll-reveal-strip] {
 	position: fixed;
-	inset: var(--reveal-offset, 0px) 0 auto;
+	inset: calc(var(--reveal-offset, 0px) + var(--safari-content-offset)) 0 auto;
 	transform: translateY(calc(-1 * var(--reveal-travel, var(--reveal-height))));
 	visibility: hidden;
 }
@@ -249,7 +272,7 @@ body:has([data-scroll-reveal-mask][data-floating][data-revealed]) main::before {
 
 body:has([data-scroll-reveal]) [data-scroll-reveal-follow] {
 	position: sticky;
-	top: env(safe-area-inset-top, 0px);
+	top: calc(env(safe-area-inset-top, 0px) + var(--safari-content-offset));
 	z-index: 50;
 	transform: translateY(var(--reveal-follow-offset, 0px));
 	transition: transform var(--scroll-reveal-duration, 240ms)

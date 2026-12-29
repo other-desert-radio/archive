@@ -8,11 +8,12 @@ import { build, file, serve } from "bun";
 
 const { Response } = globalThis;
 const exec = promisify(execFile);
-const bundle = await build({ entrypoints: ["src/components/scroll-reveal.ts"], target: "browser" });
+const bundle = await build({ entrypoints: ["src/components/scroll-reveal.ts", "src/utils/status-bar.ts"], target: "browser" });
 assert.ok(bundle.success, bundle.logs.join("\n"));
 const server = serve({ hostname: "127.0.0.1", port: 0, fetch(request) {
  const path = new URL(request.url).pathname;
- if (path === "/controller.js") return new Response(bundle.outputs[0]);
+ if (path === "/controller.js") return new Response(bundle.outputs.find(output => output.path.endsWith("/scroll-reveal.js")));
+ if (path === "/status-bar.js") return new Response(bundle.outputs.find(output => output.path.endsWith("/status-bar.js")));
  if (path === "/global.css") return new Response(file("src/styles/global.css"));
  if (path === "/styles.css") return new Response(file("src/styles/styles.css"));
  if (path.startsWith("/fonts/") || path.startsWith("/backgrounds/")) return new Response(file(`public${path}`));
@@ -24,7 +25,8 @@ const server = serve({ hostname: "127.0.0.1", port: 0, fetch(request) {
  <div style="height:40px"></div>
  <div id="second" data-scroll-reveal><div data-scroll-reveal-strip><input aria-label="Strip field"></div></div>
  <span data-scroll-reveal-anchor></span><div data-scroll-reveal-follow><input aria-label="Follower field"></div>
- <main></main><script type="module">import {setupScrollRevealBehavior} from '/controller.js'; setupScrollRevealBehavior();</script>`, {headers:{'Content-Type':'text/html'}});
+ <div class="safari-status-bar-tint" aria-hidden="true"></div>
+ <main></main><script type="module">import {setupScrollRevealBehavior} from '/controller.js'; import {updateStatusBar} from '/status-bar.js'; setupScrollRevealBehavior(); updateStatusBar(); document.addEventListener('status-bar:update', updateStatusBar); document.addEventListener('astro:page-load', updateStatusBar);</script>`, {headers:{'Content-Type':'text/html'}});
 }});
 async function browser(...args) {
  return (await exec("agent-browser", ["--session", "scroll-reveal", ...args])).stdout.trim();
@@ -57,7 +59,10 @@ try {
   await evaluate("window.publishedRevealHeights = []; document.addEventListener('scroll-reveal:change', () => publishedRevealHeights.push(parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-height')))); true");
   await evaluate(`(() => { const original = window.matchMedia.bind(window); window.matchMedia = query => query === '(any-pointer: coarse)' ? {matches: ${width !== 1440}} : original(query); return true; })()`);
   const initial = await geometry();
-  assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#000000", "visible navbar makes status bar black");
+  await evaluate("document.querySelector('.safari-status-bar-tint').style.display = 'block'; true");
+  assert.equal(await evaluate("document.querySelector('.safari-status-bar-tint').getBoundingClientRect().height"), 0, "zero safe-area inset must not add a tint strip over page content");
+  await evaluate("document.querySelector('.safari-status-bar-tint').style.removeProperty('display'); true");
+  assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#ffcc00", "page color applies regardless of navbar visibility");
   assert.equal(await evaluate("getComputedStyle(document.documentElement).backgroundImage.includes('background-white')"), true, "Safari bottom area retains the white page background");
   await evaluate("document.documentElement.dataset.background = 'explore'; true");
   assert.equal(await evaluate("getComputedStyle(document.documentElement).backgroundColor"), "rgb(205, 194, 187)", "Safari bottom area retains the Explore brown background");
@@ -65,17 +70,19 @@ try {
   await scroll(600);
   assert.equal(await evaluate("[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.inert)"), true);
   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#ffcc00", "hidden navbar restores page color");
-  await evaluate("const player = document.createElement('div'); player.dataset.miniplayer = ''; player.dataset.presentation = 'fullscreen'; document.body.append(player); true");
+  await evaluate("const player = document.createElement('div'); player.dataset.miniplayer = ''; player.dataset.presentation = 'fullscreen'; document.body.append(player); document.dispatchEvent(new Event('status-bar:update')); true");
+  assert.equal(await evaluate("document.querySelector('.safari-status-bar-tint').style.getPropertyValue('--status-bar-color')"), "#000000", "fullscreen tint updates without scrolling");
   await scroll(620);
   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#000000", "fullscreen overrides hidden navbar");
-  await evaluate("document.querySelector('[data-miniplayer]').remove(); true");
+  await evaluate("document.querySelector('[data-miniplayer]').remove(); document.dispatchEvent(new Event('status-bar:update')); true");
   await scroll(640);
   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#ffcc00", "closing fullscreen restores page color");
   for (const color of ["#ffffff", "#cdc2bb"]) {
-   await evaluate(`(() => { document.querySelector('[name=theme-color]').dataset.pageColor = '${color}'; const player = document.createElement('div'); player.dataset.miniplayer = ''; player.dataset.presentation = 'fullscreen'; document.body.append(player); return true; })()`);
+   await evaluate(`(() => { document.querySelector('[name=theme-color]').dataset.pageColor = '${color}'; const player = document.createElement('div'); player.dataset.miniplayer = ''; player.dataset.presentation = 'fullscreen'; document.body.append(player); document.dispatchEvent(new Event('status-bar:update')); return true; })()`);
    await scroll(660);
    assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#000000", "fullscreen overrides white and Explore backgrounds");
-   await evaluate("document.querySelector('[data-miniplayer]').remove(); true");
+   await evaluate("document.querySelector('[data-miniplayer]').remove(); document.dispatchEvent(new Event('status-bar:update')); true");
+   assert.equal(await evaluate("document.querySelector('.safari-status-bar-tint').style.getPropertyValue('--status-bar-color')"), color, "dismissal restores top tint without scrolling");
    await scroll(680);
    assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), color, "dismissal restores the page color");
    await scroll(640);
@@ -174,6 +181,15 @@ try {
   await scroll(580);
   await settled();
   assert.equal((await geometry()).total, 176, "page load rebinds the coordinator");
+  await evaluate("document.documentElement.style.setProperty('--safari-content-offset', '8px'); document.querySelector('.safari-status-bar-tint').style.display = 'block'; true");
+  await scroll(0);
+  assert.equal(await evaluate("document.body.getBoundingClientRect().top + parseFloat(getComputedStyle(document.body).paddingTop)"), 8, "page content reserves the tint height");
+  assert.equal(await evaluate("document.querySelector('.safari-status-bar-tint').getBoundingClientRect().height"), 8, "tint minimum height is restored");
+  await scroll(600);
+  await scroll(580);
+  await settled();
+  assert.equal((await geometry()).firstTop, 8, "revealed navigation stays below tint");
+  assert.equal((await geometry()).followerTop, (await geometry()).secondBottom, "sticky follower stays aligned with offset navigation");
  }
  console.log("Reusable strips stack, preserve flow height, follow focus/resize, dock, opt out of masking and clean up across navigation.");
 } finally { await browser("close"); server.stop(true); }

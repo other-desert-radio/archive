@@ -27,13 +27,15 @@
   `--container-grid-padding-bottom` and the bottom safe-area inset. Listing
   components must not duplicate that padding.
 
-The shared status-bar updater synchronizes `theme-color` with black detail
-navigation and fullscreen playback. Scroll reveal, player
-presentation changes, and page navigation refresh that state; hidden detail
-navigation restores the page's metadata color. The root canvas and fixed
-page-background layer retain the page background beneath Safari's controls.
-Closing fullscreen restores the current navbar color, or white/Explore brown
-when no black navbar is visible (tag and special details retain their item color).
+Status bar colors are configured in `src/utils/status-bar.ts`: Shows, DJs and
+Saved use white; Explore uses `#cdc2bb`; all detail pages use black. Fullscreen
+playback overrides the page color with black; dismissal restores the configured
+page color. Scrolling does not change it. `theme-color` and an iOS fixed top-edge
+`.safari-status-bar-tint` share this color. The root canvas and fixed background
+layer retain the white/Explore background beneath Safari's bottom controls.
+The tint has a minimum height of `0.5rem`. The shared `--safari-content-offset`
+reserves its height above page content, floating navigation, sticky rows and
+fullscreen player controls on iOS.
 
 ## Breakpoints
 

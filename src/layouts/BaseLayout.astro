@@ -1,4 +1,5 @@
 ---
+import { statusBarColors } from "../utils/status-bar";
 import { metadataText } from "../utils/metadata-text";
 import { getBasePath } from "../utils/get-base-path";
 import { ClientRouter } from "astro:transitions";
@@ -54,10 +55,8 @@ const isExplorePage =
     />
     <meta
       name="theme-color"
-      content="#000000"
-      data-page-color={page.name === "tag_page" || page.name === "special_page"
-        ? page.color
-        : isExplorePage ? "#cdc2bb" : "#ffffff"}
+      content={statusBarColors[page.name]}
+      data-page-color={statusBarColors[page.name]}
     />
     <title>{title}</title>
     <meta name="apple-mobile-web-app-title" content="Other Desert Radio" />
@@ -107,6 +106,7 @@ const isExplorePage =
   </head>
   <body transition:animate="none">
     <div class="site-background" aria-hidden="true"></div>
+    <div class="safari-status-bar-tint" aria-hidden="true" style={{ "--status-bar-color": statusBarColors[page.name] }}></div>
     <Navigation returning_page={returning_page}>
       <slot name="category-tabs" slot="category-tabs" />
     </Navigation>

@@ -1,5 +1,3 @@
-import { updateStatusBar } from "../utils/status-bar";
-
 type HeaderState = {
 	header: HTMLElement;
 	strip: HTMLElement;
@@ -139,10 +137,14 @@ export function setupScrollRevealBehavior(): void {
 		const update = () => {
 			frame = 0;
 			const y = scrollPosition();
+			const topOffset = Number.parseFloat(
+				getComputedStyle(document.body).paddingTop,
+			);
 			const delta = y - lastY;
 			const layout = entries.map((entry) => ({
 				state: entry,
-				top: entry.header.getBoundingClientRect().top + window.scrollY,
+				top:
+					entry.header.getBoundingClientRect().top + window.scrollY - topOffset,
 				height: entry.strip.offsetHeight,
 			}));
 			const resized = layout.some(
@@ -165,7 +167,8 @@ export function setupScrollRevealBehavior(): void {
 					));
 			const followerLayout = followers.map((entry) => ({
 				...entry,
-				top: entry.anchor.getBoundingClientRect().top + window.scrollY,
+				top:
+					entry.anchor.getBoundingClientRect().top + window.scrollY - topOffset,
 				height: entry.element.offsetHeight,
 			}));
 			const { revealedHeight, floating, docking } = updateHeaders(
@@ -194,7 +197,6 @@ export function setupScrollRevealBehavior(): void {
 				"--scroll-reveal-follow-height",
 				`${followerHeight}px`,
 			);
-			updateStatusBar();
 		};
 		function schedule() {
 			if (!frame) {
