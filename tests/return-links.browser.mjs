@@ -65,7 +65,8 @@ try {
 						window.scrollTo(0, 0);
 						const nav = document.querySelector('[data-site-header] nav');
 						const rect = nav.getBoundingClientRect();
-						return {top:rect.top, left:rect.left, right:rect.right, width:rect.width,
+						const tagTitle = document.querySelector('.large-explore-header h1');
+						return {exploreFont:tagTitle ? parseFloat(getComputedStyle(tagTitle).fontSize) : null, top:rect.top, left:rect.left, right:rect.right, width:rect.width,
 							label:nav.lastElementChild.textContent, inset:parseFloat(getComputedStyle(nav).paddingLeft),
 							overflow:document.documentElement.scrollWidth > innerWidth};
 					})()`));
@@ -150,6 +151,10 @@ try {
 								return {text:slot.querySelector('h1').textContent, height:slot.offsetHeight,
 									revealed:slot.hasAttribute('data-revealed'), top:rect.top,
 									topGap:colored.top-rect.top, bottomGap:rect.bottom-colored.bottom,
+									font:parseFloat(getComputedStyle(slot.querySelector('h1')).fontSize),
+									left:colored.left, right:colored.right,
+									rowTop:document.querySelector('.dj-row')?.getBoundingClientRect().top,
+									bottom:colored.bottom,
 									navbarBottom:document.querySelector('[data-detail-nav]').firstElementChild.getBoundingClientRect().bottom};
 							})()`));
 							assert.equal(block.text, path.startsWith("tags/") ? tag.title : special.title);
@@ -157,7 +162,15 @@ try {
 							assert.equal(block.height, hidden.titleHeight, "Explore block reserves its flow height");
 							assert.ok(Math.abs(block.top-block.navbarBottom) < 1, "Explore block reveals below navbar");
 							assert.ok(block.topGap > 0, "gap separates navbar and colored Explore block");
-							assert.ok(Math.abs(block.topGap-block.bottomGap) < 1, "equal gaps above and below the colored Explore block");
+							if (path.startsWith("tags/")) {
+								assert.ok(Math.abs(block.font-layout.exploreFont / 4) < 0.1, "floating tag font is one quarter of its flow size");
+								assert.equal(block.left, 0);
+								assert.ok(Math.abs(block.right-width) < 1, "floating tag color spans the viewport");
+								assert.ok(Math.abs(block.bottomGap) < 1, "no gap below floating tag");
+								assert.ok(Math.abs(block.rowTop-block.bottom) < 2, "DJ row touches the compact tag");
+							} else {
+								assert.ok(Math.abs(block.topGap-block.bottomGap) < 1, "special block retains both gaps");
+							}
 						}
 						await browser("eval", "window.scrollTo(0,0); true");
 						await browser("wait", "--fn", "!document.querySelector('[data-detail-nav]').hasAttribute('data-floating')");

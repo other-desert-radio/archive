@@ -18,7 +18,16 @@ export function setupScrollRevealBehavior(): void {
 				":scope > [data-scroll-reveal-strip]",
 			);
 			return strip
-				? [{ header, strip, floating: false, height: strip.offsetHeight }]
+				? [
+						{
+							header,
+							strip,
+							floating: false,
+							sticky: header.hasAttribute("data-scroll-reveal-sticky"),
+							height: strip.offsetHeight,
+							flowHeight: strip.offsetHeight,
+						},
+					]
 				: [];
 		});
 		if (!entries.length) {
@@ -56,7 +65,7 @@ export function setupScrollRevealBehavior(): void {
 				height: entry.strip.offsetHeight,
 			}));
 			const resized = layout.some(
-				({ state, height }) => state.height !== height,
+				({ state, height }) => !state.floating && state.height !== height,
 			);
 			if (delta && !resized) {
 				distance = scrollDirectionDistance(distance, delta);
@@ -87,32 +96,47 @@ export function setupScrollRevealBehavior(): void {
 			let floating = false;
 			for (const { state, top, height } of layout) {
 				const { header, strip } = state;
-				const threshold = top + height - stackHeight;
-				const returning = state.floating && visible && y > top - stackHeight;
+				const flowHeight = state.floating ? state.flowHeight : height;
+				const threshold = top + flowHeight - stackHeight;
+				const show = visible || state.sticky;
+				const returning = state.floating && show && y > top - stackHeight;
 				const isFloating = y >= threshold || returning;
 				const isDocking = y < threshold;
-				const isRevealed = isFloating && visible;
-				header.style.setProperty("--reveal-height", `${height}px`);
+				const isRevealed = isFloating && show;
+				const wasExpanded = header.hasAttribute("data-expanded");
+				header.toggleAttribute("data-floating", isFloating);
+				header.toggleAttribute(
+					"data-expanded",
+					state.sticky && isFloating && visible,
+				);
+				const visualHeight =
+					state.floating === isFloating &&
+					wasExpanded === header.hasAttribute("data-expanded")
+						? height
+						: strip.offsetHeight;
+				state.flowHeight = isFloating ? flowHeight : visualHeight;
+				// A compact floating strip must not shrink its original place in the page.
+				header.style.setProperty("--reveal-height", `${state.flowHeight}px`);
 				header.style.setProperty(
 					"--reveal-offset",
-					`${isFloating ? floatingHeight : 0}px`,
+					`${isFloating ? (state.sticky ? stackHeight : floatingHeight) : 0}px`,
 				);
-				if (isFloating) {
-					floatingHeight += height;
+				if (isFloating && !state.sticky) {
+					floatingHeight += visualHeight;
 				}
 				header.toggleAttribute("data-docking", isDocking);
 				header.toggleAttribute(
 					"data-animated",
+					"data-expanded",
 					isFloating && (header.hasAttribute("data-animated") || visible),
 				);
-				header.toggleAttribute("data-floating", isFloating);
 				header.toggleAttribute("data-revealed", isRevealed || focused);
-				strip.inert = isFloating && !visible;
+				strip.inert = isFloating && !isRevealed;
 				if (isRevealed) {
-					stackHeight += height;
+					stackHeight += visualHeight;
 				}
 				state.floating = isFloating;
-				state.height = height;
+				state.height = visualHeight;
 				floating ||= isFloating;
 				docking ||= isDocking;
 			}
@@ -123,19 +147,34 @@ export function setupScrollRevealBehavior(): void {
 			if (!floating) {
 				revealed = false;
 			}
+			const tracking = entries.some(
+				({ sticky, floating }) => sticky && floating,
+			);
+			root.toggleAttribute("data-scroll-reveal-tracking", tracking);
+			const visibleHeight = tracking
+				? Math.max(
+						0,
+						...entries
+							.filter(
+								({ header, floating }) =>
+									floating && header.hasAttribute("data-revealed"),
+							)
+							.map(({ strip }) => strip.getBoundingClientRect().bottom),
+					)
+				: stackHeight;
 			let followerHeight = 0;
 			for (const { element, top, height } of followerLayout) {
 				const follows = element.hasAttribute("data-scroll-reveal-follow");
 				const stuck = follows
-					? stackHeight > 0 || y > top + 1
-					: y + stackHeight > top + 1;
+					? visibleHeight > 0 || y > top + 1
+					: y + visibleHeight > top + 1;
 				if (follows) {
 					element.toggleAttribute("data-stuck", stuck);
-					element.toggleAttribute("data-revealed", stackHeight > 0);
+					element.toggleAttribute("data-revealed", visibleHeight > 0);
 					element.toggleAttribute("data-docking", docking);
 					element.style.setProperty(
 						"--reveal-follow-offset",
-						`${Math.max(0, stackHeight - Math.max(0, top - y))}px`,
+						`${Math.max(0, visibleHeight - Math.max(0, top - y))}px`,
 					);
 				}
 				if (stuck) {
@@ -144,15 +183,25 @@ export function setupScrollRevealBehavior(): void {
 			}
 			if (
 				root.style.getPropertyValue("--scroll-reveal-height") !==
-				`${stackHeight}px`
+				`${visibleHeight}px`
 			) {
-				root.style.setProperty("--scroll-reveal-height", `${stackHeight}px`);
+				root.style.setProperty("--scroll-reveal-height", `${visibleHeight}px`);
 				document.dispatchEvent(new Event("scroll-reveal:change"));
 			}
 			root.style.setProperty(
 				"--scroll-reveal-follow-height",
 				`${followerHeight}px`,
 			);
+			if (
+				tracking &&
+				entries.some(({ strip }) =>
+					strip
+						.getAnimations({ subtree: true })
+						.some((animation) => animation.playState === "running"),
+				)
+			) {
+				schedule();
+			}
 		};
 		function schedule() {
 			if (!frame) {
@@ -176,9 +225,15 @@ export function setupScrollRevealBehavior(): void {
 				schedule();
 			}
 		}
-		const observer = new ResizeObserver(() => {
-			// Resizing placeholders can move scrollY through browser scroll anchoring.
-			lastY = scrollPosition();
+		const observer = new ResizeObserver((changes) => {
+			// Fixed-strip resizing does not move page content; placeholder resizing can.
+			if (
+				changes.some(
+					({ target }) => !entries.some(({ strip }) => strip === target),
+				)
+			) {
+				lastY = scrollPosition();
+			}
 			schedule();
 		});
 		for (const { header, strip } of entries) {
@@ -210,6 +265,7 @@ export function setupScrollRevealBehavior(): void {
 					"data-revealed",
 					"data-docking",
 					"data-animated",
+					"data-expanded",
 				]) {
 					header.removeAttribute(name);
 				}
@@ -224,6 +280,7 @@ export function setupScrollRevealBehavior(): void {
 				}
 				element.style.removeProperty("--reveal-follow-offset");
 			}
+			root.removeAttribute("data-scroll-reveal-tracking");
 			root.style.removeProperty("--scroll-reveal-height");
 			root.style.removeProperty("--scroll-reveal-follow-height");
 		};

@@ -164,6 +164,9 @@ body:has([data-scroll-reveal-mask]) main::before {
 	clip-path: inset(0 0 100%);
 	transition: clip-path 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+html[data-scroll-reveal-tracking]
+	body:has([data-scroll-reveal-mask])
+	main::before,
 body:has([data-scroll-reveal-mask][data-docking]) main::before {
 	transition: none;
 }
@@ -249,6 +252,7 @@ body:has([data-scroll-reveal]) [data-scroll-reveal-follow] {
 	transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html[data-scroll-reveal-tracking] [data-scroll-reveal-follow],
 body:has([data-scroll-reveal]) [data-scroll-reveal-follow][data-docking] {
 	transition: none;
 }

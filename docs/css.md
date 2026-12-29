@@ -95,7 +95,10 @@ uses a transparent background over the extended page-background mask while the
 name is revealed, and a white background when pinned on its own. Explore detail tag and special blocks also join the
 reveal stack beneath the navbar, with their DJ row following below. Their reveal
 strip includes `--space-md` padding above and below the colored block, preserving
-both gaps in flow and during reveal.
+both gaps in normal flow. Floating tags use quarter-size text and full-width
+color, retain the top gap below navigation, and remove the bottom gap before the
+DJ row. The original large heading height remains reserved in the document. Special
+blocks keep their normal presentation during reveal.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
 Category pages omit the black detail navbar and place the archive title inside the
