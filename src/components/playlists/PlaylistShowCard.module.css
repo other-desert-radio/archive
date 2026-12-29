@@ -36,7 +36,8 @@
 }
 
 .note-text {
-	padding: 0 var(--space-sm) var(--space-sm);
+	border-top: 1px solid #ddd;
+	padding: var(--space-sm);
 	white-space: pre-wrap;
 }
 
