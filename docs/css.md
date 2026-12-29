@@ -67,7 +67,8 @@ while the strip scrolls away and returns as part of a fixed stack on upscroll.
 Floating strips retain their offsets while hidden and share one travel distance,
 so the stack moves together with the same easing as a single category strip.
 Sticky card-row offsets animate with that easing too; docking and reduced motion
-keep their immediate handoff.
+keep their immediate handoff. Sticky card rows share the search follower layer
+above the background mask and below revealed titles.
 A sticky follower uses `data-scroll-reveal-follow` immediately after an empty
 `data-scroll-reveal-anchor` element; its offset follows the revealed stack.
 Movement, focus pinning, inert state, resizing and Astro cleanup belong to the
@@ -86,7 +87,9 @@ controls and storage notice. Detail navigation uses the same reveal markers on
 every detail page. On playlist details the navbar and title/actions reveal in
 document order, with search below their combined height; neither remains pinned
 while scrolling downward. DJ detail names use the same reveal markers below the
-navbar, with the sticky tag row following their combined height.
+navbar, with the sticky tag row following their combined height. The DJ tag row
+uses a transparent background while the name is revealed and a white background
+when pinned on its own.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
 Category pages omit the black detail navbar and place the archive title inside the

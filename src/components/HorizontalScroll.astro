@@ -55,7 +55,7 @@ const { label, class: className, gap = "var(--space-xs)", ...rest } = Astro.prop
     will-change: transform;
     /* Overlap the revealed stack to avoid a seam from fractional-pixel rounding. */
     top: calc(var(--scroll-sticky-top, 0px) - 1px);
-    z-index: 2;
+    z-index: 50;
     background-color: transparent;
     transition: background-color 200ms ease;
     display: flex;

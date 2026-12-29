@@ -33,10 +33,13 @@ const server = serve({
 	},
 });
 try {
-	const tag = (await file("public/resources/tags.json").json()).data[0];
+	const tags = (await file("public/resources/tags.json").json()).data;
 	const special = (await file("public/resources/specials.json").json()).data[0];
 	const show = (await file("public/resources/shows.json").json()).data[0];
 	const dj = (await file("public/resources/djs_brief.json").json()).data[0];
+	const profile = (await file(`public/resources/djs/${dj.id}.json`).json()).data;
+	const tag = tags.find(tag => profile.tagIds.includes(tag.id));
+	assert.ok(tag, "Explore fixture must include a DJ row");
 	for (const storageUnavailable of [false, true]) {
 		denyStorage = storageUnavailable;
 		for (const [path, href, label] of [
@@ -79,7 +82,7 @@ try {
 					assert.equal(layout.overflow, false, `${path} at ${width}px: no overflow`);
 					if (width >= 750) assert.ok(layout.width < width / 2, "navbar fits its contents");
 					if (width === 320 || width === 1440) {
-						await browser("eval", "document.querySelector('main').style.minHeight = '2400px'; document.activeElement?.blur(); window.scrollTo(0,600); true");
+						await browser("eval", "(() => { document.querySelector('main').style.minHeight = '2400px'; document.activeElement?.blur(); const row = document.querySelector('.horizontal-scroll'); window.revealTestY = Math.max(600, row ? row.previousElementSibling.getBoundingClientRect().top + scrollY + 200 : 0); window.scrollTo(0,window.revealTestY); return true; })()");
 						await browser("wait", "[data-detail-nav][data-floating]:not([data-revealed])");
 						const hidden = JSON.parse(await browser("eval", `(() => {
 							const slot = document.querySelector('[data-detail-nav]');
@@ -89,7 +92,25 @@ try {
 						})()`));
 						assert.equal(hidden.inert, true, "hidden navbar cannot receive focus");
 						if (path.startsWith("djs/")) assert.equal(hidden.titleHidden, true, "DJ name scrolls away with navbar");
-						await browser("eval", "window.scrollTo(0,580); true");
+						const motion = JSON.parse(await browser("eval", `(async () => {
+							window.scrollTo(0, window.revealTestY - 20);
+							const row = document.querySelector('.horizontal-scroll');
+							if (!row) return [];
+							const frames = []; const start = performance.now();
+							while (performance.now() - start < 350) {
+								await new Promise(resolve => requestAnimationFrame(resolve));
+								const strips = [...document.querySelectorAll('[data-scroll-reveal][data-floating][data-revealed] > [data-scroll-reveal-strip]')];
+								if (!strips.length) continue;
+								const mask = getComputedStyle(document.querySelector('main'), '::before');
+								frames.push({gap:row.getBoundingClientRect().top-strips.at(-1).getBoundingClientRect().bottom,
+									aboveMask:mask.content === 'none' || Number(getComputedStyle(row).zIndex) > Number(mask.zIndex)});
+							}
+							return frames;
+						})()`));
+						if (motion.length) {
+							assert.ok(motion.every(frame => Math.abs(frame.gap + 1) < 2), `${path}: sticky row moves with the reveal stack throughout animation`);
+							assert.ok(motion.every(frame => frame.aboveMask), `${path}: sticky row background stays above the reveal mask`);
+						}
 						await browser("wait", "[data-detail-nav][data-revealed]");
 						await browser("wait", "--fn", "[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.getAnimations().length === 0)");
 						const revealed = JSON.parse(await browser("eval", `(() => {
@@ -108,10 +129,12 @@ try {
 								return {text:slot.querySelector('h1').textContent, height:slot.offsetHeight,
 									revealed:slot.hasAttribute('data-revealed'), top:rect.top, bottom:rect.bottom,
 									navbarBottom:document.querySelector('[data-detail-nav]').firstElementChild.getBoundingClientRect().bottom,
-									tagOffset:parseFloat(document.querySelector('.dj-tags').style.getPropertyValue('--scroll-sticky-top'))};
+									tagOffset:parseFloat(document.querySelector('.dj-tags').style.getPropertyValue('--scroll-sticky-top')),
+									tagBackground:getComputedStyle(document.querySelector('.dj-tags')).backgroundColor};
 							})()`));
 							assert.equal(title.text, dj.title);
 							assert.equal(title.revealed, true);
+							assert.equal(title.tagBackground, "rgba(0, 0, 0, 0)", "DJ tags are transparent beside the revealed name");
 							assert.equal(title.height, hidden.titleHeight, "DJ name reserves its flow height");
 							assert.ok(Math.abs(title.top-title.navbarBottom) < 1, "DJ name reveals below navbar");
 							assert.ok(Math.abs(title.tagOffset-title.bottom) < 1, "DJ tags follow the navbar and name");

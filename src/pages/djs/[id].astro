@@ -147,6 +147,10 @@ const hydratedTags = hydrateTags(dj, tags);
     margin-bottom: var(--space-md);
   }
 
+  :global([data-dj-header][data-revealed]) ~ .dj-tags {
+    background-color: transparent;
+  }
+
   @media (max-width: 750px) {
     .dj-grid {
       column-gap: var(--space-sm);
