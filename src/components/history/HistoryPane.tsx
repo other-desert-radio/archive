@@ -146,7 +146,8 @@ type Params = {
 const renderRecord = ({ record, showStore }: Params) => {
 	const show = showStore.get(record.showId);
 	if (!show) {
-		return <div key={record.showId}>missing show id {record.showId}</div>;
+		console.error(`Missing show id ${record.showId} in playback history`);
+		return null;
 	}
 
 	return <HistoryShowCard key={record.showId} show={show} record={record} />;
