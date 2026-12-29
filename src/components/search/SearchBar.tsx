@@ -119,6 +119,7 @@ export default function SearchBar({
 			<span data-scroll-reveal-anchor aria-hidden="true" />
 			<search
 				data-archive-search
+				data-search-category={historyCategory}
 				data-scroll-reveal-follow
 				ref={root}
 				className={styles["search"]}

@@ -112,7 +112,8 @@ removes the search offset without a trailing animation or background wipe. At 60
 and reveals the tabs without scrolling the page. Search and tabs stay pinned
 while search has focus; after blur, normal directional hiding resumes. Astro navigation rebinds the controller and clears reveal offsets.
 Search inputs and adjacent sort controls share transparent backgrounds in flow,
-white backgrounds while floating, and the same floating shadow. Focus gives only
+white backgrounds while floating, and the same floating shadow. Explore search
+and sort controls keep white backgrounds in every state. Focus gives only
 the focused control a white background and inset border emphasis.
 Navigation items wrap naturally when
 their combined widths exceed the available space. Keep the return link together, and
