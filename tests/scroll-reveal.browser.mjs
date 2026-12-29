@@ -50,11 +50,12 @@ async function geometry() {
  })()`);
 }
 try {
- for (const width of [390, 1440]) {
+ for (const width of [390, 1024, 1440]) {
   await browser("set", "viewport", String(width), "844");
   await browser("open", String(server.url));
   await browser("wait", "--fn", "document.querySelector('#second').style.getPropertyValue('--reveal-height') === '96px'");
   await evaluate("window.publishedRevealHeights = []; document.addEventListener('scroll-reveal:change', () => publishedRevealHeights.push(parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-height')))); true");
+  await evaluate(`(() => { const original = window.matchMedia.bind(window); window.matchMedia = query => query === '(any-pointer: coarse)' ? {matches: ${width !== 1440}} : original(query); return true; })()`);
   const initial = await geometry();
   assert.equal(await evaluate("document.querySelector('[name=theme-color]').content"), "#000000", "visible navbar makes status bar black");
   assert.equal(await evaluate("getComputedStyle(document.documentElement).backgroundImage.includes('background-white')"), true, "Safari bottom area retains the white page background");
@@ -115,7 +116,7 @@ try {
   await evaluate("document.activeElement.blur(); true");
   await scroll(680);
   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 0, "downscroll hides after blur");
-  if (width === 390) {
+  if (width !== 1440) {
    await evaluate("document.querySelector('[data-scroll-reveal-follow] input').focus({preventScroll:true}); document.querySelector('[data-scroll-reveal-follow] input').click(); true");
    await settled();
    assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 2, "focus reveals full tabs");

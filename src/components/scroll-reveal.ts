@@ -158,7 +158,7 @@ export function setupScrollRevealBehavior(): void {
 			}
 			const focused =
 				entries.some(({ strip }) => strip.contains(document.activeElement)) ||
-				(window.matchMedia("(max-width: 600px)").matches &&
+				(window.matchMedia("(any-pointer: coarse)").matches &&
 					followers.some(({ element }) =>
 						element.contains(document.activeElement),
 					));
@@ -203,7 +203,7 @@ export function setupScrollRevealBehavior(): void {
 		function revealFromMobileInput(event: MouseEvent) {
 			const target = event.target;
 			if (
-				window.matchMedia("(max-width: 600px)").matches &&
+				window.matchMedia("(any-pointer: coarse)").matches &&
 				entries.some(({ floating }) => floating) &&
 				target instanceof HTMLInputElement &&
 				followers.some(
@@ -248,7 +248,7 @@ export function setupScrollRevealBehavior(): void {
 				const target = document.activeElement;
 				if (
 					Math.abs((event.touches[0]?.clientY ?? touchY) - touchY) >= 8 &&
-					window.matchMedia("(max-width: 600px)").matches &&
+					window.matchMedia("(any-pointer: coarse)").matches &&
 					target instanceof HTMLInputElement &&
 					followers.some(({ element }) => element.contains(target)) &&
 					!followers.some(({ element }) =>
