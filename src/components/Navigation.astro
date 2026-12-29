@@ -4,75 +4,43 @@ import type { Page } from "../types/page";
 
 type Props = {
   page: Page;
-  returning_page: "shows" | "djs" | "home" | "explore" | "saved";
+  returning_page?: "shows" | "djs" | "explore" | "saved" | undefined;
 };
 
 const { page, returning_page } = Astro.props;
 const base = getBasePath();
-const returnLabel = {
-  shows: "SHOWS",
-  djs: "DJs",
-  saved: "SAVED",
-  explore: "EXPLORE",
-  home: "HOME",
+const returnLink = returning_page && {
+  shows: { label: "SHOWS", href: `${base}/` },
+  djs: { label: "DJs", href: `${base}/djs` },
+  saved: { label: "SAVED", href: `${base}/saved` },
+  explore: { label: "EXPLORE", href: `${base}/explore` },
 }[returning_page];
-const returnHref = (() => {
-  switch (returning_page) {
-    case "shows": {
-      return `${base}/`;
-    }
-    case "djs":
-      return `${base}/djs`;
-    case "saved":
-      return `${base}/saved`;
-    case "explore":
-      return `${base}/explore`;
-    case "home":
-      return "https://otherdesertradio.com";
-  }
-})();
-
-const title = (() => {
-  switch (page.name) {
-    case "explore":
-    case "saved":
-    case "shows":
-    case "djs": {
-      return "archive";
-    }
-    case "dj_page":
-    case "tag_page":
-    case "special_page":
-    case "show_page":
-    case "playlist_page": {
-      return page.name;
-    }
-  }
-})();
 ---
 
 <header
   data-site-header
   data-playlist-nav={page.name === "playlist_page" ? "" : undefined}
 >
-  <nav
-    aria-label="Navigation title"
-    style={page.name === "tag_page" || page.name === "special_page"
-      ? { backgroundColor: page.color }
-      : undefined}
-  >
-    <a
-      class="leading-box"
-      title={`Return to ${returnLabel}`}
-      aria-label={`Return to ${returnLabel}`}
-      href={returnHref}
+  {returnLink && (
+    <nav
+      aria-label="Navigation title"
+      style={page.name === "tag_page" || page.name === "special_page"
+        ? { backgroundColor: page.color }
+        : undefined}
     >
-      <span aria-hidden="true">←</span>
-      <b>{returnLabel}</b>
-    </a>
+      <a
+        class="leading-box"
+        title={`Return to ${returnLink.label}`}
+        aria-label={`Return to ${returnLink.label}`}
+        href={returnLink.href}
+      >
+        <span aria-hidden="true">←</span>
+        <b>{returnLink.label}</b>
+      </a>
 
-    <span>OTHER DESERT RADIO / {title.toUpperCase()}</span>
-  </nav>
+      <span>OTHER DESERT RADIO / {page.name.toUpperCase()}</span>
+    </nav>
+  )}
   <slot name="category-tabs" />
 </header>
 
@@ -112,10 +80,6 @@ const title = (() => {
   nav > span {
     min-width: 0;
     max-width: 100%;
-  }
-
-  header:has([data-category-tabs]) > nav {
-    display: none;
   }
 
   header:has([data-category-tabs]),

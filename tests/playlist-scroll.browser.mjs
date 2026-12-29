@@ -109,7 +109,7 @@ try {
  await browser("wait", "[data-playlist-header]");
  assert.equal(await evaluate("document.querySelector('[data-site-header]').hasAttribute('data-playlist-nav')"), true);
  await evaluate("window.scrollTo(0,0); true");
- await browser("click", 'a[aria-label="Return to Saved"]');
+ await browser("click", 'a[aria-label="Return to SAVED"]');
  await browser("wait", "[data-category-tabs]");
  await browser("back");
  await browser("wait", "[data-playlist-header]");

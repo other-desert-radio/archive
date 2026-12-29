@@ -9,7 +9,7 @@ type Props = {
   description?: string | undefined;
   image?: string | undefined;
   page: Page;
-  returning_page: "shows" | "djs" | "home" | "explore" | "saved";
+  returning_page?: "shows" | "djs" | "explore" | "saved" | undefined;
 };
 
 const {
@@ -17,7 +17,7 @@ const {
   description,
   image,
   page = { name: "shows" },
-  returning_page = "home",
+  returning_page,
 } = Astro.props;
 import "../styles/global.css";
 import "../styles/styles.css";

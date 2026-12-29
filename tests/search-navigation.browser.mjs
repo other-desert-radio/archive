@@ -147,7 +147,7 @@ async function sortRestorationChecks() {
 	for (const [label, select, links, returnLink, defaultSort] of [
 		["Browse shows", 'select[aria-label="Sort shows"]', 'main article a[href*="/shows/"]', 'nav a.leading-box', "newest"],
 		["Browse DJs", 'select[aria-label="Sort DJs"]', 'main h2 a[href*="/djs/"]', 'nav a.leading-box', "most"],
-		["Explore archive", 'select[aria-label="Sort Explore"]', '[data-explore-tags] a', 'a[aria-label="Return to Explore"]', "most"],
+		["Explore archive", 'select[aria-label="Sort Explore"]', '[data-explore-tags] a', 'a[aria-label="Return to EXPLORE"]', "most"],
 	]) {
 		await category(label);
 		await browser("wait", "--fn", `!document.querySelector('${select}').disabled`);
@@ -310,7 +310,7 @@ try {
 		await browser("press", "Enter");
 		await browser("wait", input);
 		await browser("fill", input, "retained-playlist-query");
-		await browser("click", 'a[aria-label="Return to Saved"]');
+		await browser("click", 'a[aria-label="Return to SAVED"]');
 		await browser("wait", likedPlaylist);
 		await browser("back");
 		await waitForQuery("retained-playlist-query");

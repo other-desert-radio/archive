@@ -40,11 +40,11 @@ try {
 	for (const storageUnavailable of [false, true]) {
 		denyStorage = storageUnavailable;
 		for (const [path, href, label] of [
-			[`shows/${show.id}`, "/", "Shows"],
+			[`shows/${show.id}`, "/", "SHOWS"],
 			[`djs/${dj.id}`, "/djs", "DJs"],
-			[`tags/${tag.id}`, "/explore", "Explore"],
-			[`specials/${special.id}`, "/explore", "Explore"],
-			["playlists/?id=liked", "/saved", "Saved"],
+			[`tags/${tag.id}`, "/explore", "EXPLORE"],
+			[`specials/${special.id}`, "/explore", "EXPLORE"],
+			["playlists/?id=liked", "/saved", "SAVED"],
 		]) {
 			const url = new URL(path, server.url);
 			url.searchParams.set("fromTag", String(tag.id));

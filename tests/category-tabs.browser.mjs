@@ -52,7 +52,7 @@ try {
    const initial = await state();
    assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true, `${path} at ${width}px has no overflow`);
    assert.equal(initial.floating, false);
-   assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-site-header] > nav')).display"), "none", "category pages hide the navbar");
+   assert.equal(await evaluate("document.querySelector('[data-site-header] > nav')"), null, "category pages omit the navbar");
    assert.equal(await evaluate("document.querySelector('[data-category-tabs] h1').textContent"), "OTHER DESERT RADIO / ARCHIVE");
    assert.equal(await evaluate("document.querySelector('[data-category-tabs]').getBoundingClientRect().top"), 0, "category header starts at the viewport top");
    // Give the short Saved page enough content to exercise its reveal too.

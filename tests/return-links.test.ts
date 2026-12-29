@@ -20,12 +20,25 @@ test("detail pages render fixed category return links without context tracking",
 	const pages = (await readdir("dist", { recursive: true })).filter((file) =>
 		file.endsWith(".html"),
 	);
+	for (const page of [
+		"index.html",
+		"djs/index.html",
+		"explore/index.html",
+		"saved/index.html",
+	]) {
+		const html = await readFile(`dist/${page}`, "utf8");
+		assert.doesNotMatch(
+			html,
+			/class="leading-box"|aria-label="Navigation title"/,
+		);
+		assert.match(html, /data-category-tabs/);
+	}
 	for (const [category, href, label] of [
-		["tags", "/explore", "Explore"],
-		["specials", "/explore", "Explore"],
-		["shows", "/", "Shows"],
+		["tags", "/explore", "EXPLORE"],
+		["specials", "/explore", "EXPLORE"],
+		["shows", "/", "SHOWS"],
 		["djs", "/djs", "DJs"],
-		["playlists", "/saved", "Saved"],
+		["playlists", "/saved", "SAVED"],
 	]) {
 		const details = pages.filter(
 			(file) =>
