@@ -121,7 +121,8 @@ Missing or invalid IDs retain the default SHOWS or DJs return destination.
 Return-link resolution makes no catalog requests and does not depend on browser
 stores or IndexedDB.
 
-The shared header mounts a persisted React miniplayer backed by the audio store.
+`BaseLayout` mounts a persisted React miniplayer in `PlayerBar.astro`, separate
+from the navigation header and backed by the audio store.
 Show selections carry the full Show and a validated playback source. The widget
 stays attached across category and detail navigation to avoid interrupting playback;
 full reloads and navigation outside the archive end playback. See

@@ -100,6 +100,7 @@ evaluate(`(() => {
 	Object.defineProperty(document.documentElement, 'moveBefore', {
 		value: undefined, configurable: true
 	});
+	window.playerBar = document.querySelector('[data-miniplayer-bar]');
 	window.playerHeader = document.querySelector('[data-site-header]');
 	window.lastPlayerPageLoad = location.pathname;
 	document.addEventListener('astro:page-load', () => {
@@ -121,12 +122,14 @@ function verifyPlayer(path) {
 	const result = evaluate(String.raw`({
 		path: location.pathname.replace(/\/$/, ''),
 		sameHeader: window.playerHeader === document.querySelector('[data-site-header]'),
+		samePlayer: window.playerBar === document.querySelector('[data-miniplayer-bar]'),
 		connected: window.playerProbe.isConnected,
 		loads: window.playerProbeLoads,
 		position: window.playerProbe.contentWindow.playbackPosition
 	})`);
 	assert.equal(result.path, path);
-	assert.equal(result.sameHeader, true);
+	assert.equal(result.sameHeader, false);
+	assert.equal(result.samePlayer, true);
 	assert.equal(result.connected, true);
 	assert.equal(result.loads, 1);
 	assert.equal(result.position, 123);

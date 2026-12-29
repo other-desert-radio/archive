@@ -35,9 +35,10 @@ command completion alone does not. Events during loads are ignored.
 
 ## Responsive layout
 
-The shared sticky header contains navigation and a full-width player bar fixed
-to the viewport bottom using `--miniplayer-background`. The idle bar collapses; the active player supplies its
-height. Metadata aligns with navigation text. Above 1023px, linked DJ names, a
+`BaseLayout` mounts `miniplayer/PlayerBar.astro` separately from the navigation
+header. It owns the full-width player bar fixed to the viewport bottom using
+`--miniplayer-background`, its spacing, safe-area padding and height observer.
+The idle bar collapses; the active player supplies its height. Metadata aligns with navigation text. Above 1023px, linked DJ names, a
 decorative divider and the linked show title follow a minimal playlist button,
 then the widget and fullscreen button. The borderless playlist button shows only
 the bookmark icon when unsaved and includes playlist names when saved. Each DJ has its own link; shows without
@@ -93,15 +94,15 @@ Use the X button to close fullscreen.
 
 ## Preserve the iframe
 
-Navigation mounts Miniplayer with `client:load` and the stable
+PlayerBar mounts Miniplayer with `client:load` and the stable
 `transition:persist="miniplayer"` name across pages using BaseLayout. Keep the
 existing iframe mounted and attached when changing its presentation.
 
-`src/utils/preserve-player-navigation.ts` customizes Astro's swap when the header
+`src/utils/preserve-player-navigation.ts` customizes Astro's swap when the player bar
 contains an iframe and the browser lacks `moveBefore()`. It preserves the body
-and header, replacing navigation and surrounding content without detaching the
+and player bar, replacing navigation and surrounding content without detaching the
 iframe. Idle navigation and browsers supporting state-preserving moves use
-Astro's default swap. Pages without the shared header also use the default swap.
+Astro's default swap. Pages without the player bar also use the default swap.
 This protects playback in browsers where ordinary DOM moves reload iframes.
 Navigation between category tabs and show, DJ and tag detail pages preserves
 playback. Full reloads and navigation outside the archive end playback.

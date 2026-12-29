@@ -134,8 +134,8 @@ catalog requests and unavailable IndexedDB, plus invalid-tag fallback links.
 For player navigation and the viewport background, start `bun run preview`
 after building, then run `bun tests/player-navigation.browser.mjs` (requires
 `agent-browser`). The browser regression uses a same-origin iframe to verify
-its document and playback marker survive category-tab and back/forward
-navigation without reloading. Detail links must preserve the document and playback
+its document and playback marker survive independently of the replaced header
+during category-tab and back/forward navigation without reloading. Detail links must preserve the document and playback
 and return links must restore the correct category/tag destination.
 It also checks viewport background sizing and
 horizontal overflow at 320px, 332px, 750px and 1440px. Physical iOS rendering
