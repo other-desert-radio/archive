@@ -81,7 +81,8 @@ styling. The playlist header includes its title, rename/delete
 controls and storage notice. Detail navigation uses the same reveal markers on
 every detail page. On playlist details the navbar and title/actions reveal in
 document order, with search below their combined height; neither remains pinned
-while scrolling downward.
+while scrolling downward. DJ detail names use the same reveal markers below the
+navbar, with the sticky tag row following their combined height.
 Category tabs wrap when needed, with 75% of the large tab font size and reduced
 gaps at 750px and below. Tabs stay left aligned at every viewport width.
 Category pages omit the black detail navbar and place the archive title inside the

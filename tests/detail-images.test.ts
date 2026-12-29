@@ -41,6 +41,12 @@ test("built show and DJ detail pages render large artwork with alt text and page
 				`dist/${category}/${record.id}/index.html`,
 				"utf8",
 			);
+			if (category === "djs") {
+				assert.match(
+					html,
+					/data-dj-header[^>]*data-scroll-reveal[^>]*data-scroll-reveal-mask/,
+				);
+			}
 			const tagClass = "tag tag-large";
 			const tags =
 				html.match(new RegExp(`<a\\b[^>]*class="${tagClass}"[^>]*>`, "g")) ??

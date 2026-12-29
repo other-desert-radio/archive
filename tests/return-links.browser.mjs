@@ -83,12 +83,15 @@ try {
 						await browser("wait", "[data-detail-nav][data-floating]:not([data-revealed])");
 						const hidden = JSON.parse(await browser("eval", `(() => {
 							const slot = document.querySelector('[data-detail-nav]');
-							return {inert:slot.firstElementChild.inert, height:slot.offsetHeight};
+							const title = document.querySelector('[data-dj-header]');
+							return {inert:slot.firstElementChild.inert, height:slot.offsetHeight,
+								titleHeight:title?.offsetHeight, titleHidden:title?.firstElementChild.inert};
 						})()`));
 						assert.equal(hidden.inert, true, "hidden navbar cannot receive focus");
+						if (path.startsWith("djs/")) assert.equal(hidden.titleHidden, true, "DJ name scrolls away with navbar");
 						await browser("eval", "window.scrollTo(0,580); true");
 						await browser("wait", "[data-detail-nav][data-revealed]");
-						await browser("wait", "--fn", "document.querySelector('[data-detail-nav] > [data-scroll-reveal-strip]').getAnimations().length === 0");
+						await browser("wait", "--fn", "[...document.querySelectorAll('[data-scroll-reveal-strip]')].every(el => el.getAnimations().length === 0)");
 						const revealed = JSON.parse(await browser("eval", `(() => {
 							const slot = document.querySelector('[data-detail-nav]');
 							const nav = slot.querySelector('nav');
@@ -98,6 +101,21 @@ try {
 						assert.equal(revealed.inert, false);
 						assert.equal(revealed.height, hidden.height, "navbar reserves its flow height");
 						assert.ok(Math.abs(revealed.top - revealed.left) < 1, "revealed navbar retains its insets");
+						if (path.startsWith("djs/")) {
+							const title = JSON.parse(await browser("eval", `(() => {
+								const slot = document.querySelector('[data-dj-header]');
+								const rect = slot.firstElementChild.getBoundingClientRect();
+								return {text:slot.querySelector('h1').textContent, height:slot.offsetHeight,
+									revealed:slot.hasAttribute('data-revealed'), top:rect.top, bottom:rect.bottom,
+									navbarBottom:document.querySelector('[data-detail-nav]').firstElementChild.getBoundingClientRect().bottom,
+									tagOffset:parseFloat(document.querySelector('.dj-tags').style.getPropertyValue('--scroll-sticky-top'))};
+							})()`));
+							assert.equal(title.text, dj.title);
+							assert.equal(title.revealed, true);
+							assert.equal(title.height, hidden.titleHeight, "DJ name reserves its flow height");
+							assert.ok(Math.abs(title.top-title.navbarBottom) < 1, "DJ name reveals below navbar");
+							assert.ok(Math.abs(title.tagOffset-title.bottom) < 1, "DJ tags follow the navbar and name");
+						}
 						await browser("eval", "window.scrollTo(0,0); true");
 						await browser("wait", "--fn", "!document.querySelector('[data-detail-nav]').hasAttribute('data-floating')");
 					}
