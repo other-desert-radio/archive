@@ -203,4 +203,16 @@
 
 .discard-actions :global(.button-primary) {
 	border: 1px solid currentColor;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.discard-actions button:focus {
+	outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.discard-actions button:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
 }
