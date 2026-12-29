@@ -134,6 +134,7 @@ export function setupScrollRevealBehavior(): void {
 		let lastY = scrollPosition();
 		let distance = 0;
 		let revealed = false;
+		let searchCollapsed = false;
 		let frame = 0;
 		const update = () => {
 			frame = 0;
@@ -147,11 +148,11 @@ export function setupScrollRevealBehavior(): void {
 			const resized = layout.some(
 				({ state, height }) => state.height !== height,
 			);
-			if (delta && !resized) {
+			if (delta && !resized && !searchCollapsed) {
 				distance = scrollDirectionDistance(distance, delta);
 			}
 			lastY = y;
-			if (distance >= 8) {
+			if (searchCollapsed || distance >= 8) {
 				revealed = false;
 			} else if (distance <= -8) {
 				revealed = true;
@@ -212,6 +213,7 @@ export function setupScrollRevealBehavior(): void {
 						element.contains(target),
 				)
 			) {
+				searchCollapsed = false;
 				revealed = true;
 				distance = 0;
 				schedule();
@@ -239,6 +241,9 @@ export function setupScrollRevealBehavior(): void {
 			"touchstart",
 			(event) => {
 				touchY = event.touches[0]?.clientY ?? 0;
+				searchCollapsed = false;
+				lastY = scrollPosition();
+				distance = 0;
 			},
 			{ passive: true, signal },
 		);
@@ -255,6 +260,8 @@ export function setupScrollRevealBehavior(): void {
 						element.contains(event.target as Node),
 					)
 				) {
+					// Keyboard dismissal can scroll in either direction until the next gesture.
+					searchCollapsed = true;
 					target.blur();
 					revealed = false;
 					distance = 8;

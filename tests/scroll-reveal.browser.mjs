@@ -126,8 +126,17 @@ try {
    await settled();
    assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 0, "downscroll hides tabs while search has focus");
    assert.equal((await geometry()).followerTop, 0, "focused search stays pinned after tabs hide");
+   await scroll(700);
+   await settled();
+   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 0, "keyboard dismissal scroll reversal keeps tabs collapsed");
+   assert.equal((await geometry()).followerTop, 0, "keyboard dismissal does not move floating search");
+   await evaluate("document.querySelector('main').dispatchEvent(new TouchEvent('touchstart', {bubbles:true, touches:[new Touch({identifier:2,target:document.querySelector('main'),clientY:300})]})); true");
+   await scroll(680);
+   await settled();
+   assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 2, "next upward gesture reveals tabs normally");
    await evaluate("document.querySelector('[data-scroll-reveal-follow] input').value = 'test'; true");
    await scroll(760);
+   await settled();
    assert.equal((await geometry()).followerTop, 0, "search stays pinned with a query");
    await evaluate("document.activeElement.blur(); true");
   }

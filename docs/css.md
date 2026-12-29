@@ -119,7 +119,8 @@ apply to both. Hidden tabs are inert, and reduced motion disables the 240ms
 transitions. Returning to the top hands revealed tabs back to normal flow and
 removes the search offset without a trailing animation or background wipe. On devices with a coarse pointer (including touch tablets), tapping the floating search input focuses it
 and reveals the tabs without scrolling the page. Search focus reveals the full tabs view. A touch scroll gesture outside search
-blurs the input, dismisses the keyboard and collapses the tabs to floating search. Astro navigation rebinds the controller and clears reveal offsets.
+blurs the input, dismisses the keyboard and collapses the tabs to floating search.
+Keyboard-dismissal scroll adjustments keep the tabs collapsed until the next touch gesture. Astro navigation rebinds the controller and clears reveal offsets.
 Search inputs and adjacent sort controls share transparent backgrounds in flow,
 white backgrounds while floating, and the same floating shadow. Explore search
 and sort controls keep white backgrounds in every state. Focus gives only
