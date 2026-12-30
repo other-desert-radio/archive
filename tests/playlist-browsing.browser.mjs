@@ -77,6 +77,7 @@ try {
   assert.equal(await evaluate(`!!document.querySelector('section[aria-label="Playlist shows"] [data-show-playback]')`), true);
   const titleInput = 'textarea[aria-label="Playlist title"]';
   const originalTitle = await evaluate('document.querySelector("h1").textContent');
+  assert.equal(await evaluate('document.title'), `${originalTitle} | Other Desert Radio`);
   await browser("click", 'button[aria-label="Rename playlist"]');
   await browser("wait", titleInput);
   assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label')`), "Playlist title");
@@ -126,9 +127,11 @@ try {
   await browser("click", titleInput);
   await browser("press", "Enter");
   await browser("wait", "--fn", `document.querySelector('h1')?.textContent === 'Renamed playlist'`);
+  assert.equal(await evaluate('document.title'), "Renamed playlist | Other Desert Radio");
   await browser("reload");
   await browser("wait", 'section[aria-label="Playlist shows"]');
   assert.equal(await evaluate('document.querySelector("h1").textContent'), "Renamed playlist");
+  assert.equal(await evaluate('document.title'), "Renamed playlist | Other Desert Radio");
   const confirmation = 'dialog[aria-labelledby][open]';
   await browser("click", 'button[aria-label="Delete playlist"]');
   await browser("wait", confirmation);
