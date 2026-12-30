@@ -153,7 +153,7 @@ that respect safe areas. The bar uses zero vertical padding via `--nav-padding-b
 A separate navigation view at the trailing edge lists EXPLORE, SHOWS, DJs
 and SAVED in black, with the same height and font size as the black navbar.
 The navigation stack's root is bold; direct detail visits use the return-link
-category fallback. The trailing view has a transparent background that turns white
+category fallback, retained from the first stack entry through subsequent details. The trailing view has a transparent background that turns white
 on hover with a fine pointer over 180ms. Both bars gain the same shadow on hover,
 and each trailing link underlines on hover. Reduced motion disables the background
 and shadow transitions. No breadcrumb path is rendered.

@@ -69,9 +69,10 @@ export function updateReturnLinks(
 	}
 
 	const root = navigationStack.stack[0];
-	if (root && isRootPage(root.name)) {
+	const rootPage = root && (isRootPage(root.name) ? root.name : root.rootPage);
+	if (rootPage) {
 		for (const link of header.querySelectorAll("[data-root-page]")) {
-			if (link.getAttribute("data-root-page") === root.name) {
+			if (link.getAttribute("data-root-page") === rootPage) {
 				link.setAttribute("aria-current", "location");
 			} else {
 				link.removeAttribute("aria-current");

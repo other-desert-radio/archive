@@ -41,6 +41,12 @@ try {
 	await browser("wait", ".root-navigation");
 	assert.equal(await activeRoot(), "explore", "direct visits use the return category");
 	assert.equal(await browser("eval", "document.querySelector('[data-navigation-path]') === null"), "true");
+	const { data: shows } = await file("public/resources/shows.json").json();
+	const showPath = `/shows/${shows[0].id}/`;
+	await navigate(showPath);
+	assert.equal(await activeRoot(), "explore", "a direct Explore detail retains its entry category on shows");
+	await browser("back");
+	await browser("wait", "--fn", "location.pathname === '/tags/61/' && document.querySelector('.root-navigation') !== null");
 	const appearance = `(() => {
 		const nav = document.querySelector('.root-navigation');
 		const leading = document.querySelector('[aria-label="Navigation title"]');
@@ -70,6 +76,10 @@ try {
 		await navigate("/tags/61/");
 		await browser("wait", "--fn", `document.querySelector('[data-root-page="${root}"]')?.getAttribute('aria-current') === 'location'`);
 		assert.equal(await activeRoot(), root);
+		await navigate(showPath);
+		assert.equal(await activeRoot(), root, "show details retain the originating root");
+		await browser("eval", "document.querySelector('.leading-box').click()");
+		await browser("wait", "--fn", "location.pathname === '/tags/61/'");
 		await navigate("/tags/30/");
 		assert.equal(await activeRoot(), root, "nested details retain their originating root");
 		assert.equal(await browser("eval", "document.querySelector('.leading-box').pathname"), '"/tags/61/"');

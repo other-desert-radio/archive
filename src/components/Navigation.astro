@@ -21,6 +21,7 @@ const returnLink = returning_page && {
 <header
   data-site-header
   data-page-name={page.name}
+  data-returning-page={returning_page}
   data-page-title={navigationTitle}
 >
   {
@@ -74,6 +75,7 @@ const returnLink = returning_page && {
   import { handleHistoryClick, updateReturnLinks } from "./navigation";
   import { NavigationStackStore } from "../stores/navigation-stack-store";
   import type { Page } from "../types/page";
+  import { isRootPage } from "../types/root-page";
 
   const navigationStack = new NavigationStackStore();
   let titleObserver: MutationObserver | undefined;
@@ -93,11 +95,18 @@ const returnLink = returning_page && {
     // Astro saves scroll and listing state per browser-history entry, not per URL.
     const historyIndex: unknown = history.state?.index;
     const navigationTitle = header.dataset["pageTitle"];
+    const returningPage = header.dataset["returningPage"] as
+      Page["name"] | undefined;
     navigationStack.push(
       {
         name: header.dataset["pageName"] as Page["name"],
-        pageTitle: navigationTitle ?? document.title.replace(/ \| Other Desert Radio$/, ""),
+        pageTitle:
+          navigationTitle ??
+          document.title.replace(/ \| Other Desert Radio$/, ""),
         href: location.pathname + location.search,
+        ...(returningPage && isRootPage(returningPage)
+          ? { rootPage: returningPage }
+          : {}),
         ...(typeof historyIndex === "number" ? { historyIndex } : {}),
       },
       restoreTrail,

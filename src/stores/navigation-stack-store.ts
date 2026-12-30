@@ -1,11 +1,12 @@
 import type { Page } from "../types/page";
-import { isRootPage } from "../types/root-page";
+import { isRootPage, type RootPage } from "../types/root-page";
 
 export type NavigationPage = {
 	name: Page["name"];
 	pageTitle: string;
 	href: string;
 	historyIndex?: number;
+	rootPage?: RootPage;
 };
 
 export class NavigationStackStore {
