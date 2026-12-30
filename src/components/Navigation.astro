@@ -50,7 +50,18 @@ const returnLink = returning_page && {
               </span>{" "}
               ARCHIVE
             </a>
-            <span class="navigation-path" data-navigation-path />
+          </nav>
+          <nav class="root-navigation" aria-label="Archive categories">
+            {(["explore", "shows", "djs", "saved"] as const).map((root) => (
+              <a
+                href={base + rootPages[root].path}
+                aria-label={`Browse ${rootPages[root].label}`}
+                data-root-page={root}
+                aria-current={returning_page === root ? "location" : undefined}
+              >
+                {rootPages[root].label}
+              </a>
+            ))}
           </nav>
         </div>
       </div>
@@ -60,16 +71,11 @@ const returnLink = returning_page && {
 </header>
 
 <script>
-  import {
-    handleHistoryClick,
-    updateReturnLinks,
-    renderBreadcrumbs,
-  } from "./navigation";
+  import { handleHistoryClick, updateReturnLinks } from "./navigation";
   import { NavigationStackStore } from "../stores/navigation-stack-store";
   import type { Page } from "../types/page";
 
   const navigationStack = new NavigationStackStore();
-  let pathResizeObserver: ResizeObserver | undefined;
   let titleObserver: MutationObserver | undefined;
   let restoreTrail = false;
 
@@ -79,7 +85,6 @@ const returnLink = returning_page && {
   });
 
   document.addEventListener("astro:page-load", () => {
-    pathResizeObserver?.disconnect();
     titleObserver?.disconnect();
     const header = document.querySelector<HTMLElement>("[data-site-header]");
     if (!header) {
@@ -105,8 +110,6 @@ const returnLink = returning_page && {
           "",
         );
       }
-      pathResizeObserver?.disconnect();
-      pathResizeObserver = renderBreadcrumbs(header, navigationStack);
     };
     const title = document.querySelector("title");
     if (title) {
@@ -122,54 +125,14 @@ const returnLink = returning_page && {
       handleHistoryClick(event, navigationStack),
     );
     updateReturnLinks(header, navigationStack);
-    pathResizeObserver = renderBreadcrumbs(header, navigationStack);
   });
 </script>
 
 <style>
-  .navigation-path {
-    display: none;
-  }
-
-  .navigation-path :global([hidden]) {
-    display: none;
-  }
-
-  .navigation-path :global(a) {
-    display: flex;
-    min-width: 0;
-    max-width: 100%;
-    color: inherit;
-    text-decoration: none;
-    text-underline-offset: 0.3em;
-  }
-
-  .navigation-path :global(.navigation-title-start),
-  .navigation-path :global(.navigation-title-end) {
-    min-width: 0;
-    overflow: hidden;
-  }
-
-  .navigation-path :global(.navigation-title-start) {
-    text-overflow: ellipsis;
-  }
-
-  .navigation-path :global(.navigation-title-end) {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .navigation-path :global(.navigation-title-end > span),
-  .navigation-path :global(.navigation-path-content > span),
   .site-title,
   .archive-link,
   .separator {
     flex-shrink: 0;
-  }
-
-  .navigation-path :global(a:not([aria-current="page"])),
-  .navigation-path :global(.navigation-path-content > span) {
-    color: #aaa;
   }
 
   header {
@@ -180,6 +143,9 @@ const returnLink = returning_page && {
   }
 
   .navigation-strip {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
     pointer-events: auto;
     padding-top: max(var(--space-md), env(safe-area-inset-top));
     padding-left: max(var(--space-md), env(safe-area-inset-left));
@@ -190,6 +156,7 @@ const returnLink = returning_page && {
     position: relative;
     isolation: isolate;
     pointer-events: auto;
+    min-width: 0;
     width: fit-content;
     max-width: 100%;
     min-height: var(--nav-height);
@@ -203,7 +170,6 @@ const returnLink = returning_page && {
     font-size: var(--font-small);
 
     color: white;
-    transition: box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   nav::before {
@@ -212,7 +178,6 @@ const returnLink = returning_page && {
     z-index: -1;
     inset: 0;
     background: black;
-    transition: inset 180ms ease 90ms;
   }
 
   .archive-link,
@@ -226,7 +191,7 @@ const returnLink = returning_page && {
     display: none;
   }
 
-  nav > span:not(.navigation-path) {
+  nav > span {
     min-width: 0;
     max-width: 100%;
   }
@@ -288,11 +253,6 @@ const returnLink = returning_page && {
       text-align: right;
     }
 
-    .navigation-path :global(a),
-    .navigation-path :global(span) {
-      order: 3;
-    }
-
     .separator {
       display: none;
     }
@@ -306,66 +266,28 @@ const returnLink = returning_page && {
     }
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .navigation-path {
-      display: flex;
-      align-items: center;
-      width: max-content;
-      max-width: 0;
-      overflow: hidden;
-      visibility: hidden;
-      opacity: 0;
-      margin-left: calc(-1 * var(--space-sm));
-      transition:
-        max-width 180ms ease 90ms,
-        margin-left 180ms ease 90ms,
-        opacity 90ms ease,
-        visibility 0s linear 270ms;
-    }
-
-    .navigation-path :global(.navigation-path-content) {
-      display: flex;
-      flex: 0 0 auto;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: var(--space-xs) var(--space-sm);
-      width: var(--navigation-path-width, max-content);
-    }
-
-    .navigation-strip:is(:hover, :focus-within) .navigation-path {
-      max-width: var(--navigation-path-width);
-      margin-left: 0;
-      visibility: visible;
-      opacity: 1;
-      transition-delay: 0s, 0s, 180ms, 0s;
-    }
-
-    .navigation-strip:is(:hover, :focus-within) nav::before {
-      inset-block: -15%;
-      transition-delay: 0s;
-    }
-
-    .navigation-strip:hover nav {
-      box-shadow: 0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
-    }
-
-    .archive-link:hover,
-    .navigation-path :global(a:hover) {
-      text-decoration: underline;
-    }
-
-    .leading-box:hover {
-      font-weight: bold;
-    }
-    .leading-box:hover .back-label {
-      border-bottom-color: currentColor;
-    }
+  .root-navigation {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: black;
   }
-  @media (prefers-reduced-motion: reduce) {
-    nav,
-    nav::before,
-    .navigation-path {
-      transition: none;
+
+  .root-navigation::before {
+    background: white;
+  }
+
+  .root-navigation a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .root-navigation a[aria-current="location"] {
+    font-weight: bold;
+  }
+
+  @media (max-width: 600px) {
+    .root-navigation {
+      display: none;
     }
   }
 </style>
