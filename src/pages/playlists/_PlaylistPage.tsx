@@ -65,6 +65,9 @@ export default function PlaylistPage() {
 		setPlaylistId(new URLSearchParams(window.location.search).get("id") ?? "");
 	}, []);
 	const playlist = playlists.find((item) => item.id === playlistId);
+	useEffect(() => {
+		document.title = `${playlist?.title ?? "Playlist"} | Other Desert Radio`;
+	}, [playlist?.title]);
 
 	const {
 		shows,
