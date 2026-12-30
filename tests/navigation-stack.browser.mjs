@@ -98,6 +98,7 @@ try {
 			title: back.title, accessible: back.getAttribute('aria-label'), transform: getComputedStyle(show).textTransform};
 	})()`)), {href: `/shows/${show.id}/`, label: `${Array.from(showTitle).slice(0, 19).join("")}…`,
 		title: `Return to ${showTitle}`, accessible: `Return to ${showTitle}`, transform: "none"});
+	assert.equal(await browser("eval", "getComputedStyle(document.querySelector('[data-navigation-path] a[aria-current=page]')).flexShrink"), '"0"', "the current breadcrumb is preserved while intermediate entries shrink");
 	await browser("click", ".leading-box");
 	await browser("wait", "--fn", `location.pathname === ${JSON.stringify(`/shows/${show.id}/`)} && document.querySelectorAll('[data-navigation-path] a').length === 3`);
 	await browser("wait", "--fn", `history.state.index === ${showVisit.index} && Math.abs(scrollY - ${showVisit.y}) < 2`);

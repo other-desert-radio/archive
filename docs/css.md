@@ -160,7 +160,8 @@ over 180ms with `ease`, matching the backend sidebar. It expands to the measured
 breadcrumb width, then fades in the text over 90ms. On collapse the text fades
 out before the width shrinks. The background also grows 15% above and below,
 keeping the text centered and stationary. The navbar never wraps. Long breadcrumb
-titles truncate in the middle to fit the available width, preserving their full
+titles truncate in the middle to fit the available width; earlier entries shrink
+first so the current page remains readable. Each entry preserves its full
 titles in tooltips and accessible labels. Resizing recalculates the available
 breadcrumb width. Reduced motion disables the transition.
 Touch devices keep the trail hidden.
