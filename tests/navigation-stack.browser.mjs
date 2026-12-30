@@ -109,6 +109,21 @@ try {
 	await browser("set", "viewport", "320", "900");
 	await browser("hover", "[data-site-header] nav");
 	assert.equal(await browser("eval", "document.documentElement.scrollWidth <= innerWidth"), "true");
+	assert.equal(await browser("eval", "getComputedStyle(document.querySelector('.archive-link')).display"), '"none"', "mobile direct visits hide the archive link");
+	for (const root of ["/", "/djs", "/explore", "/saved"]) {
+		await browser("open", new URL(root, server.url).href);
+		for (const [destination, visible] of [["/tags/61/", false], ["/tags/30/", true]]) {
+			await browser("eval", `(() => {
+				const link = document.createElement('a');
+				link.href = ${JSON.stringify(destination)};
+				document.body.append(link);
+				link.click();
+			})()`);
+			await browser("wait", "--fn", `location.pathname === ${JSON.stringify(destination)} && document.querySelector('[data-navigation-path] a[aria-current=page]')?.pathname === location.pathname`);
+			assert.equal(await browser("eval", "getComputedStyle(document.querySelector('.leading-box')).display !== 'none'"), "true", "mobile back button remains visible");
+			assert.equal(await browser("eval", "getComputedStyle(document.querySelector('.archive-link')).display !== 'none'"), String(visible), `mobile archive visibility after ${visible ? "detail" : root}`);
+		}
+	}
 	await browser("set", "viewport", "750", "900");
 	await browser("hover", "[data-site-header] nav");
 	await browser("eval", `(() => {

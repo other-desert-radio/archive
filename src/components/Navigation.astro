@@ -124,6 +124,13 @@ const returnLink =
     const previous = navigationStack.stack.at(-2);
     const back = header.querySelector<HTMLAnchorElement>(".leading-box");
     const backTitle = back?.querySelector("b");
+    const archive = header.querySelector(".archive-link");
+    if (archive) {
+      archive.toggleAttribute(
+        "data-mobile-archive",
+        !!previous && !["shows", "djs", "explore", "saved"].includes(previous.name),
+      );
+    }
     if (previous && back && backTitle) {
       const characters = Array.from(previous.pageTitle);
       back.href = previous.href;
@@ -322,6 +329,10 @@ const returnLink =
   }
 
   @media (max-width: 600px) {
+    .archive-link:not([data-mobile-archive]) {
+      display: none;
+    }
+
     .leading-box {
       flex: 0 1 auto;
       min-width: 0;
