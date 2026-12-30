@@ -192,10 +192,13 @@ export function setupScrollRevealBehavior(): void {
 				revealed = false;
 			}
 			for (const { header, compact } of detailHeaders) {
-				// Measure the in-flow header so compact height cannot move its threshold.
+				// Use the expanded artwork edge, independent of the sticky row offset.
+				const boundary =
+					header.querySelector<HTMLElement>("[data-detail-strip-boundary]") ??
+					header;
 				const bottom =
-					header.getBoundingClientRect().bottom + window.scrollY - topOffset;
-				const collapsed = y >= bottom;
+					boundary.getBoundingClientRect().bottom + window.scrollY - topOffset;
+				const collapsed = y + revealedHeight >= bottom;
 				header.toggleAttribute("data-collapsed", collapsed);
 				compact.style.setProperty(
 					"--detail-strip-offset",

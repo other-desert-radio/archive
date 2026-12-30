@@ -27,19 +27,11 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
   returning_page="explore"
   title={`${item.title} | Other Desert Radio`}
 >
-  {entry.kind === "tag" ? (
-    <DetailStripHeader title={item.title} backgroundColor={entry.item.color} textColor="white">
-      <div data-explore-header>
-        <LargeExploreHeader {...entry} />
-      </div>
-    </DetailStripHeader>
-  ) : (
-    <div data-explore-header data-scroll-reveal data-scroll-reveal-mask>
-      <div data-scroll-reveal-strip>
-        <LargeExploreHeader {...entry} />
-      </div>
+  <DetailStripHeader title={item.title} backgroundColor={color} textColor="white">
+    <div class="explore-header" data-explore-header>
+      <LargeExploreHeader {...entry} />
     </div>
-  )}
+  </DetailStripHeader>
 
   {
     djs.length > 0 && (
@@ -81,8 +73,7 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 </BaseLayout>
 
 <style>
-  [data-explore-header]:not([data-scroll-reveal]),
-  [data-explore-header] > [data-scroll-reveal-strip] {
+  .explore-header {
     padding-block: var(--space-md);
   }
 
@@ -99,10 +90,6 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 
   .dj-row {
     min-height: var(--space-lg);
-  }
-
-  :global([data-explore-header][data-revealed]) ~ .dj-row {
-    background-color: transparent;
   }
 
   .shows-grid {
@@ -144,8 +131,7 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 
   @media (max-width: 600px) {
     @supports (-webkit-touch-callout: none) {
-      [data-explore-header]:not([data-scroll-reveal]),
-  [data-explore-header] > [data-scroll-reveal-strip] {
+      .explore-header {
         padding-top: 0;
       }
     }

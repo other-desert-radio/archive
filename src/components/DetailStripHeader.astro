@@ -41,7 +41,8 @@ const { title, backgroundColor, textColor } = Astro.props;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-collapsed] > [data-detail-strip-compact] {
+    :global(body:not(:has([data-scroll-reveal][data-docking])))
+      [data-collapsed] > [data-detail-strip-compact] {
       transition: transform var(--scroll-reveal-duration, 240ms)
         cubic-bezier(0.22, 1, 0.36, 1);
     }
