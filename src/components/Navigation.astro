@@ -73,10 +73,50 @@ const returnLink =
     if (!header) {
       return;
     }
+    // Astro saves scroll and listing state per browser-history entry, not per URL.
+    const historyIndex: unknown = history.state?.index;
     navigationStack.push({
       name: header.dataset["pageName"] as Page["name"],
       pageTitle: header.dataset["pageTitle"] ?? document.title,
       href: location.pathname + location.search,
+      ...(typeof historyIndex === "number" ? { historyIndex } : {}),
+    });
+
+    header.addEventListener("click", (event) => {
+      // Keep new-tab/window clicks and other browser link behavior intact.
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+      ) {
+        return;
+      }
+      const link = event.target instanceof Element
+        ? event.target.closest("a")
+        : null;
+      // Category tabs and ordinary page links still start a fresh visit.
+      if (
+        !(link instanceof HTMLAnchorElement) ||
+        !link.matches(".leading-box, .archive-link, [data-navigation-path] a") ||
+        (link.target && link.target !== "_self") || link.hasAttribute("download")
+      ) {
+        return;
+      }
+      // Match the saved visit, including query strings such as playlist IDs.
+      const destination = navigationStack.stack.find(
+        (entry) => entry.href === link.pathname + link.search,
+      );
+      const currentIndex: unknown = history.state?.index;
+      if (
+        typeof currentIndex === "number" &&
+        destination?.historyIndex !== undefined &&
+        destination.historyIndex < currentIndex
+      ) {
+        // Traverse instead of pushing a new visit so Astro restores its saved state.
+        // Use history indices: the breadcrumb trail can omit intermediate visits.
+        event.preventDefault();
+        history.go(destination.historyIndex - currentIndex);
+      }
     });
 
     const previous = navigationStack.stack.at(-2);

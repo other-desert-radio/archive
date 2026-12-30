@@ -583,8 +583,6 @@ for (const kind of ["shows", "djs"]) {
 	browser("wait", "--fn", `document.querySelector('nav a.leading-box').pathname === ${JSON.stringify(destination)}`);
 	followLink("nav a.leading-box");
 	assert.equal(evaluate("location.pathname"), destination);
-	browser("back");
-	browser("back");
 	browser("wait", "--fn", `location.pathname === ${JSON.stringify(tagPath)}`);
 }
 console.log("Show, DJ and tag details preserve the document and return to the previous page.");

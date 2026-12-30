@@ -4,6 +4,7 @@ export type NavigationPage = {
 	name: Page["name"];
 	pageTitle: string;
 	href: string;
+	historyIndex?: number;
 };
 
 export class NavigationStackStore {

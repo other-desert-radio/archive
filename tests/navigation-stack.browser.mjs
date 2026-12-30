@@ -56,6 +56,10 @@ try {
 		const link = document.querySelector('[data-navigation-path] a');
 		return {title: link.textContent, href: link.pathname, transform: getComputedStyle(link).textTransform};
 	})()`)), {title: "ambient", href: "/tags/61/", transform: "uppercase"});
+	await browser("eval", "scrollTo(0, 300); true");
+	await browser("wait", "--fn", "history.state.scrollY === scrollY");
+	const tagVisit = JSON.parse(await browser("eval", "({index: history.state.index, y: scrollY})"));
+	assert.ok(tagVisit.y > 0, "tag fixture has a scroll position to restore");
 	const { data: djs } = await file("public/resources/djs_brief.json").json();
 	const destination = `/djs/${djs[0].id}/`;
 	await browser("eval", `(() => {
@@ -71,6 +75,7 @@ try {
 	const show = shows.find(show => Array.from(show.title).length > 20 && show.title !== show.title.toUpperCase());
 	assert.ok(show, "fixture includes a long mixed-case show title");
 	let showTitle;
+	let showVisit;
 	for (const [path, count] of [[`/shows/${show.id}/`, 3], ["/tags/30/", 4]]) {
 		await browser("eval", `(() => {
 			const link = document.createElement('a');
@@ -81,6 +86,9 @@ try {
 		await browser("wait", "--fn", `document.querySelectorAll('[data-navigation-path] a').length === ${count}`);
 		if (count === 3) {
 			showTitle = JSON.parse(await browser("eval", "document.querySelector('[data-site-header]').dataset.pageTitle"));
+			await browser("eval", "scrollTo(0, 200); true");
+			await browser("wait", "--fn", "history.state.scrollY === scrollY");
+			showVisit = JSON.parse(await browser("eval", "({index: history.state.index, y: scrollY})"));
 		}
 	}
 	assert.deepEqual(JSON.parse(await browser("eval", `(() => {
@@ -92,9 +100,11 @@ try {
 		title: `Return to ${showTitle}`, accessible: `Return to ${showTitle}`, transform: "none"});
 	await browser("click", ".leading-box");
 	await browser("wait", "--fn", `location.pathname === ${JSON.stringify(`/shows/${show.id}/`)} && document.querySelectorAll('[data-navigation-path] a').length === 3`);
+	await browser("wait", "--fn", `history.state.index === ${showVisit.index} && Math.abs(scrollY - ${showVisit.y}) < 2`);
 	await browser("hover", "[data-site-header] nav");
 	await browser("click", "[data-navigation-path] a:first-of-type");
 	await browser("wait", "--fn", "location.pathname === '/tags/61/' && document.querySelectorAll('[data-navigation-path] a').length === 1");
+	await browser("wait", "--fn", `history.state.index === ${tagVisit.index} && Math.abs(scrollY - ${tagVisit.y}) < 2`);
 	await browser("set", "viewport", "320", "900");
 	await browser("hover", "[data-site-header] nav");
 	assert.equal(await browser("eval", "document.documentElement.scrollWidth <= innerWidth"), "true");
