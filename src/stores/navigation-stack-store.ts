@@ -37,13 +37,6 @@ export class NavigationStackStore {
 		if (isRootPage(page.name)) {
 			this.pages.length = 0;
 		}
-		/*
-		 * if this page already exists, truncate the breadcrumbs
-		 */
-		const index = this.pages.findIndex((entry) => entry.href === page.href);
-		if (index !== -1) {
-			this.pages.splice(index);
-		}
 
 		this.pages.push(page);
 		if (page.historyIndex !== undefined) {
