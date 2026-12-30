@@ -171,7 +171,8 @@ The mobile ARCHIVE link appears only when the navigation trail has a previous
 detail page; direct visits and returns to Shows, DJs, Explore or Saved hide it.
 The back button remains visible in all these states. Root destinations use
 SHOWS, DJs, EXPLORE and SAVED as their back labels.
-The back label shrinks with an ellipsis when space is tight, keeping its arrow,
+The back label uses available space on desktop and is capped at 40% of the navigation
+width on mobile for breathing room. It shrinks with an ellipsis when space is tight, keeping its arrow,
 ARCHIVE and the site title visible.
 
 Player-specific layout and iframe persistence are documented in

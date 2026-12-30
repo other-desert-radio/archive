@@ -96,8 +96,28 @@ try {
 		const show = document.querySelector('[data-navigation-path] a[data-page-name="show_page"]');
 		return {href: back.pathname, label: back.querySelector('b').textContent,
 			title: back.title, accessible: back.getAttribute('aria-label'), transform: getComputedStyle(show).textTransform};
-	})()`)), {href: `/shows/${show.id}/`, label: `${Array.from(showTitle).slice(0, 19).join("")}…`,
+	})()`)), {href: `/shows/${show.id}/`, label: showTitle,
 		title: `Return to ${showTitle}`, accessible: `Return to ${showTitle}`, transform: "none"});
+	await browser("mouse", "move", "1400", "850");
+	await browser("eval", "document.querySelector('.back-label b').textContent = 'ODR LIVE from UP ON THE SUN RECORDS'");
+	await browser("wait", "--fn", "getComputedStyle(document.querySelector('[data-navigation-path]')).visibility === 'hidden'");
+	assert.equal(await browser("eval", `(() => {
+		const label = document.querySelector('.back-label b');
+		return label.scrollWidth <= label.clientWidth;
+	})()`), "true", "desktop shows the whole back title when it fits");
+	for (const width of [320, 332, 600]) {
+		await browser("set", "viewport", String(width), "900");
+		assert.equal(await browser("eval", `(() => {
+			const back = document.querySelector('.leading-box');
+			const label = back.querySelector('b');
+			const nav = back.closest('nav');
+			return label.scrollWidth > label.clientWidth
+				&& getComputedStyle(label).textOverflow === 'ellipsis'
+				&& back.getBoundingClientRect().width <= nav.clientWidth * 0.4
+				&& document.documentElement.scrollWidth <= innerWidth;
+		})()`), "true", `mobile truncates with breathing room at ${width}px`);
+	}
+	await browser("eval", `document.querySelector('.back-label b').textContent = ${JSON.stringify(showTitle)}`);
 	await browser("set", "viewport", "1000", "900");
 	await browser("wait", "--fn", "document.querySelector('[data-navigation-path] a[hidden]') !== null");
 	assert.equal(await browser("eval", `(() => {

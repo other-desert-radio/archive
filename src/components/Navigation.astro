@@ -139,15 +139,10 @@ const returnLink =
     }
     if (previous && back && backTitle) {
       const previousTitle = rootLabels[previous.name] ?? previous.pageTitle;
-      const characters = Array.from(previousTitle);
       back.href = previous.href;
       back.title = `Return to ${previousTitle}`;
       back.setAttribute("aria-label", back.title);
-      // limit the length of the back button text to 20 chars
-      backTitle.textContent =
-        characters.length > 20
-          ? `${characters.slice(0, 19).join("")}…`
-          : previousTitle;
+      backTitle.textContent = previousTitle;
     }
 
     const path = header.querySelector("[data-navigation-path]");
@@ -355,7 +350,8 @@ const returnLink =
   }
 
   .leading-box {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-width: 0;
     display: flex;
     flex-direction: row;
     color: inherit;
@@ -363,9 +359,21 @@ const returnLink =
   }
 
   .back-label {
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     gap: calc(var(--density-unit) * 0.3125);
     border-bottom: 0.0625rem solid transparent;
+  }
+
+  .back-label > span {
+    flex-shrink: 0;
+  }
+
+  .back-label b {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   @media (max-width: 600px) {
@@ -374,23 +382,7 @@ const returnLink =
     }
 
     .leading-box {
-      flex: 0 1 auto;
-      min-width: 0;
-    }
-
-    .back-label {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .back-label > span {
-      flex-shrink: 0;
-    }
-
-    .back-label b {
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+      max-width: 40%;
     }
 
     .navigation-strip {
