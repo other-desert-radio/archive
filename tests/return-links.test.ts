@@ -34,11 +34,11 @@ test("detail pages render fixed category return links without context tracking",
 		assert.match(html, /data-category-tabs/);
 	}
 	for (const [category, href, label] of [
-		["tags", "/explore", "EXPLORE"],
-		["specials", "/explore", "EXPLORE"],
-		["shows", "/", "SHOWS"],
+		["tags", "/explore", "Explore"],
+		["specials", "/explore", "Explore"],
+		["shows", "/", "Shows"],
 		["djs", "/djs", "DJs"],
-		["playlists", "/saved", "SAVED"],
+		["playlists", "/saved", "Saved"],
 	]) {
 		const details = pages.filter(
 			(file) =>
@@ -56,7 +56,7 @@ test("detail pages render fixed category return links without context tracking",
 			assert.doesNotMatch(html, /data-playlist-nav/);
 			const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
 			assert.ok(navigation);
-			assert.match(navigation, /<span\b[^>]*>OTHER DESERT RADIO<\/span>/);
+			assert.match(navigation, /<span\b[^>]*>Other Desert Radio<\/span>/);
 			const archiveLink = navigation.match(
 				/<a\b[^>]*class="archive-link"[^>]*>[\s\S]*?<\/a>/,
 			)?.[0];

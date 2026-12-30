@@ -43,11 +43,11 @@ try {
 	for (const storageUnavailable of [false, true]) {
 		denyStorage = storageUnavailable;
 		for (const [path, href, label] of [
-			[`shows/${show.id}`, "/", "SHOWS"],
+			[`shows/${show.id}`, "/", "Shows"],
 			[`djs/${dj.id}`, "/djs", "DJs"],
-			[`tags/${tag.id}`, "/explore", "EXPLORE"],
-			[`specials/${special.id}`, "/explore", "EXPLORE"],
-			["playlists/?id=liked", "/saved", "SAVED"],
+			[`tags/${tag.id}`, "/explore", "Explore"],
+			[`specials/${special.id}`, "/explore", "Explore"],
+			["playlists/?id=liked", "/saved", "Saved"],
 		]) {
 			const url = new URL(path, server.url);
 			url.searchParams.set("fromTag", String(tag.id));
@@ -88,7 +88,7 @@ try {
 						assert.ok(Math.abs(layout.left - layout.inset) < 1, "outer inset uses space-md");
 						assert.ok(layout.left > 0 && layout.right <= width, `${path} at ${width}px: bounded floating navbar`);
 					}
-					assert.equal(layout.label, "OTHER DESERT RADIO");
+					assert.equal(layout.label, "Other Desert Radio");
                     assert.equal(layout.archive, href);
                     if (width <= 600) {
                         assert.equal(layout.archiveWeight, "700");

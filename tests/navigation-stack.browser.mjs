@@ -55,7 +55,7 @@ try {
 	assert.deepEqual(JSON.parse(await browser("eval", `(() => {
 		const link = document.querySelector('[data-navigation-path] a');
 		return {title: link.textContent, href: link.pathname, transform: getComputedStyle(link).textTransform};
-	})()`)), {title: "ambient", href: "/tags/61/", transform: "uppercase"});
+	})()`)), {title: "ambient", href: "/tags/61/", transform: "none"});
 	await browser("eval", "scrollTo(0, 300); true");
 	await browser("wait", "--fn", "history.state.scrollY === scrollY");
 	const tagVisit = JSON.parse(await browser("eval", "({index: history.state.index, y: scrollY})"));

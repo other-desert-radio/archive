@@ -14,10 +14,10 @@ const base = getBasePath();
 const returnLink =
   returning_page &&
   {
-    shows: { label: "SHOWS", href: `${base}/` },
+    shows: { label: "Shows", href: `${base}/` },
     djs: { label: "DJs", href: `${base}/djs` },
-    saved: { label: "SAVED", href: `${base}/saved` },
-    explore: { label: "EXPLORE", href: `${base}/explore` },
+    saved: { label: "Saved", href: `${base}/saved` },
+    explore: { label: "Explore", href: `${base}/explore` },
   }[returning_page];
 ---
 
@@ -43,7 +43,7 @@ const returnLink =
               </span>
             </a>
 
-            <span class="site-title">OTHER DESERT RADIO</span>
+            <span class="site-title">Other Desert Radio</span>
             <span class="separator" aria-hidden="true">
               /
             </span>
@@ -217,7 +217,6 @@ const returnLink =
     color: inherit;
     text-decoration: none;
     text-underline-offset: 0.3em;
-    text-transform: uppercase;
   }
 
   .navigation-path :global(.navigation-title-start),
@@ -247,10 +246,6 @@ const returnLink =
   .navigation-path :global(a:not([aria-current="page"])),
   .navigation-path :global(.navigation-path-content > span) {
     color: #aaa;
-  }
-
-  .navigation-path :global(a[data-page-name="show_page"]) {
-    text-transform: none;
   }
 
   header {

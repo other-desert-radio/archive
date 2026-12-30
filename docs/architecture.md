@@ -118,7 +118,7 @@ static fallback: tag and special details return to Explore, shows to Shows,
 DJs to DJs, and playlists to Saved (`/saved`). Show and DJ links carry no
 return-context query parameters. The visible back title is limited to 20
 characters including an ellipsis; its tooltip and accessible label retain the
-full title. Show titles retain their original casing in the navbar.
+full title. Titles retain their original casing in the navbar; only ARCHIVE is uppercase.
 Trail entries retain Astro's browser-history index. Ordinary clicks on the back
 button, ARCHIVE or an earlier breadcrumb traverse to that history entry, reusing
 Astro's saved scroll position and listing snapshots. Modified clicks and links

@@ -149,7 +149,7 @@ extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
 Detail navigation fits its contents, with equal `--space-md` top and side insets
 that respect safe areas. The bar uses zero vertical padding via `--nav-padding-block`, a density-scaled
-`--nav-height` minimum height, and `--space-md` horizontal padding and displays OTHER DESERT RADIO / ARCHIVE beside the return link. ARCHIVE links to Shows and underlines on hover.
+`--nav-height` minimum height, and `--space-md` horizontal padding and displays Other Desert Radio / ARCHIVE beside the return link. ARCHIVE links to Shows and underlines on hover.
 The detail navbar displays the full in-memory navigation trail after ARCHIVE,
 with slash separators and every entry linked, including the current page.
 Overview entries appear as ARCHIVE, linking to the visited overview; direct
@@ -166,7 +166,7 @@ titles in tooltips and accessible labels. Resizing recalculates the available
 breadcrumb width. Reduced motion disables the transition.
 Touch devices keep the trail hidden.
 At 600px and below, the bar spans the viewport with no outer insets;
-safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned OTHER DESERT RADIO.
+safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned Other Desert Radio.
 The back label shrinks with an ellipsis when space is tight, keeping its arrow,
 ARCHIVE and the site title visible.
 
