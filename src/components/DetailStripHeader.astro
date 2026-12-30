@@ -1,0 +1,23 @@
+---
+type Props = {
+  title: string;
+  backgroundColor: string;
+  textColor: string;
+};
+
+const { title, backgroundColor, textColor } = Astro.props;
+---
+
+<div data-detail-strip-header data-scroll-reveal data-scroll-reveal-mask>
+  <div data-scroll-reveal-strip>
+    <slot />
+  </div>
+  <div
+    data-detail-strip-compact
+    aria-hidden="true"
+    hidden
+    style={{ backgroundColor, color: textColor }}
+  >
+    <div class="page-inset">{title}</div>
+  </div>
+</div>
