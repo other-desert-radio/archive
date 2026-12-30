@@ -67,8 +67,10 @@ const returnLink =
   import type { Page } from "../types/page";
 
   const navigationStack = new NavigationStackStore();
+  let pathResizeObserver: ResizeObserver | undefined;
 
   document.addEventListener("astro:page-load", () => {
+    pathResizeObserver?.disconnect();
     const header = document.querySelector<HTMLElement>("[data-site-header]");
     if (!header) {
       return;
@@ -161,7 +163,20 @@ const returnLink =
         separator.setAttribute("aria-hidden", "true");
         const link = document.createElement("a");
         link.href = entry.href;
-        link.textContent = entry.pageTitle;
+        link.title = entry.pageTitle;
+        link.setAttribute("aria-label", entry.pageTitle);
+        // Keep both ends of a title visible when its link has to shrink.
+        const characters = Array.from(entry.pageTitle);
+        const middle = Math.ceil(characters.length / 2);
+        const start = document.createElement("span");
+        start.className = "navigation-title-start";
+        start.textContent = characters.slice(0, middle).join("");
+        const end = document.createElement("span");
+        end.className = "navigation-title-end";
+        const suffix = document.createElement("span");
+        suffix.textContent = characters.slice(middle).join("");
+        end.append(suffix);
+        link.append(start, end);
         link.dataset["pageName"] = entry.name;
         if (index === navigationStack.stack.length - 1) {
           link.setAttribute("aria-current", "page");
@@ -169,12 +184,22 @@ const returnLink =
         content.append(separator, link);
       }
       if (path instanceof HTMLElement) {
-        path.style.maxWidth = "none";
-        path.style.setProperty(
-          "--navigation-path-width",
-          `${path.getBoundingClientRect().width}px`,
-        );
-        path.style.removeProperty("max-width");
+        const measurePath = () => {
+          // Remeasure without the previous width so resizing can reveal more text.
+          path.style.removeProperty("--navigation-path-width");
+          path.style.maxWidth = "none";
+          path.style.setProperty(
+            "--navigation-path-width",
+            `${path.getBoundingClientRect().width}px`,
+          );
+          path.style.removeProperty("max-width");
+        };
+        measurePath();
+        const strip = header.querySelector(".navigation-strip");
+        if (strip) {
+          pathResizeObserver = new ResizeObserver(measurePath);
+          pathResizeObserver.observe(strip);
+        }
       }
     }
   });
@@ -186,12 +211,36 @@ const returnLink =
   }
 
   .navigation-path :global(a) {
+    display: flex;
     min-width: 0;
     max-width: 100%;
     color: inherit;
     text-decoration: none;
     text-underline-offset: 0.3em;
     text-transform: uppercase;
+  }
+
+  .navigation-path :global(.navigation-title-start),
+  .navigation-path :global(.navigation-title-end) {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .navigation-path :global(.navigation-title-start) {
+    text-overflow: ellipsis;
+  }
+
+  .navigation-path :global(.navigation-title-end) {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .navigation-path :global(.navigation-title-end > span),
+  .navigation-path :global(.navigation-path-content > span),
+  .site-title,
+  .archive-link,
+  .separator {
+    flex-shrink: 0;
   }
 
   .navigation-path :global(a:not([aria-current="page"])),
@@ -225,9 +274,9 @@ const returnLink =
     max-width: 100%;
     min-height: var(--nav-height);
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: var(--space-xs) var(--space-sm);
-    overflow-wrap: anywhere;
+    white-space: nowrap;
     padding: var(--nav-padding-block) var(--space-md);
     align-items: center;
 
@@ -356,7 +405,7 @@ const returnLink =
     .navigation-path :global(.navigation-path-content) {
       display: flex;
       flex: 0 0 auto;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       gap: var(--space-xs) var(--space-sm);
       width: var(--navigation-path-width, max-content);

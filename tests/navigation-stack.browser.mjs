@@ -108,17 +108,21 @@ try {
 	await browser("set", "viewport", "320", "900");
 	await browser("hover", "[data-site-header] nav");
 	assert.equal(await browser("eval", "document.documentElement.scrollWidth <= innerWidth"), "true");
+	await browser("set", "viewport", "750", "900");
+	await browser("hover", "[data-site-header] nav");
 	await browser("eval", `(() => {
 		const link = document.querySelector('[data-navigation-path] a');
-		link.textContent = 'A very long navigation title '.repeat(12);
+		link.querySelector('.navigation-title-start').textContent = 'A very long navigation title '.repeat(6);
+		link.querySelector('.navigation-title-end > span').textContent = 'Ending of the navigation title '.repeat(6);
 	})()`);
 	assert.equal(await browser("eval", "document.documentElement.scrollWidth <= innerWidth"), "true");
 	assert.equal(await browser("eval", `(() => {
-		const range = document.createRange();
-		range.selectNodeContents(document.querySelector('[data-navigation-path] a'));
-		return range.getClientRects().length > 1;
+		const link = document.querySelector('[data-navigation-path] a');
+		const start = link.querySelector('.navigation-title-start');
+		return start.scrollWidth > start.clientWidth && getComputedStyle(start).textOverflow === 'ellipsis'
+			&& link.getBoundingClientRect().height <= parseFloat(getComputedStyle(link).lineHeight) + 1;
 	})()`), "true");
-	console.log("Navigation path links, revisit trimming and narrow wrapping passed.");
+	console.log("Navigation path links, scroll restoration and single-line middle truncation passed.");
 } finally {
 	await browser("close");
 	server.stop(true);

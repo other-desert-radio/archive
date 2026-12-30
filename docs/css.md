@@ -159,8 +159,10 @@ hovering or focusing the navbar expands its black background to the right
 over 180ms with `ease`, matching the backend sidebar. It expands to the measured
 breadcrumb width, then fades in the text over 90ms. On collapse the text fades
 out before the width shrinks. The background also grows 15% above and below,
-keeping the text centered and stationary. Long paths
-wrap within the available width. Reduced motion disables the transition.
+keeping the text centered and stationary. The navbar never wraps. Long breadcrumb
+titles truncate in the middle to fit the available width, preserving their full
+titles in tooltips and accessible labels. Resizing recalculates the available
+breadcrumb width. Reduced motion disables the transition.
 Touch devices keep the trail hidden.
 At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned OTHER DESERT RADIO.
