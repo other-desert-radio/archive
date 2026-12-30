@@ -350,7 +350,7 @@ for (const [distance, expected] of [[0, "fullscreen"], [60, "compact"], [500, "f
 		assert.equal(evaluate("window.dismissFrameBounds.length > 0 && window.dismissFrameBounds.every(frame => frame.height > 0 && frame.bottom <= frame.viewport + 1 && frame.bottom >= frame.viewport - 100)"), true, "Mobile playback controls stay onscreen throughout dismissal");
 	}
 }
-for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [601, 844], [750, 844], [840, 782], [1440, 844], [2041, 1352], [2560, 844]]) {
+for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [601, 844], [750, 844], [751, 844], [1023, 844], [1024, 844], [840, 782], [1440, 844], [2041, 1352], [2560, 844]]) {
 	browser("set", "viewport", String(width), String(height));
 	evaluate("window.scrollTo(0, 200); true");
 	const savedScrollY = evaluate("window.scrollY");
@@ -358,6 +358,32 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
 	const savedNavTop = evaluate("document.querySelector('[data-site-header] nav').getBoundingClientRect().top");
 	const savedTabsTop = evaluate("document.querySelector('[data-category-tabs]').getBoundingClientRect().top");
 	const compactHeight = evaluate("document.querySelector('[data-miniplayer-bar]').getBoundingClientRect().height");
+
+	const compact = evaluate(`(() => {
+		const player = document.querySelector('[data-miniplayer]');
+		const title = player.querySelector('[class*="desktop-title"]');
+		const visible = element => element.getClientRects().length > 0 && getComputedStyle(element).display !== 'none';
+		const controls = player.querySelector('[data-miniplayer-scroll]');
+		const frame = player.querySelector('iframe').getBoundingClientRect();
+		const actions = player.querySelector('div > button[aria-label="Expand player"]').getBoundingClientRect();
+		return {
+			dj: visible(title.querySelector('[class*="dj-name"]')),
+			divider: visible(title.querySelector('[class*="divider"]')),
+			title: visible(title),
+			mobile: visible(player.querySelector(':scope > button[aria-label="Expand player"]')),
+			wrap: getComputedStyle(controls).flexWrap,
+			aligned: Math.abs(frame.top + frame.height / 2 - actions.top - actions.height / 2) < 1,
+			overflow: controls.scrollWidth > controls.clientWidth
+		};
+	})()`);
+	assert.equal(compact.dj, width > 1023, `DJ visibility at ${width}px`);
+	assert.equal(compact.divider, width > 1023, `Divider visibility at ${width}px`);
+	assert.equal(compact.title, width > 750, `Show title visibility at ${width}px`);
+	assert.equal(compact.mobile, width <= 600, `Mobile expand visibility at ${width}px`);
+	assert.equal(compact.wrap, "nowrap");
+	assert.equal(compact.overflow, false, `Compact player overflow at ${width}px`);
+	if (width > 600) assert.equal(compact.aligned, true, `Controls share one row at ${width}px`);
+
 
 	const expand = width <= 600
 		? '[data-miniplayer] > button[aria-label="Expand player"]'

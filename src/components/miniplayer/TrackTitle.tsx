@@ -23,7 +23,7 @@ export default function TrackTitle({
 			{children}
 			<span className={styles["desktop-title"]}>
 				{show.djs.map((dj, index) => (
-					<span key={dj.id}>
+					<span key={dj.id} className={styles["dj-name"]}>
 						{index > 0 && ", "}
 						<a href={`${base}/djs/${dj.id}`} aria-label={`View ${dj.title}`}>
 							{dj.title}

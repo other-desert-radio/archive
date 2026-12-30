@@ -42,11 +42,13 @@ The idle bar collapses; the active player supplies its height. Metadata aligns w
 decorative divider and the linked show title follow a minimal playlist button,
 then the widget and fullscreen button. The borderless playlist button shows only
 the bookmark icon when unsaved and includes playlist names when saved. Each DJ has its own link; shows without
-DJs omit the divider. Metadata uses a single line with ellipsis; the iframe has
-a maximum width of 40rem.
+DJs omit the divider.
 
-From above 600px through 1023px, metadata wraps onto its own row. The widget fills
-the available width underneath alongside the desktop controls on the right.
+The compact controls stay on one row at every width. From above 750px through
+1023px, DJ names and the divider are hidden; the show title keeps its single-line
+ellipsis. At 1023px and below, compact metadata uses smaller horizontal padding
+and gaps to leave more room for the title. From above 600px through 750px, the show title is hidden too, leaving
+the playlist button, widget and fullscreen button in one row.
 
 At 600px and below, metadata and desktop actions are hidden. A borderless,
 content-width “expand ↑” button sits immediately above the widget at its right
