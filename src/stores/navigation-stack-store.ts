@@ -1,4 +1,7 @@
-type NavigationPage = {
+import type { Page } from "../types/page";
+
+export type NavigationPage = {
+	name: Page["name"];
 	pageTitle: string;
 	href: string;
 };
@@ -11,6 +14,17 @@ export class NavigationStackStore {
 	}
 
 	public push(page: NavigationPage): void {
+		/**
+		 * reset the stack if you go back to root
+		 */
+		if (
+			page.name === "shows" ||
+			page.name === "explore" ||
+			page.name === "djs" ||
+			page.name === "saved"
+		) {
+			this.pages.length = 0;
+		}
 		/*
 		 * if this page already exists, truncate the breadcrumbs
 		 */
