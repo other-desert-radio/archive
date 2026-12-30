@@ -34,11 +34,11 @@ test("detail pages render fixed category return links without context tracking",
 		assert.match(html, /data-category-tabs/);
 	}
 	for (const [category, href, label] of [
-		["tags", "/explore", "Explore"],
-		["specials", "/explore", "Explore"],
-		["shows", "/", "Shows"],
+		["tags", "/explore", "EXPLORE"],
+		["specials", "/explore", "EXPLORE"],
+		["shows", "/", "SHOWS"],
 		["djs", "/djs", "DJs"],
-		["playlists", "/saved", "Saved"],
+		["playlists", "/saved", "SAVED"],
 	]) {
 		const details = pages.filter(
 			(file) =>

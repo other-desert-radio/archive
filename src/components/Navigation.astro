@@ -14,10 +14,10 @@ const base = getBasePath();
 const returnLink =
   returning_page &&
   {
-    shows: { label: "Shows", href: `${base}/` },
+    shows: { label: "SHOWS", href: `${base}/` },
     djs: { label: "DJs", href: `${base}/djs` },
-    saved: { label: "Saved", href: `${base}/saved` },
-    explore: { label: "Explore", href: `${base}/explore` },
+    saved: { label: "SAVED", href: `${base}/saved` },
+    explore: { label: "EXPLORE", href: `${base}/explore` },
   }[returning_page];
 ---
 
@@ -67,6 +67,12 @@ const returnLink =
   import type { Page } from "../types/page";
 
   const navigationStack = new NavigationStackStore();
+  const rootLabels: Partial<Record<Page["name"], string>> = {
+    shows: "SHOWS",
+    djs: "DJs",
+    explore: "EXPLORE",
+    saved: "SAVED",
+  };
   let pathResizeObserver: ResizeObserver | undefined;
 
   document.addEventListener("astro:page-load", () => {
@@ -128,19 +134,20 @@ const returnLink =
     if (archive) {
       archive.toggleAttribute(
         "data-mobile-archive",
-        !!previous && !["shows", "djs", "explore", "saved"].includes(previous.name),
+        !!previous && !rootLabels[previous.name],
       );
     }
     if (previous && back && backTitle) {
-      const characters = Array.from(previous.pageTitle);
+      const previousTitle = rootLabels[previous.name] ?? previous.pageTitle;
+      const characters = Array.from(previousTitle);
       back.href = previous.href;
-      back.title = `Return to ${previous.pageTitle}`;
+      back.title = `Return to ${previousTitle}`;
       back.setAttribute("aria-label", back.title);
       // limit the length of the back button text to 20 chars
       backTitle.textContent =
         characters.length > 20
           ? `${characters.slice(0, 19).join("")}…`
-          : previous.pageTitle;
+          : previousTitle;
     }
 
     const path = header.querySelector("[data-navigation-path]");

@@ -169,7 +169,8 @@ At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned Other Desert Radio.
 The mobile ARCHIVE link appears only when the navigation trail has a previous
 detail page; direct visits and returns to Shows, DJs, Explore or Saved hide it.
-The back button remains visible in all these states.
+The back button remains visible in all these states. Root destinations use
+SHOWS, DJs, EXPLORE and SAVED as their back labels.
 The back label shrinks with an ellipsis when space is tight, keeping its arrow,
 ARCHIVE and the site title visible.
 
