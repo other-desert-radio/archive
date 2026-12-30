@@ -107,7 +107,7 @@ const isExplorePage =
   <body transition:animate="none">
     <div class="site-background" aria-hidden="true"></div>
     <div class="safari-status-bar-tint" aria-hidden="true" style={{ "--status-bar-color": statusBarColors[page.name] }}></div>
-    <Navigation returning_page={returning_page}>
+    <Navigation returning_page={returning_page} page={page} title={title}>
       <slot name="category-tabs" slot="category-tabs" />
     </Navigation>
     <main

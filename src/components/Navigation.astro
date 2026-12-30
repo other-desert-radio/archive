@@ -1,11 +1,14 @@
 ---
 import { getBasePath } from "../utils/get-base-path";
+import type { Page } from "../types/page";
 
 type Props = {
+  page: Page;
+  title: string;
   returning_page?: "shows" | "djs" | "explore" | "saved" | undefined;
 };
 
-const { returning_page } = Astro.props;
+const { returning_page, page, title } = Astro.props;
 const base = getBasePath();
 
 // TODO: if stack is empty, use this
@@ -20,7 +23,7 @@ const returnLink =
   }[returning_page];
 ---
 
-<header data-site-header>
+<header data-site-header data-page-name={page.name} data-page-title={title.replace(/ \| Other Desert Radio$/, "")}>
   {
     returnLink && (
       <div data-detail-nav data-scroll-reveal>
@@ -48,6 +51,26 @@ const returnLink =
   }
   <slot name="category-tabs" />
 </header>
+
+<script>
+  import { NavigationStackStore } from "../stores/navigation-stack-store";
+  import type { Page } from "../types/page";
+
+  const navigationStack = new NavigationStackStore();
+
+  document.addEventListener("astro:page-load", () => {
+    const header = document.querySelector<HTMLElement>("[data-site-header]");
+    if (!header) {
+      return;
+    }
+    navigationStack.push({
+      name: header.dataset["pageName"] as Page["name"],
+      pageTitle: header.dataset["pageTitle"] ?? document.title,
+      href: location.pathname + location.search,
+    });
+
+  });
+</script>
 
 <style>
   header {
