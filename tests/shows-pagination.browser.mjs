@@ -17,7 +17,7 @@ async function browser(...args) {
 async function evaluate(code) {
 	return JSON.parse(await browser("eval", code));
 }
-async function verifyHistoryReturn(index) {
+async function verifyHistoryReturn(index, returnLink) {
 	const query = await evaluate('document.querySelector("input[type=search]").value');
 	const saved = await evaluate(`(() => {
 		const link = document.querySelectorAll('main article a[href*="/shows/"]')[${index}];
@@ -38,7 +38,8 @@ async function verifyHistoryReturn(index) {
 			count: document.querySelectorAll('main article').length,
 			y: scrollY,
 		};
-	}, { once: true }); history.back(); true`);
+	}, { once: true });
+	${returnLink ? `document.querySelector(${JSON.stringify(returnLink)}).click()` : "history.back()"}; true`);
 	await browser("wait", "--fn", `location.pathname === '/' && document.querySelectorAll('main article').length === ${saved.count} && Math.abs(scrollY - ${saved.y}) < 2`);
 	assert.deepEqual(await evaluate("window.paginationFirstSwap"), { count: saved.count, y: saved.y });
 	assert.equal(await evaluate("window.paginationDocument"), true);
@@ -92,7 +93,11 @@ try {
 			const next = await evaluate("document.querySelectorAll('main article').length");
 			assert.equal(next, Math.min(count + 20, catalog.data.length));
 			count = next;
-			if (width === 390 && count === 60) await verifyHistoryReturn(45);
+			if (width === 390 && count === 60) {
+				for (const returnLink of [undefined, "nav .leading-box", "nav .archive-link"]) {
+					await verifyHistoryReturn(45, returnLink);
+				}
+			}
 		}
 		assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
 	}
@@ -139,6 +144,8 @@ try {
 	for (const width of [390, 1440]) {
 		await browser("set", "viewport", String(width), "844");
 		await verifyHistoryReturn(65);
+		await verifyHistoryReturn(65, "nav .leading-box");
+		await verifyHistoryReturn(65, "nav .archive-link");
 	}
 	console.log("History Back restores loaded batches and scroll on phone and desktop.");
 	console.log("Static first batch, loading style, retry, ordered infinite scroll, final batch, responsive layout and appended playback pass.");

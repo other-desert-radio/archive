@@ -61,7 +61,10 @@ test("detail pages render fixed category return links without context tracking",
 				/<a\b[^>]*class="archive-link"[^>]*>[\s\S]*?<\/a>/,
 			)?.[0];
 			assert.ok(archiveLink, `${page}: missing archive link`);
-			assert.match(archiveLink, /href="\/"/);
+			assert.ok(
+				archiveLink.includes(`href="${href}"`),
+				`${page}: wrong archive destination`,
+			);
 			assert.match(archiveLink, /ARCHIVE/);
 			assert.ok(link.includes(`href="${href}"`), `${page}: wrong destination`);
 			assert.equal(

@@ -149,9 +149,31 @@ extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
 Detail navigation fits its contents, with equal `--space-md` top and side insets
 that respect safe areas. The bar uses zero vertical padding via `--nav-padding-block`, a density-scaled
-`--nav-height` minimum height, and `--space-md` horizontal padding and displays OTHER DESERT RADIO / ARCHIVE beside the return link. ARCHIVE links to Shows and underlines on hover.
+`--nav-height` minimum height, and `--space-md` horizontal padding and displays Other Desert Radio / ARCHIVE beside the return link. ARCHIVE links to Shows and underlines on hover.
+The detail navbar displays the full in-memory navigation trail after ARCHIVE,
+with slash separators and every entry linked, including the current page.
+Overview entries appear as ARCHIVE, linking to the visited overview; direct
+detail visits use their category overview as the ARCHIVE destination.
+The trail is collapsed by default. On devices with hover and a fine pointer,
+hovering or focusing the navbar expands its black background to the right
+over 180ms with `ease`, matching the backend sidebar. It expands to the measured
+breadcrumb width, then fades in the text over 90ms. On collapse the text fades
+out before the width shrinks. The background also grows 15% above and below,
+keeping the text centered and stationary. The navbar never wraps. Older breadcrumb entries after ARCHIVE collapse into a single `/ … /` marker,
+oldest first, until the trail fits. The current title truncates in the middle only
+when it cannot fit on its own. Each entry preserves its full
+titles in tooltips and accessible labels. Resizing recalculates the available
+breadcrumb width. Reduced motion disables the transition.
+Touch devices keep the trail hidden.
 At 600px and below, the bar spans the viewport with no outer insets;
-safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned OTHER DESERT RADIO.
+safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned Other Desert Radio.
+The mobile ARCHIVE link appears only when the navigation trail has a previous
+detail page; direct visits and returns to Shows, DJs, Explore or Saved hide it.
+The back button remains visible in all these states. Root destinations use
+SHOWS, DJs, EXPLORE and SAVED as their back labels.
+The back label uses available space on desktop and is capped at 40% of the navigation
+width on mobile for breathing room. It shrinks with an ellipsis when space is tight, keeping its arrow,
+ARCHIVE and the site title visible.
 
 Player-specific layout and iframe persistence are documented in
 [Miniplayer](miniplayer.md).

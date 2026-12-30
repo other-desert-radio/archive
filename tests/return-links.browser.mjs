@@ -75,7 +75,7 @@ try {
                             archiveOrder:getComputedStyle(nav.querySelector('.archive-link')).order,
                             siteOrder:getComputedStyle(nav.querySelector('.site-title')).order,
                             separatorDisplay:getComputedStyle(nav.querySelector('.separator')).display,
-                            backLabel:nav.querySelector('.back-label').textContent.trim().replace(/\\s+/g, ' '),
+                            backLabel:[...nav.querySelector('.back-label').children].map(el => el.textContent.trim()).join(' '),
                             siteRight:nav.querySelector('.site-title').getBoundingClientRect().right, inset:parseFloat(getComputedStyle(nav).paddingLeft),
 							overflow:document.documentElement.scrollWidth > innerWidth};
 					})()`));
@@ -89,7 +89,7 @@ try {
 						assert.ok(layout.left > 0 && layout.right <= width, `${path} at ${width}px: bounded floating navbar`);
 					}
 					assert.equal(layout.label, "OTHER DESERT RADIO");
-                    assert.equal(layout.archive, "/");
+                    assert.equal(layout.archive, href);
                     if (width <= 600) {
                         assert.equal(layout.archiveWeight, "700");
                         assert.equal(layout.archiveColor, "rgb(255, 255, 255)");

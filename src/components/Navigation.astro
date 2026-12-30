@@ -1,26 +1,28 @@
 ---
 import { getBasePath } from "../utils/get-base-path";
+import { rootPages, type RootPage } from "../types/root-page";
+import type { Page } from "../types/page";
 
 type Props = {
-  returning_page?: "shows" | "djs" | "explore" | "saved" | undefined;
+  page: Page;
+  title: string;
+  returning_page?: RootPage | undefined;
 };
 
-const { returning_page } = Astro.props;
+const { returning_page, page, title } = Astro.props;
 const base = getBasePath();
 
-// TODO: if stack is empty, use this
-
-const returnLink =
-  returning_page &&
-  {
-    shows: { label: "SHOWS", href: `${base}/` },
-    djs: { label: "DJs", href: `${base}/djs` },
-    saved: { label: "SAVED", href: `${base}/saved` },
-    explore: { label: "EXPLORE", href: `${base}/explore` },
-  }[returning_page];
+const returnLink = returning_page && {
+  label: rootPages[returning_page].label,
+  href: base + rootPages[returning_page].path,
+};
 ---
 
-<header data-site-header>
+<header
+  data-site-header
+  data-page-name={page.name}
+  data-page-title={title.replace(/ \| Other Desert Radio$/, "")}
+>
   {
     returnLink && (
       <div data-detail-nav data-scroll-reveal>
@@ -39,8 +41,16 @@ const returnLink =
             </a>
 
             <span class="site-title">OTHER DESERT RADIO</span>
-            <span class="separator" aria-hidden="true">/</span>
-            <a class="archive-link" href={`${base}/`}><span class="archive-arrow" aria-hidden="true">↑</span> ARCHIVE</a>
+            <span class="separator" aria-hidden="true">
+              /
+            </span>
+            <a class="archive-link" href={returnLink.href}>
+              <span class="archive-arrow" aria-hidden="true">
+                ↑
+              </span>{" "}
+              ARCHIVE
+            </a>
+            <span class="navigation-path" data-navigation-path />
           </nav>
         </div>
       </div>
@@ -49,7 +59,119 @@ const returnLink =
   <slot name="category-tabs" />
 </header>
 
+<script>
+  import {
+    handleHistoryClick,
+    updateReturnLinks,
+    renderBreadcrumbs,
+  } from "./navigation";
+  import { NavigationStackStore } from "../stores/navigation-stack-store";
+  import type { Page } from "../types/page";
+
+  const navigationStack = new NavigationStackStore();
+  let pathResizeObserver: ResizeObserver | undefined;
+  let titleObserver: MutationObserver | undefined;
+  let restoreTrail = false;
+
+  document.addEventListener("astro:before-swap", (event) => {
+    titleObserver?.disconnect();
+    restoreTrail = event.navigationType === "traverse";
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    pathResizeObserver?.disconnect();
+    titleObserver?.disconnect();
+    const header = document.querySelector<HTMLElement>("[data-site-header]");
+    if (!header) {
+      return;
+    }
+    // Astro saves scroll and listing state per browser-history entry, not per URL.
+    const historyIndex: unknown = history.state?.index;
+    navigationStack.push(
+      {
+        name: header.dataset["pageName"] as Page["name"],
+        pageTitle: document.title.replace(/ \| Other Desert Radio$/, ""),
+        href: location.pathname + location.search,
+        ...(typeof historyIndex === "number" ? { historyIndex } : {}),
+      },
+      restoreTrail,
+    );
+
+    const updateTitle = () => {
+      const current = navigationStack.peek();
+      if (current) {
+        current.pageTitle = document.title.replace(
+          / \| Other Desert Radio$/,
+          "",
+        );
+      }
+      pathResizeObserver?.disconnect();
+      pathResizeObserver = renderBreadcrumbs(header, navigationStack);
+    };
+    const title = document.querySelector("title");
+    if (title) {
+      titleObserver = new MutationObserver(updateTitle);
+      titleObserver.observe(title, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    }
+
+    header.addEventListener("click", (event) =>
+      handleHistoryClick(event, navigationStack),
+    );
+    updateReturnLinks(header, navigationStack);
+    pathResizeObserver = renderBreadcrumbs(header, navigationStack);
+  });
+</script>
+
 <style>
+  .navigation-path {
+    display: none;
+  }
+
+  .navigation-path :global([hidden]) {
+    display: none;
+  }
+
+  .navigation-path :global(a) {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.3em;
+  }
+
+  .navigation-path :global(.navigation-title-start),
+  .navigation-path :global(.navigation-title-end) {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .navigation-path :global(.navigation-title-start) {
+    text-overflow: ellipsis;
+  }
+
+  .navigation-path :global(.navigation-title-end) {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .navigation-path :global(.navigation-title-end > span),
+  .navigation-path :global(.navigation-path-content > span),
+  .site-title,
+  .archive-link,
+  .separator {
+    flex-shrink: 0;
+  }
+
+  .navigation-path :global(a:not([aria-current="page"])),
+  .navigation-path :global(.navigation-path-content > span) {
+    color: #aaa;
+  }
+
   header {
     position: relative;
     z-index: 100;
@@ -58,29 +180,39 @@ const returnLink =
   }
 
   .navigation-strip {
-    pointer-events: none;
+    pointer-events: auto;
     padding-top: max(var(--space-md), env(safe-area-inset-top));
     padding-left: max(var(--space-md), env(safe-area-inset-left));
     padding-right: max(var(--space-md), env(safe-area-inset-right));
   }
 
   nav {
+    position: relative;
+    isolation: isolate;
     pointer-events: auto;
     width: fit-content;
     max-width: 100%;
     min-height: var(--nav-height);
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: var(--space-xs) var(--space-sm);
-    overflow-wrap: anywhere;
+    white-space: nowrap;
     padding: var(--nav-padding-block) var(--space-md);
     align-items: center;
 
     font-size: var(--font-small);
 
-    background: black;
     color: white;
     transition: box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  nav::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: black;
+    transition: inset 180ms ease 90ms;
   }
 
   .archive-link,
@@ -94,13 +226,14 @@ const returnLink =
     display: none;
   }
 
-  nav > span {
+  nav > span:not(.navigation-path) {
     min-width: 0;
     max-width: 100%;
   }
 
   .leading-box {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-width: 0;
     display: flex;
     flex-direction: row;
     color: inherit;
@@ -108,12 +241,32 @@ const returnLink =
   }
 
   .back-label {
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     gap: calc(var(--density-unit) * 0.3125);
     border-bottom: 0.0625rem solid transparent;
   }
 
+  .back-label > span {
+    flex-shrink: 0;
+  }
+
+  .back-label b {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   @media (max-width: 600px) {
+    .archive-link:not([data-mobile-archive]) {
+      display: none;
+    }
+
+    .leading-box {
+      max-width: 40%;
+    }
+
     .navigation-strip {
       padding: 0;
     }
@@ -123,14 +276,21 @@ const returnLink =
     }
 
     .archive-link {
+      flex-shrink: 0;
       order: 1;
       font-weight: bold;
     }
 
     .site-title {
+      flex-shrink: 0;
       order: 2;
       margin-left: auto;
       text-align: right;
+    }
+
+    .navigation-path :global(a),
+    .navigation-path :global(span) {
+      order: 3;
     }
 
     .separator {
@@ -139,6 +299,7 @@ const returnLink =
 
     nav {
       width: 100%;
+      flex-wrap: nowrap;
       padding-top: env(safe-area-inset-top);
       padding-left: max(var(--space-md), env(safe-area-inset-left));
       padding-right: max(var(--space-md), env(safe-area-inset-right));
@@ -146,11 +307,50 @@ const returnLink =
   }
 
   @media (hover: hover) and (pointer: fine) {
-    nav:hover {
+    .navigation-path {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      max-width: 0;
+      overflow: hidden;
+      visibility: hidden;
+      opacity: 0;
+      margin-left: calc(-1 * var(--space-sm));
+      transition:
+        max-width 180ms ease 90ms,
+        margin-left 180ms ease 90ms,
+        opacity 90ms ease,
+        visibility 0s linear 270ms;
+    }
+
+    .navigation-path :global(.navigation-path-content) {
+      display: flex;
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-sm);
+      width: var(--navigation-path-width, max-content);
+    }
+
+    .navigation-strip:is(:hover, :focus-within) .navigation-path {
+      max-width: var(--navigation-path-width);
+      margin-left: 0;
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0s, 0s, 180ms, 0s;
+    }
+
+    .navigation-strip:is(:hover, :focus-within) nav::before {
+      inset-block: -15%;
+      transition-delay: 0s;
+    }
+
+    .navigation-strip:hover nav {
       box-shadow: 0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
     }
 
-    .archive-link:hover {
+    .archive-link:hover,
+    .navigation-path :global(a:hover) {
       text-decoration: underline;
     }
 
@@ -162,7 +362,9 @@ const returnLink =
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    nav {
+    nav,
+    nav::before,
+    .navigation-path {
       transition: none;
     }
   }

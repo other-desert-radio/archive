@@ -542,7 +542,7 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
 }
 console.log("Fullscreen expand/close, scroll restoration and iframe identity pass on mobile and desktop widths.");
 
-// Detail entry and exit preserve the document with fixed category returns.
+// Detail entry and exit preserve the document and return to the previous page.
 function markDocument() {
 	evaluate("window.navigationDocumentMarker = true; window.navigationFrame = document.querySelector('[data-miniplayer] iframe'); true");
 }
@@ -579,15 +579,13 @@ for (const kind of ["shows", "djs"]) {
 	const selector = `main a[href^='${basePath}/${kind}/']`;
 	browser("wait", selector);
 	followLink(selector);
-	const destination = kind === "shows" ? `${basePath}/` : `${basePath}/djs`;
+	const destination = tagPath;
 	browser("wait", "--fn", `document.querySelector('nav a.leading-box').pathname === ${JSON.stringify(destination)}`);
 	followLink("nav a.leading-box");
 	assert.equal(evaluate("location.pathname"), destination);
-	browser("back");
-	browser("back");
 	browser("wait", "--fn", `location.pathname === ${JSON.stringify(tagPath)}`);
 }
-console.log("Show, DJ and tag details preserve the document and return to their fixed categories.");
+console.log("Show, DJ and tag details preserve the document and return to the previous page.");
 
 // Fullscreen archive links preserve playback and release scroll lock.
 for (const width of [390, 1440]) {
