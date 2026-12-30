@@ -25,14 +25,16 @@ const server = serve({
 });
 try {
 	await browser("set", "viewport", "1440", "900");
+	await browser("mouse", "move", "1400", "850");
 	await browser("open", new URL("tags/61/", server.url).href);
 	await browser("wait", "[data-site-header] nav");
+	assert.equal(await browser("eval", "document.querySelector('.leading-box').pathname"), '"/explore"', "direct visits retain the category fallback");
 	assert.equal(await browser("eval", "getComputedStyle(document.querySelector('[data-navigation-path]')).visibility"), '"hidden"');
 	await browser("eval", `(() => {
 		const nav = document.querySelector('[data-site-header] nav');
 		const path = document.querySelector('[data-navigation-path]');
 		window.navigationFrames = [];
-		nav.addEventListener('pointerenter', () => {
+		nav.parentElement.addEventListener('pointerenter', () => {
 			const start = performance.now();
 			function sample() {
 				const elapsed = performance.now() - start;
@@ -47,7 +49,7 @@ try {
 	await browser("wait", "--fn", "window.navigationFrames.at(-1)?.elapsed >= 320");
 	const frames = JSON.parse(await browser("eval", "window.navigationFrames"));
 	assert.ok(frames.some(frame => frame.width > frames[0].width + 1 && frame.width < frames.at(-1).width - 1), `background width animates through intermediate sizes: ${JSON.stringify(frames)}`);
-	assert.ok(frames.filter(frame => frame.elapsed < 175).every(frame => frame.opacity === 0), "text remains hidden while the background expands");
+	assert.ok(frames.filter(frame => frame.width < frames.at(-1).width - 1).every(frame => frame.opacity === 0), "text remains hidden while the background expands");
 	assert.equal(frames.at(-1).opacity, 1, "text fades in after expansion");
 	await browser("wait", "[data-navigation-path] a[aria-current=page]");
 	assert.deepEqual(JSON.parse(await browser("eval", `(() => {
@@ -63,6 +65,33 @@ try {
 		link.click();
 	})()`);
 	await browser("wait", "--fn", "document.querySelectorAll('[data-navigation-path] a').length === 2");
+	assert.equal(await browser("eval", "document.querySelector('.leading-box').pathname"), '"/tags/61/"');
+	assert.equal(await browser("eval", "document.querySelector('.back-label b').textContent"), '"ambient"');
+	const { data: shows } = await file("public/resources/shows.json").json();
+	const show = shows.find(show => Array.from(show.title).length > 12 && show.title !== show.title.toUpperCase());
+	assert.ok(show, "fixture includes a long mixed-case show title");
+	let showTitle;
+	for (const [path, count] of [[`/shows/${show.id}/`, 3], ["/tags/30/", 4]]) {
+		await browser("eval", `(() => {
+			const link = document.createElement('a');
+			link.href = ${JSON.stringify(path)};
+			document.body.append(link);
+			link.click();
+		})()`);
+		await browser("wait", "--fn", `document.querySelectorAll('[data-navigation-path] a').length === ${count}`);
+		if (count === 3) {
+			showTitle = JSON.parse(await browser("eval", "document.querySelector('[data-site-header]').dataset.pageTitle"));
+		}
+	}
+	assert.deepEqual(JSON.parse(await browser("eval", `(() => {
+		const back = document.querySelector('.leading-box');
+		const show = document.querySelector('[data-navigation-path] a[data-page-name="show_page"]');
+		return {href: back.pathname, label: back.querySelector('b').textContent,
+			title: back.title, accessible: back.getAttribute('aria-label'), transform: getComputedStyle(show).textTransform};
+	})()`)), {href: `/shows/${show.id}/`, label: `${Array.from(showTitle).slice(0, 11).join("")}…`,
+		title: `Return to ${showTitle}`, accessible: `Return to ${showTitle}`, transform: "none"});
+	await browser("click", ".leading-box");
+	await browser("wait", "--fn", `location.pathname === ${JSON.stringify(`/shows/${show.id}/`)} && document.querySelectorAll('[data-navigation-path] a').length === 3`);
 	await browser("hover", "[data-site-header] nav");
 	await browser("click", "[data-navigation-path] a:first-of-type");
 	await browser("wait", "--fn", "location.pathname === '/tags/61/' && document.querySelectorAll('[data-navigation-path] a').length === 1");

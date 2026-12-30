@@ -112,10 +112,13 @@ Internal archive links use client routing to preserve playback.
 The site still builds to static HTML; initial visits load a full document.
 Tag and special pages share `layouts/ExploreDetail.astro` and return to Explore.
 Special routes preserve their published show-ID order, omit unavailable shows,
-and derive their DJ row from those shows. Detail return links are static: tag and
-special details return to Explore, shows to Shows, DJs to DJs, and playlists to
-Saved (`/saved`). Show and DJ links carry no return-context query parameters.
-The navbar needs no client JavaScript or catalog metadata to choose a destination.
+and derive their DJ row from those shows. Detail return links use the previous
+entry in the in-memory navigation trail. Direct visits and refreshes retain the
+static fallback: tag and special details return to Explore, shows to Shows,
+DJs to DJs, and playlists to Saved (`/saved`). Show and DJ links carry no
+return-context query parameters. The visible back title is limited to 12
+characters including an ellipsis; its tooltip and accessible label retain the
+full title. Show titles retain their original casing in the navbar.
 
 `BaseLayout` mounts a persisted React miniplayer in `PlayerBar.astro`, separate
 from the navigation header and backed by the audio store.

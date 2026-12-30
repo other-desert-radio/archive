@@ -11,8 +11,6 @@ type Props = {
 const { returning_page, page, title } = Astro.props;
 const base = getBasePath();
 
-// TODO: if stack is empty, use this
-
 const returnLink =
   returning_page &&
   {
@@ -81,6 +79,21 @@ const returnLink =
       href: location.pathname + location.search,
     });
 
+    const previous = navigationStack.stack.at(-2);
+    const back = header.querySelector<HTMLAnchorElement>(".leading-box");
+    const backTitle = back?.querySelector("b");
+    if (previous && back && backTitle) {
+      const characters = Array.from(previous.pageTitle);
+      back.href = previous.href;
+      back.title = `Return to ${previous.pageTitle}`;
+      back.setAttribute("aria-label", back.title);
+      // limit the length of the back button text to 12 chars
+      backTitle.textContent =
+        characters.length > 12
+          ? `${characters.slice(0, 11).join("")}…`
+          : previous.pageTitle;
+    }
+
     const path = header.querySelector("[data-navigation-path]");
     if (path) {
       const content = document.createElement("span");
@@ -109,6 +122,7 @@ const returnLink =
         const link = document.createElement("a");
         link.href = entry.href;
         link.textContent = entry.pageTitle;
+        link.dataset["pageName"] = entry.name;
         if (index === navigationStack.stack.length - 1) {
           link.setAttribute("aria-current", "page");
         }
@@ -143,6 +157,10 @@ const returnLink =
   .navigation-path :global(a:not([aria-current="page"])),
   .navigation-path :global(.navigation-path-content > span) {
     color: #aaa;
+  }
+
+  .navigation-path :global(a[data-page-name="show_page"]) {
+    text-transform: none;
   }
 
   header {
