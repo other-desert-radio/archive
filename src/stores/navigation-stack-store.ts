@@ -17,6 +17,10 @@ export class NavigationStackStore {
 	}
 
 	public push(page: NavigationPage, restoreTrail = true): void {
+		const pageTitle = this.normalizeTitle(page.name, page.pageTitle);
+		if (pageTitle !== page.pageTitle) {
+			page = { ...page, pageTitle };
+		}
 		if (page.historyIndex !== undefined) {
 			const trail = this.trails.get(page.historyIndex);
 			if (restoreTrail && trail?.at(-1)?.href === page.href) {
@@ -52,6 +56,20 @@ export class NavigationStackStore {
 
 	public pop(): NavigationPage | undefined {
 		return this.pages.pop();
+	}
+
+	public updateTitle(title: string): void {
+		const current = this.peek();
+		if (current) {
+			current.pageTitle = this.normalizeTitle(current.name, title);
+		}
+	}
+
+	private normalizeTitle(name: Page["name"], title: string): string {
+		const pageTitle = title.replace(/ \| Other Desert Radio$/, "");
+		// shortcut: DJ suffix uses the last " - ", pass a separate title if DJ names use it too.
+		const separator = name === "show_page" ? pageTitle.lastIndexOf(" - ") : -1;
+		return separator === -1 ? pageTitle : pageTitle.slice(0, separator);
 	}
 
 	public peek(): NavigationPage | undefined {

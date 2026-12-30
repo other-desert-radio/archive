@@ -90,7 +90,7 @@ const returnLink = returning_page && {
     navigationStack.push(
       {
         name: header.dataset["pageName"] as Page["name"],
-        pageTitle: document.title.replace(/ \| Other Desert Radio$/, ""),
+        pageTitle: document.title,
         href: location.pathname + location.search,
         ...(typeof historyIndex === "number" ? { historyIndex } : {}),
       },
@@ -98,13 +98,7 @@ const returnLink = returning_page && {
     );
 
     const updateTitle = () => {
-      const current = navigationStack.peek();
-      if (current) {
-        current.pageTitle = document.title.replace(
-          / \| Other Desert Radio$/,
-          "",
-        );
-      }
+      navigationStack.updateTitle(document.title);
       pathResizeObserver?.disconnect();
       pathResizeObserver = renderBreadcrumbs(header, navigationStack);
     };
@@ -148,6 +142,7 @@ const returnLink = returning_page && {
   .navigation-path :global(.navigation-title-end) {
     min-width: 0;
     overflow: hidden;
+    white-space: pre;
   }
 
   .navigation-path :global(.navigation-title-start) {

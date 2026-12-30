@@ -5,6 +5,22 @@ import {
 	NavigationStackStore,
 } from "../src/stores/navigation-stack-store";
 
+test("push removes the DJ suffix only from show titles and preserves spaces", () => {
+	const store = new NavigationStackStore();
+	store.push({ name: "dj_page", pageTitle: "Justin Paszul", href: "/djs/1" });
+	const show: NavigationPage = {
+		name: "show_page",
+		pageTitle: "Evening - Session - Justin Paszul",
+		href: "/shows/1",
+	};
+	store.push(show);
+	assert.deepEqual(
+		store.stack.map((page) => page.pageTitle),
+		["Justin Paszul", "Evening - Session"],
+	);
+	assert.equal(show.pageTitle, "Evening - Session - Justin Paszul");
+});
+
 test("navigation stack handles empty reads and removes the current page", () => {
 	const store = new NavigationStackStore();
 	assert.deepEqual(store.stack, []);
@@ -17,6 +33,35 @@ test("navigation stack handles empty reads and removes the current page", () => 
 	assert.equal(store.peek(), page);
 	assert.equal(store.pop(), page);
 	assert.deepEqual(store.stack, []);
+});
+
+test("push and title updates normalize document titles", () => {
+	const store = new NavigationStackStore();
+	store.updateTitle("Empty | Other Desert Radio");
+	store.push({
+		name: "playlist_page",
+		pageTitle: "Playlist | Other Desert Radio",
+		href: "/playlists/?id=one",
+		historyIndex: 0,
+	});
+	assert.equal(store.peek()?.pageTitle, "Playlist");
+	store.updateTitle("Late Evening | Other Desert Radio");
+	assert.equal(store.peek()?.pageTitle, "Late Evening");
+	store.push({
+		name: "show_page",
+		pageTitle: "Show - Justin Paszul | Other Desert Radio",
+		href: "/shows/1",
+	});
+	assert.equal(store.peek()?.pageTitle, "Show");
+	store.updateTitle("Updated Show - Justin Paszul | Other Desert Radio");
+	assert.equal(store.peek()?.pageTitle, "Updated Show");
+	store.push({
+		name: "playlist_page",
+		pageTitle: "Playlist | Other Desert Radio",
+		href: "/playlists/?id=one",
+		historyIndex: 0,
+	});
+	assert.equal(store.peek()?.pageTitle, "Late Evening");
 });
 
 test("revisiting a destination trims the trail and updates its title", () => {

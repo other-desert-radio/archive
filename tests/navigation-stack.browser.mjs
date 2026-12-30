@@ -85,7 +85,10 @@ try {
 		})()`);
 		await browser("wait", "--fn", `document.querySelectorAll('[data-navigation-path] a').length === ${count}`);
 		if (count === 3) {
-			showTitle = JSON.parse(await browser("eval", "document.querySelector('[data-site-header]').dataset.pageTitle"));
+			showTitle = show.title;
+			assert.equal(JSON.parse(await browser("eval", "document.querySelector('[data-navigation-path] a[aria-current=page]').textContent")), showTitle);
+			assert.ok(JSON.parse(await browser("eval", "document.title")).startsWith(`${showTitle}${show.djs.length ? " - " : " | "}`));
+			assert.equal(JSON.parse(await browser("eval", "getComputedStyle(document.querySelector('.navigation-title-start')).whiteSpace")), "pre");
 			await browser("eval", "scrollTo(0, 200); true");
 			await browser("wait", "--fn", "history.state.scrollY === scrollY");
 			showVisit = JSON.parse(await browser("eval", "({index: history.state.index, y: scrollY})"));
