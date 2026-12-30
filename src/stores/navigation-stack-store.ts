@@ -1,13 +1,32 @@
 type NavigationPage = {
 	pageTitle: string;
+	href: string;
 };
 
 export class NavigationStackStore {
-	public readonly stack: NavigationPage[] = [];
+	private pages: NavigationPage[] = [];
 
-	public push(page: NavigationPage) {}
+	get stack(): readonly NavigationPage[] {
+		return this.pages;
+	}
 
-	public pop(): NavigationPage {}
+	public push(page: NavigationPage): void {
+		/*
+		 * if this page already exists, truncate the breadcrumbs
+		 */
+		const index = this.pages.findIndex((entry) => entry.href === page.href);
+		if (index !== -1) {
+			this.pages.splice(index);
+		}
 
-	public peek(): NavigationPage {}
+		this.pages.push(page);
+	}
+
+	public pop(): NavigationPage | undefined {
+		return this.pages.pop();
+	}
+
+	public peek(): NavigationPage | undefined {
+		return this.pages.at(-1);
+	}
 }
