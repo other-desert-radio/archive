@@ -59,6 +59,12 @@ try {
   await evaluate("window.publishedRevealHeights = []; document.addEventListener('scroll-reveal:change', () => publishedRevealHeights.push(parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-height')))); true");
   await evaluate(`(() => { const original = window.matchMedia.bind(window); window.matchMedia = query => query === '(any-pointer: coarse)' ? {matches: ${width !== 1440}} : original(query); return true; })()`);
   const initial = await geometry();
+  await scroll(150);
+  await scroll(130);
+  await settled();
+  assert.equal(await evaluate("document.querySelectorAll('[data-scroll-reveal][data-revealed]').length"), 0, "upscroll does not reveal earlier strips while another strip is still on screen");
+  assert.equal((await geometry()).secondTop, initial.secondTop - 130, "partially visible title stays in normal flow");
+  await scroll(0);
   await evaluate("document.querySelector('.safari-status-bar-tint').style.display = 'block'; true");
   assert.equal(await evaluate("document.querySelector('.safari-status-bar-tint').getBoundingClientRect().height"), 0, "zero safe-area inset must not add a tint strip over page content");
   await evaluate("document.querySelector('.safari-status-bar-tint').style.removeProperty('display'); true");

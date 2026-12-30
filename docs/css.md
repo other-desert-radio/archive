@@ -75,6 +75,8 @@ The page-level controller in `src/components/scroll-reveal.ts` coordinates all
 `data-scroll-reveal` containers in document order. Each container has a direct
 `data-scroll-reveal-strip` child: the container reserves its measured height,
 while the strip scrolls away and returns as part of a fixed stack on upscroll.
+Upscroll starts revealing the stack only once all its strips have left the viewport;
+partially visible titles remain in normal flow.
 Floating strips retain their offsets while hidden and share one travel distance,
 so the stack moves together with the same easing as a single category strip.
 Sticky card-row offsets animate with that easing too; docking and reduced motion

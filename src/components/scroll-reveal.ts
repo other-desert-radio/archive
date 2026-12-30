@@ -156,7 +156,10 @@ export function setupScrollRevealBehavior(): void {
 			lastY = y;
 			if (searchCollapsed || distance >= 8) {
 				revealed = false;
-			} else if (distance <= -8) {
+			} else if (
+				distance <= -8 &&
+				layout.every(({ top, height }) => y >= top + height)
+			) {
 				revealed = true;
 			}
 			const focused =
