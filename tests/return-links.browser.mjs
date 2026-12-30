@@ -69,7 +69,14 @@ try {
 						const rect = nav.getBoundingClientRect();
 						const tagTitle = document.querySelector('.large-explore-header h1');
 						return {exploreFont:tagTitle ? parseFloat(getComputedStyle(tagTitle).fontSize) : null, top:rect.top, left:rect.left, right:rect.right, width:rect.width,
-							label:nav.lastElementChild.textContent, inset:parseFloat(getComputedStyle(nav).paddingLeft),
+							label:nav.querySelector('.site-title').textContent, archive:nav.querySelector('.archive-link').pathname,
+                            archiveWeight:getComputedStyle(nav.querySelector('.archive-link')).fontWeight,
+                            archiveColor:getComputedStyle(nav.querySelector('.archive-link')).color,
+                            archiveOrder:getComputedStyle(nav.querySelector('.archive-link')).order,
+                            siteOrder:getComputedStyle(nav.querySelector('.site-title')).order,
+                            separatorDisplay:getComputedStyle(nav.querySelector('.separator')).display,
+                            backLabel:nav.querySelector('.back-label').textContent.trim().replace(/\\s+/g, ' '),
+                            siteRight:nav.querySelector('.site-title').getBoundingClientRect().right, inset:parseFloat(getComputedStyle(nav).paddingLeft),
 							overflow:document.documentElement.scrollWidth > innerWidth};
 					})()`));
 					assert.ok(Math.abs(layout.top - layout.left) < 1, `${path} at ${width}px: equal top/left inset`);
@@ -81,7 +88,17 @@ try {
 						assert.ok(Math.abs(layout.left - layout.inset) < 1, "outer inset uses space-md");
 						assert.ok(layout.left > 0 && layout.right <= width, `${path} at ${width}px: bounded floating navbar`);
 					}
-					assert.equal(layout.label, "OTHER DESERT RADIO / ARCHIVE");
+					assert.equal(layout.label, "OTHER DESERT RADIO");
+                    assert.equal(layout.archive, "/");
+                    if (width <= 600) {
+                        assert.equal(layout.archiveWeight, "700");
+                        assert.equal(layout.archiveColor, "rgb(255, 255, 255)");
+                        assert.equal(layout.archiveOrder, "1");
+                        assert.equal(layout.siteOrder, "2");
+                        assert.equal(layout.separatorDisplay, "none");
+                        assert.equal(layout.backLabel, `← ${label}`);
+                        assert.ok(Math.abs(layout.siteRight - (layout.right - layout.inset)) < 1, "site title aligns right");
+                    }
 					assert.equal(layout.overflow, false, `${path} at ${width}px: no overflow`);
 					if (width >= 750) assert.ok(layout.width < width / 2, "navbar fits its contents");
 					if (width === 320 || width === 1440) {
