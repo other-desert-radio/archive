@@ -23,7 +23,11 @@ const returnLink =
   }[returning_page];
 ---
 
-<header data-site-header data-page-name={page.name} data-page-title={title.replace(/ \| Other Desert Radio$/, "")}>
+<header
+  data-site-header
+  data-page-name={page.name}
+  data-page-title={title.replace(/ \| Other Desert Radio$/, "")}
+>
   {
     returnLink && (
       <div data-detail-nav data-scroll-reveal>
@@ -42,8 +46,15 @@ const returnLink =
             </a>
 
             <span class="site-title">OTHER DESERT RADIO</span>
-            <span class="separator" aria-hidden="true">/</span>
-            <a class="archive-link" href={`${base}/`}><span class="archive-arrow" aria-hidden="true">↑</span> ARCHIVE</a>
+            <span class="separator" aria-hidden="true">
+              /
+            </span>
+            <a class="archive-link" href={returnLink.href}>
+              <span class="archive-arrow" aria-hidden="true">
+                ↑
+              </span>{" "}
+              ARCHIVE
+            </a>
             <span class="navigation-path" data-navigation-path />
           </nav>
         </div>
@@ -74,6 +85,22 @@ const returnLink =
     if (path) {
       path.replaceChildren();
       for (const [index, entry] of navigationStack.stack.entries()) {
+        /**
+         * the root 4 pages will show up as "ARCHIVE" every time
+         */
+        if (
+          entry.name === "shows" ||
+          entry.name === "explore" ||
+          entry.name === "djs" ||
+          entry.name === "saved"
+        ) {
+          const archive =
+            header.querySelector<HTMLAnchorElement>(".archive-link");
+          if (archive) {
+            archive.href = entry.href;
+          }
+          continue;
+        }
         const separator = document.createElement("span");
         separator.textContent = "/";
         separator.setAttribute("aria-hidden", "true");

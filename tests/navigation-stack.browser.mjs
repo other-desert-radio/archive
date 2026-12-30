@@ -1,8 +1,12 @@
 // Build first, then run: bun tests/navigation-stack.browser.mjs
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
+import console from "node:console";
+import { URL } from "node:url";
 import { promisify } from "node:util";
 import { file, serve } from "bun";
+
+const { Response } = globalThis;
 
 const exec = promisify(execFile);
 async function browser(...args) {

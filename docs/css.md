@@ -152,6 +152,8 @@ that respect safe areas. The bar uses zero vertical padding via `--nav-padding-b
 `--nav-height` minimum height, and `--space-md` horizontal padding and displays OTHER DESERT RADIO / ARCHIVE beside the return link. ARCHIVE links to Shows and underlines on hover.
 The detail navbar displays the full in-memory navigation trail after ARCHIVE,
 with slash separators and every entry linked, including the current page.
+Overview entries appear as ARCHIVE, linking to the visited overview; direct
+detail visits use their category overview as the ARCHIVE destination.
 It grows and wraps with the text without truncation or a hover requirement.
 At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned OTHER DESERT RADIO.
