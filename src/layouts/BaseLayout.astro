@@ -8,6 +8,7 @@ import type { Page } from "../types/page";
 
 type Props = {
   title: string;
+  navigationTitle?: string;
   description?: string | undefined;
   image?: string | undefined;
   page: Page;
@@ -16,6 +17,7 @@ type Props = {
 
 const {
   title = "Other Desert Radio",
+  navigationTitle,
   description,
   image,
   page = { name: "shows" },
@@ -108,7 +110,7 @@ const isExplorePage =
   <body transition:animate="none">
     <div class="site-background" aria-hidden="true"></div>
     <div class="safari-status-bar-tint" aria-hidden="true" style={{ "--status-bar-color": statusBarColors[page.name] }}></div>
-    <Navigation returning_page={returning_page} page={page} title={title}>
+    <Navigation returning_page={returning_page} page={page} navigationTitle={navigationTitle}>
       <slot name="category-tabs" slot="category-tabs" />
     </Navigation>
     <main

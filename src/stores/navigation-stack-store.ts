@@ -1,11 +1,12 @@
 import type { Page } from "../types/page";
-import { isRootPage } from "../types/root-page";
+import { isRootPage, type RootPage } from "../types/root-page";
 
 export type NavigationPage = {
 	name: Page["name"];
 	pageTitle: string;
 	href: string;
 	historyIndex?: number;
+	rootPage?: RootPage;
 };
 
 export class NavigationStackStore {
@@ -35,13 +36,6 @@ export class NavigationStackStore {
 		 */
 		if (isRootPage(page.name)) {
 			this.pages.length = 0;
-		}
-		/*
-		 * if this page already exists, truncate the breadcrumbs
-		 */
-		const index = this.pages.findIndex((entry) => entry.href === page.href);
-		if (index !== -1) {
-			this.pages.splice(index);
 		}
 
 		this.pages.push(page);

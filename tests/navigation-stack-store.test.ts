@@ -19,7 +19,7 @@ test("navigation stack handles empty reads and removes the current page", () => 
 	assert.deepEqual(store.stack, []);
 });
 
-test("revisiting a destination trims the trail and updates its title", () => {
+test("revisiting a destination appends each visit and preserves earlier titles", () => {
 	const store = new NavigationStackStore();
 	const home: NavigationPage = { name: "shows", pageTitle: "Shows", href: "/" };
 	const djs: NavigationPage = {
@@ -29,14 +29,19 @@ test("revisiting a destination trims the trail and updates its title", () => {
 	};
 	store.push(home);
 	store.push(djs);
-	store.push({ name: "show_page", pageTitle: "Show", href: "/shows/1" });
+	const show: NavigationPage = {
+		name: "show_page",
+		pageTitle: "Show",
+		href: "/shows/1",
+	};
+	store.push(show);
 	assert.equal(store.stack.length, 3);
 
 	const updated = { ...djs, pageTitle: "All DJs" };
 	store.push(updated);
-	assert.deepEqual(store.stack, [home, updated]);
+	assert.deepEqual(store.stack, [home, djs, show, updated]);
 	store.push(updated);
-	assert.deepEqual(store.stack, [home, updated]);
+	assert.deepEqual(store.stack, [home, djs, show, updated, updated]);
 });
 
 test("different query strings identify distinct destinations", () => {

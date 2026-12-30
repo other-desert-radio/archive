@@ -149,22 +149,15 @@ extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
 Detail navigation fits its contents, with equal `--space-md` top and side insets
 that respect safe areas. The bar uses zero vertical padding via `--nav-padding-block`, a density-scaled
-`--nav-height` minimum height, and `--space-md` horizontal padding and displays Other Desert Radio / ARCHIVE beside the return link. ARCHIVE links to Shows and underlines on hover.
-The detail navbar displays the full in-memory navigation trail after ARCHIVE,
-with slash separators and every entry linked, including the current page.
-Overview entries appear as ARCHIVE, linking to the visited overview; direct
-detail visits use their category overview as the ARCHIVE destination.
-The trail is collapsed by default. On devices with hover and a fine pointer,
-hovering or focusing the navbar expands its black background to the right
-over 180ms with `ease`, matching the backend sidebar. It expands to the measured
-breadcrumb width, then fades in the text over 90ms. On collapse the text fades
-out before the width shrinks. The background also grows 15% above and below,
-keeping the text centered and stationary. The navbar never wraps. Older breadcrumb entries after ARCHIVE collapse into a single `/ … /` marker,
-oldest first, until the trail fits. The current title truncates in the middle only
-when it cannot fit on its own. Each entry preserves its full
-titles in tooltips and accessible labels. Resizing recalculates the available
-breadcrumb width. Reduced motion disables the transition.
-Touch devices keep the trail hidden.
+`--nav-height` minimum height, and `--space-md` horizontal padding and displays Other Desert Radio / ARCHIVE beside the return link. ARCHIVE links to the originating overview, falling back to the detail's category.
+A separate navigation view at the trailing edge lists EXPLORE, SHOWS, DJs
+and SAVED in black, with the same height and font size as the black navbar.
+The navigation stack's root is bold; direct detail visits use the return-link
+category fallback, retained from the first stack entry through subsequent details. The trailing view has a transparent background that turns white
+on hover with a fine pointer over 180ms. Both bars gain the same shadow on hover,
+and each trailing link underlines on hover. Reduced motion disables the background
+and shadow transitions. No breadcrumb path is rendered.
+The trailing navigation is hidden at 600px and below.
 At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned Other Desert Radio.
 The mobile ARCHIVE link appears only when the navigation trail has a previous
