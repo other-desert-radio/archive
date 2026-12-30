@@ -96,6 +96,12 @@
 	margin: 0;
 }
 
+.compact-save :where(button) span {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
 .desktop-actions button {
 	display: flex;
 	align-items: center;
@@ -113,27 +119,28 @@
 }
 
 @media (max-width: 1023px) {
-	.controls {
-		flex-wrap: wrap;
+	.dj-name,
+	.divider {
+		display: none;
+	}
+}
+
+@media (max-width: 750px) {
+	.desktop-title {
+		display: none;
 	}
 
 	.title {
-		flex: 0 0 100%;
-		padding-inline: 0;
+		flex: 0 1 auto;
+		max-width: 50%;
 	}
 
-	.desktop-title {
-		white-space: normal;
-		overflow-wrap: anywhere;
+	.compact-save {
+		max-width: none;
 	}
 
 	.widget-slot {
 		flex: 1 1 0;
-		margin-inline-start: 0;
-	}
-
-	.desktop-actions {
-		margin-inline-start: auto;
 	}
 }
 
