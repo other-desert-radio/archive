@@ -713,6 +713,11 @@
 }
 
 @media (max-height: 400px) {
+	.fullscreen-details[data-has-tracklist="false"][data-playing="true"]
+		.fullscreen-title-text {
+		opacity: 1;
+	}
+
 	.marquee-row:first-child {
 		display: none;
 	}

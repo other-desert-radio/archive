@@ -467,6 +467,24 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
 		assert.equal(marquee.visible, true);
 		assert.equal(marquee.moving, true);
 		assert.deepEqual(marquee.shades, [1, 0.3, 0.15]);
+		browser("set", "viewport", String(width), "400");
+		const shortViewport = evaluate(`(() => {
+			const details = document.querySelector('[class*="fullscreen-details"]');
+			const previous = { ...details.dataset };
+			details.dataset.hasTracklist = 'false';
+			details.dataset.playing = 'true';
+			const title = details.querySelector('[class*="fullscreen-title-text"]');
+			title.style.transition = 'none';
+			const result = {
+				titleOpacity: getComputedStyle(title).opacity,
+				rowsHidden: [...details.querySelectorAll('[class*="marquee-row"]')].every(row => getComputedStyle(row).display === 'none')
+			};
+			title.style.removeProperty('transition');
+			Object.assign(details.dataset, previous);
+			return result;
+		})()`);
+		assert.deepEqual(shortViewport, { titleOpacity: '1', rowsHidden: true });
+		browser("set", "viewport", String(width), String(height));
 	} else {
 		assert.equal(evaluate(`(() => {
 			const marquee = document.querySelector('[class*="fullscreen-marquee"]');

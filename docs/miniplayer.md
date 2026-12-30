@@ -82,7 +82,8 @@ only while playback is active, fading in on playback and fading out on pause.
 They retain their animation position while paused. Desktop content is
 vertically centered when it fits, and remains scrollable when taller. Animated
 rows reduce from three to two, one and zero at viewport heights of 750px, 600px
-and 400px respectively. Decorative repeats are hidden
+and 400px respectively. At 400px and below, the static title stays visible during
+playback because all marquee rows are hidden. Decorative repeats are hidden
 from assistive technology, and reduced motion stops the marquee.
 At 750px and below, content stacks as artwork, title, save control, then tracklist. Artwork stays square without cropping,
 and long titles and tracks wrap. The content scrolls independently above the bottom

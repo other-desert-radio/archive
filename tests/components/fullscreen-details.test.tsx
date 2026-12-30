@@ -63,7 +63,10 @@ test("fullscreen keeps one accessible title and hides decorative repeats", () =>
 	assert.ok(html.includes('aria-label="View Marquee title"'));
 	assert.ok(html.includes(`href="/shows/${show.id}"`));
 	assert.ok(html.includes('aria-hidden="true"'));
-	assert.equal((html.match(/<span>Marquee title<\/span>/g) ?? []).length, 19);
+	assert.equal(
+		(html.match(/<span\b[^>]*>Marquee title<\/span>/g) ?? []).length,
+		19,
+	);
 });
 
 test("marquee runs only for confirmed playback", () => {
