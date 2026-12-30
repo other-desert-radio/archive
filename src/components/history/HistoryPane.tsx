@@ -76,28 +76,34 @@ export default function HistoryPane() {
 
 	return (
 		<div>
-			<h1 className={`page-inset ${styles["heading"]}`}>Recently Played</h1>
-			<section
-				className={`gutter-scroll ${styles["show-container"]}`}
-				aria-label="Recently played shows"
-				aria-busy={showsLoading}
-			>
-				<LoadingState
-					status={showsLoading ? "loading" : status}
-					loading="Loading shows..."
-					error="Could not load shows."
-					className={showsLoading ? styles["loading-message"] : undefined}
-				>
-					{recentRecords.map((record) => renderRecord({ record, showStore }))}
-				</LoadingState>
-				{showsLoading &&
-					skeletonSlots.map((slot) => (
-						<HistoryShowCardSkeleton
-							key={slot}
-							exiting={status !== "loading"}
-						/>
-					))}
-			</section>
+			{(status !== "ready" || recentRecords.length > 0) && (
+				<>
+					<h1 className={`page-inset ${styles["heading"]}`}>Recently Played</h1>
+					<section
+						className={`gutter-scroll ${styles["show-container"]}`}
+						aria-label="Recently played shows"
+						aria-busy={showsLoading}
+					>
+						<LoadingState
+							status={showsLoading ? "loading" : status}
+							loading="Loading shows..."
+							error="Could not load shows."
+							className={showsLoading ? styles["loading-message"] : undefined}
+						>
+							{recentRecords.map((record) =>
+								renderRecord({ record, showStore }),
+							)}
+						</LoadingState>
+						{showsLoading &&
+							skeletonSlots.map((slot) => (
+								<HistoryShowCardSkeleton
+									key={slot}
+									exiting={status !== "loading"}
+								/>
+							))}
+					</section>
+				</>
+			)}
 			<section className="page-inset" aria-label="Playlists">
 				<h1 className={styles["heading"]}>Playlists</h1>
 				<p className={styles["disclaimer"]}>

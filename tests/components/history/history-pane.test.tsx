@@ -6,6 +6,7 @@ import HistoryPane, {
 	historyPlaylists,
 	recentlyPlayed,
 } from "../../../src/components/history/HistoryPane";
+import * as initialization from "../../../src/hooks/useInitialization";
 import { createStores, StoresProvider } from "../../../src/stores";
 import type { PlaybackRecord } from "../../../src/stores/playback/types";
 import type { Playlist } from "../../../src/stores/playlists/types";
@@ -58,6 +59,27 @@ test("history waits for catalog initialization before looking up shows", () => {
 	assert.ok(!html.includes("missing show id"));
 	assert.equal(getShow.mock.calls.length, 0);
 	assert.equal(initialize.mock.calls.length, 0);
+});
+
+test("empty loaded history hides Recently Played and keeps playlists", () => {
+	const initialize = spyOn(initialization, "useInitialization").mockReturnValue(
+		{
+			status: "ready",
+			retry: () => {},
+		},
+	);
+	try {
+		const html = renderToStaticMarkup(
+			<StoresProvider stores={createStores()}>
+				<HistoryPane />
+			</StoresProvider>,
+		);
+		assert.ok(!html.includes("Recently Played"));
+		assert.ok(!html.includes('aria-label="Recently played shows"'));
+		assert.ok(html.includes('aria-label="Playlists"'));
+	} finally {
+		initialize.mockRestore();
+	}
 });
 
 test("recently played includes completed shows, newest first, with at most ten", () => {
