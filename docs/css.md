@@ -154,7 +154,9 @@ A separate navigation view at the trailing edge lists EXPLORE, SHOWS, DJs
 and SAVED in black, with the same height and font size as the black navbar.
 The navigation stack's root is bold; direct detail visits use the return-link
 category fallback. The trailing view has a transparent background that turns white
-on hover with a fine pointer; the black bar stays unchanged. No breadcrumb path is rendered.
+on hover with a fine pointer over 180ms. Both bars gain the same shadow on hover,
+and each trailing link underlines on hover. Reduced motion disables the background
+and shadow transitions. No breadcrumb path is rendered.
 The trailing navigation is hidden at 600px and below.
 At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned Other Desert Radio.

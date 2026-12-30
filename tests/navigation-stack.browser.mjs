@@ -58,9 +58,13 @@ try {
 	assert.equal(before.background, "rgba(0, 0, 0, 0)");
 	assert.equal(before.color, "rgb(0, 0, 0)");
 	await browser("hover", ".root-navigation");
+	await browser("wait", "--fn", "getComputedStyle(document.querySelector('.root-navigation'), '::before').backgroundColor === 'rgb(255, 255, 255)'");
+	assert.equal(await browser("eval", "getComputedStyle(document.querySelector('.root-navigation')).boxShadow !== 'none'"), "true");
+	await browser("hover", ".root-navigation a:first-child");
+	assert.equal(await browser("eval", "getComputedStyle(document.querySelector('.root-navigation a')).textDecorationLine"), '"underline"');
 	assert.deepEqual(JSON.parse(await browser("eval", appearance)), {
 		...before, background: "rgb(255, 255, 255)",
-	}, "hover changes only the background");
+	}, "hover preserves the navigation geometry and text");
 	for (const [path, root] of [["/", "shows"], ["/djs", "djs"], ["/explore", "explore"], ["/saved", "saved"]]) {
 		await browser("open", new URL(path, server.url).href);
 		await navigate("/tags/61/");
