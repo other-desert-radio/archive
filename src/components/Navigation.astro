@@ -112,13 +112,21 @@ const returnLink =
         }
         path.append(separator, link);
       }
+      if (path instanceof HTMLElement) {
+        path.style.maxWidth = "none";
+        path.style.setProperty(
+          "--navigation-path-width",
+          `${path.getBoundingClientRect().width}px`,
+        );
+        path.style.removeProperty("max-width");
+      }
     }
   });
 </script>
 
 <style>
   .navigation-path {
-    display: contents;
+    display: none;
   }
 
   .navigation-path :global(a) {
@@ -235,6 +243,28 @@ const returnLink =
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .navigation-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-sm);
+      width: max-content;
+      max-width: 0;
+      overflow: hidden;
+      visibility: hidden;
+      margin-left: calc(-1 * var(--space-sm));
+      transition:
+        max-width 180ms ease,
+        margin-left 180ms ease,
+        visibility 180ms;
+    }
+
+    nav:is(:hover, :focus-within) .navigation-path {
+      max-width: var(--navigation-path-width);
+      margin-left: 0;
+      visibility: visible;
+    }
+
     nav:hover {
       box-shadow: 0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
     }
@@ -251,7 +281,8 @@ const returnLink =
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    nav {
+    nav,
+    .navigation-path {
       transition: none;
     }
   }

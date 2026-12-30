@@ -154,7 +154,12 @@ The detail navbar displays the full in-memory navigation trail after ARCHIVE,
 with slash separators and every entry linked, including the current page.
 Overview entries appear as ARCHIVE, linking to the visited overview; direct
 detail visits use their category overview as the ARCHIVE destination.
-It grows and wraps with the text without truncation or a hover requirement.
+The trail is collapsed by default. On devices with hover and a fine pointer,
+hovering or focusing the navbar expands its black background to the right
+over 180ms with `ease`, matching the backend sidebar. It expands to the measured
+breadcrumb width rather than fading in the text. Long paths
+wrap within the available width. Reduced motion disables the transition.
+Touch devices keep the trail hidden.
 At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned OTHER DESERT RADIO.
 

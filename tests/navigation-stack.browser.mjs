@@ -26,6 +26,9 @@ const server = serve({
 try {
 	await browser("set", "viewport", "1440", "900");
 	await browser("open", new URL("tags/61/", server.url).href);
+	await browser("wait", "[data-site-header] nav");
+	assert.equal(await browser("eval", "getComputedStyle(document.querySelector('[data-navigation-path]')).visibility"), '"hidden"');
+	await browser("hover", "[data-site-header] nav");
 	await browser("wait", "[data-navigation-path] a[aria-current=page]");
 	assert.deepEqual(JSON.parse(await browser("eval", `(() => {
 		const link = document.querySelector('[data-navigation-path] a');
@@ -40,16 +43,22 @@ try {
 		link.click();
 	})()`);
 	await browser("wait", "--fn", "document.querySelectorAll('[data-navigation-path] a').length === 2");
+	await browser("hover", "[data-site-header] nav");
 	await browser("click", "[data-navigation-path] a:first-of-type");
 	await browser("wait", "--fn", "location.pathname === '/tags/61/' && document.querySelectorAll('[data-navigation-path] a').length === 1");
 	await browser("set", "viewport", "320", "900");
+	await browser("hover", "[data-site-header] nav");
 	assert.equal(await browser("eval", "document.documentElement.scrollWidth <= innerWidth"), "true");
 	await browser("eval", `(() => {
 		const link = document.querySelector('[data-navigation-path] a');
 		link.textContent = 'A very long navigation title '.repeat(12);
 	})()`);
 	assert.equal(await browser("eval", "document.documentElement.scrollWidth <= innerWidth"), "true");
-	assert.equal(await browser("eval", "document.querySelector('[data-navigation-path] a').getClientRects().length > 1"), "true");
+	assert.equal(await browser("eval", `(() => {
+		const range = document.createRange();
+		range.selectNodeContents(document.querySelector('[data-navigation-path] a'));
+		return range.getClientRects().length > 1;
+	})()`), "true");
 	console.log("Navigation path links, revisit trimming and narrow wrapping passed.");
 } finally {
 	await browser("close");
