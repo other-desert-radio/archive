@@ -150,6 +150,9 @@ Use neither fixed background attachment nor a negative-z-index pseudo-element.
 Detail navigation fits its contents, with equal `--space-md` top and side insets
 that respect safe areas. The bar uses zero vertical padding via `--nav-padding-block`, a density-scaled
 `--nav-height` minimum height, and `--space-md` horizontal padding and displays OTHER DESERT RADIO / ARCHIVE beside the return link. ARCHIVE links to Shows and underlines on hover.
+The detail navbar displays the full in-memory navigation trail after ARCHIVE,
+with slash separators and every entry linked, including the current page.
+It grows and wraps with the text without truncation or a hover requirement.
 At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned OTHER DESERT RADIO.
 

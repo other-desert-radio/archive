@@ -44,6 +44,7 @@ const returnLink =
             <span class="site-title">OTHER DESERT RADIO</span>
             <span class="separator" aria-hidden="true">/</span>
             <a class="archive-link" href={`${base}/`}><span class="archive-arrow" aria-hidden="true">↑</span> ARCHIVE</a>
+            <span class="navigation-path" data-navigation-path />
           </nav>
         </div>
       </div>
@@ -69,10 +70,38 @@ const returnLink =
       href: location.pathname + location.search,
     });
 
+    const path = header.querySelector("[data-navigation-path]");
+    if (path) {
+      path.replaceChildren();
+      for (const [index, entry] of navigationStack.stack.entries()) {
+        const separator = document.createElement("span");
+        separator.textContent = "/";
+        separator.setAttribute("aria-hidden", "true");
+        const link = document.createElement("a");
+        link.href = entry.href;
+        link.textContent = entry.pageTitle;
+        if (index === navigationStack.stack.length - 1) {
+          link.setAttribute("aria-current", "page");
+        }
+        path.append(separator, link);
+      }
+    }
   });
 </script>
 
 <style>
+  .navigation-path {
+    display: contents;
+  }
+
+  .navigation-path :global(a) {
+    min-width: 0;
+    max-width: 100%;
+    color: inherit;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
   header {
     position: relative;
     z-index: 100;
@@ -154,6 +183,11 @@ const returnLink =
       order: 2;
       margin-left: auto;
       text-align: right;
+    }
+
+    .navigation-path :global(a),
+    .navigation-path :global(span) {
+      order: 3;
     }
 
     .separator {
