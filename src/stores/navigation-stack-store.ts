@@ -10,12 +10,26 @@ export type NavigationPage = {
 
 export class NavigationStackStore {
 	private pages: NavigationPage[] = [];
+	private trails = new Map<number, NavigationPage[]>();
 
 	get stack(): readonly NavigationPage[] {
 		return this.pages;
 	}
 
-	public push(page: NavigationPage): void {
+	public push(page: NavigationPage, restoreTrail = true): void {
+		if (page.historyIndex !== undefined) {
+			const trail = this.trails.get(page.historyIndex);
+			if (restoreTrail && trail?.at(-1)?.href === page.href) {
+				this.pages = [...trail];
+				return;
+			}
+			// A fresh visit after Back replaces the forward history branch.
+			for (const index of this.trails.keys()) {
+				if (index >= page.historyIndex) {
+					this.trails.delete(index);
+				}
+			}
+		}
 		/**
 		 * reset the stack if you go back to root
 		 */
@@ -31,6 +45,9 @@ export class NavigationStackStore {
 		}
 
 		this.pages.push(page);
+		if (page.historyIndex !== undefined) {
+			this.trails.set(page.historyIndex, [...this.pages]);
+		}
 	}
 
 	public pop(): NavigationPage | undefined {

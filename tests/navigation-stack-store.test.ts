@@ -68,3 +68,88 @@ test("overview pages start a new trail regardless of their href", () => {
 		assert.deepEqual(store.stack, [overview]);
 	}
 });
+
+test("history traversal restores trails cleared by a later overview visit", () => {
+	const store = new NavigationStackStore();
+	const shows: NavigationPage = {
+		name: "shows",
+		pageTitle: "Shows",
+		href: "/",
+		historyIndex: 0,
+	};
+	const show: NavigationPage = {
+		name: "show_page",
+		pageTitle: "Show",
+		href: "/shows/1",
+		historyIndex: 1,
+	};
+	const archive: NavigationPage = { ...shows, historyIndex: 2 };
+	store.push(shows);
+	store.push(show);
+	store.push(archive);
+	assert.deepEqual(store.stack, [archive]);
+	store.push(show);
+	assert.deepEqual(store.stack, [shows, show]);
+	store.push(shows);
+	assert.deepEqual(store.stack, [shows]);
+	store.push(archive);
+	assert.deepEqual(store.stack, [archive]);
+});
+
+test("resolved and renamed titles survive history restoration", () => {
+	const store = new NavigationStackStore();
+	const playlist: NavigationPage = {
+		name: "playlist_page",
+		pageTitle: "Playlist",
+		href: "/playlists/?id=one",
+		historyIndex: 0,
+	};
+	store.push(playlist);
+	const current = store.peek();
+	assert.ok(current);
+	current.pageTitle = "Evening";
+	current.pageTitle = "Late Evening";
+	store.push({
+		name: "show_page",
+		pageTitle: "Show",
+		href: "/shows/1",
+		historyIndex: 1,
+	});
+	assert.equal(store.stack.at(-2)?.pageTitle, "Late Evening");
+	store.push({ ...playlist, pageTitle: "Playlist" });
+	assert.equal(store.peek()?.pageTitle, "Late Evening");
+});
+
+test("a fresh visit replaces a forward trail even at the same URL and index", () => {
+	const store = new NavigationStackStore();
+	const shows: NavigationPage = {
+		name: "shows",
+		pageTitle: "Shows",
+		href: "/",
+		historyIndex: 0,
+	};
+	const show: NavigationPage = {
+		name: "show_page",
+		pageTitle: "Show",
+		href: "/shows/1",
+		historyIndex: 1,
+	};
+	store.push(shows);
+	store.push(show);
+	store.push({
+		name: "dj_page",
+		pageTitle: "DJ",
+		href: "/djs/1",
+		historyIndex: 2,
+	});
+	store.push(shows);
+	store.push(show, false);
+	store.push(
+		{ name: "dj_page", pageTitle: "Other DJ", href: "/djs/2", historyIndex: 2 },
+		false,
+	);
+	assert.deepEqual(
+		store.stack.map((page) => page.href),
+		["/", "/shows/1", "/djs/2"],
+	);
+});

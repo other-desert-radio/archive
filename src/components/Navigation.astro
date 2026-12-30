@@ -70,21 +70,53 @@ const returnLink = returning_page && {
 
   const navigationStack = new NavigationStackStore();
   let pathResizeObserver: ResizeObserver | undefined;
+  let titleObserver: MutationObserver | undefined;
+  let restoreTrail = false;
+
+  document.addEventListener("astro:before-swap", (event) => {
+    titleObserver?.disconnect();
+    restoreTrail = event.navigationType === "traverse";
+  });
 
   document.addEventListener("astro:page-load", () => {
     pathResizeObserver?.disconnect();
+    titleObserver?.disconnect();
     const header = document.querySelector<HTMLElement>("[data-site-header]");
     if (!header) {
       return;
     }
     // Astro saves scroll and listing state per browser-history entry, not per URL.
     const historyIndex: unknown = history.state?.index;
-    navigationStack.push({
-      name: header.dataset["pageName"] as Page["name"],
-      pageTitle: header.dataset["pageTitle"] ?? document.title,
-      href: location.pathname + location.search,
-      ...(typeof historyIndex === "number" ? { historyIndex } : {}),
-    });
+    navigationStack.push(
+      {
+        name: header.dataset["pageName"] as Page["name"],
+        pageTitle: document.title.replace(/ \| Other Desert Radio$/, ""),
+        href: location.pathname + location.search,
+        ...(typeof historyIndex === "number" ? { historyIndex } : {}),
+      },
+      restoreTrail,
+    );
+
+    const updateTitle = () => {
+      const current = navigationStack.peek();
+      if (current) {
+        current.pageTitle = document.title.replace(
+          / \| Other Desert Radio$/,
+          "",
+        );
+      }
+      pathResizeObserver?.disconnect();
+      pathResizeObserver = renderBreadcrumbs(header, navigationStack);
+    };
+    const title = document.querySelector("title");
+    if (title) {
+      titleObserver = new MutationObserver(updateTitle);
+      titleObserver.observe(title, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    }
 
     header.addEventListener("click", (event) =>
       handleHistoryClick(event, navigationStack),

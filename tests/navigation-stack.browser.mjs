@@ -169,6 +169,34 @@ try {
 		return start.scrollWidth > start.clientWidth && getComputedStyle(start).textOverflow === 'ellipsis'
 			&& link.getBoundingClientRect().height <= parseFloat(getComputedStyle(link).lineHeight) + 1;
 	})()`), "true");
+	await browser("open", new URL("/", server.url).href);
+	const listingIndex = JSON.parse(await browser("eval", "history.state.index"));
+	for (const path of [`/shows/${show.id}/`, "/"]) {
+		await browser("eval", `(() => {
+			const link = document.createElement('a');
+			link.href = ${JSON.stringify(path)};
+			document.body.append(link);
+			link.click();
+		})()`);
+		await browser("wait", "--fn", `location.pathname === ${JSON.stringify(path)} && document.querySelector('[data-site-header]')?.dataset.pageName === ${JSON.stringify(path === "/" ? "shows" : "show_page")}`);
+	}
+	await browser("back");
+	await browser("wait", "--fn", `location.pathname === '/shows/${show.id}/' && document.querySelector('.leading-box')?.pathname === '/'`);
+	await browser("click", ".leading-box");
+	await browser("wait", "--fn", `location.pathname === '/' && history.state.index === ${listingIndex}`);
+	await browser("open", new URL("/playlists/?id=missing", server.url).href);
+	await browser("wait", "[data-site-header]");
+	for (const title of ["Evening", "Late Evening"]) {
+		await browser("eval", `document.title = ${JSON.stringify(`${title} | Other Desert Radio`)}`);
+		await browser("wait", "--fn", `document.querySelector('[data-navigation-path] a[aria-current=page]')?.textContent === ${JSON.stringify(title)}`);
+	}
+	await browser("eval", `(() => {
+		const link = document.createElement('a');
+		link.href = '/shows/${show.id}/';
+		document.body.append(link);
+		link.click();
+	})()`);
+	await browser("wait", "--fn", "document.querySelector('.back-label b')?.textContent === 'Late Evening'");
 	console.log("Navigation path links, scroll restoration and single-line middle truncation passed.");
 } finally {
 	await browser("close");
