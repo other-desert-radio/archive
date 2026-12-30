@@ -87,10 +87,10 @@ const returnLink =
       back.href = previous.href;
       back.title = `Return to ${previous.pageTitle}`;
       back.setAttribute("aria-label", back.title);
-      // limit the length of the back button text to 12 chars
+      // limit the length of the back button text to 20 chars
       backTitle.textContent =
-        characters.length > 12
-          ? `${characters.slice(0, 11).join("")}…`
+        characters.length > 20
+          ? `${characters.slice(0, 19).join("")}…`
           : previous.pageTitle;
     }
 
@@ -180,7 +180,6 @@ const returnLink =
   nav {
     position: relative;
     isolation: isolate;
-    cursor: pointer;
     pointer-events: auto;
     width: fit-content;
     max-width: 100%;

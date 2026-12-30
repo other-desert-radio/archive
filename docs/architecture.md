@@ -116,7 +116,7 @@ and derive their DJ row from those shows. Detail return links use the previous
 entry in the in-memory navigation trail. Direct visits and refreshes retain the
 static fallback: tag and special details return to Explore, shows to Shows,
 DJs to DJs, and playlists to Saved (`/saved`). Show and DJ links carry no
-return-context query parameters. The visible back title is limited to 12
+return-context query parameters. The visible back title is limited to 20
 characters including an ellipsis; its tooltip and accessible label retain the
 full title. Show titles retain their original casing in the navbar.
 

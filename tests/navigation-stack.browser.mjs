@@ -68,7 +68,7 @@ try {
 	assert.equal(await browser("eval", "document.querySelector('.leading-box').pathname"), '"/tags/61/"');
 	assert.equal(await browser("eval", "document.querySelector('.back-label b').textContent"), '"ambient"');
 	const { data: shows } = await file("public/resources/shows.json").json();
-	const show = shows.find(show => Array.from(show.title).length > 12 && show.title !== show.title.toUpperCase());
+	const show = shows.find(show => Array.from(show.title).length > 20 && show.title !== show.title.toUpperCase());
 	assert.ok(show, "fixture includes a long mixed-case show title");
 	let showTitle;
 	for (const [path, count] of [[`/shows/${show.id}/`, 3], ["/tags/30/", 4]]) {
@@ -88,7 +88,7 @@ try {
 		const show = document.querySelector('[data-navigation-path] a[data-page-name="show_page"]');
 		return {href: back.pathname, label: back.querySelector('b').textContent,
 			title: back.title, accessible: back.getAttribute('aria-label'), transform: getComputedStyle(show).textTransform};
-	})()`)), {href: `/shows/${show.id}/`, label: `${Array.from(showTitle).slice(0, 11).join("")}…`,
+	})()`)), {href: `/shows/${show.id}/`, label: `${Array.from(showTitle).slice(0, 19).join("")}…`,
 		title: `Return to ${showTitle}`, accessible: `Return to ${showTitle}`, transform: "none"});
 	await browser("click", ".leading-box");
 	await browser("wait", "--fn", `location.pathname === ${JSON.stringify(`/shows/${show.id}/`)} && document.querySelectorAll('[data-navigation-path] a').length === 3`);
