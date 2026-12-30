@@ -129,6 +129,11 @@ const returnLink =
     text-transform: uppercase;
   }
 
+  .navigation-path :global(a:not([aria-current="page"])),
+  .navigation-path :global(span) {
+    color: #aaa;
+  }
+
   header {
     position: relative;
     z-index: 100;
