@@ -56,10 +56,13 @@ test("detail pages render fixed category return links without context tracking",
 			assert.doesNotMatch(html, /data-playlist-nav/);
 			const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0];
 			assert.ok(navigation);
-			assert.match(
-				navigation,
-				/<span\b[^>]*>OTHER DESERT RADIO \/ ARCHIVE<\/span>/,
-			);
+			assert.match(navigation, /<span\b[^>]*>OTHER DESERT RADIO<\/span>/);
+			const archiveLink = navigation.match(
+				/<a\b[^>]*class="archive-link"[^>]*>[\s\S]*?<\/a>/,
+			)?.[0];
+			assert.ok(archiveLink, `${page}: missing archive link`);
+			assert.match(archiveLink, /href="\/"/);
+			assert.match(archiveLink, /ARCHIVE/);
 			assert.ok(link.includes(`href="${href}"`), `${page}: wrong destination`);
 			assert.equal(
 				link.match(/<b\b[^>]*>([^<]*)<\/b>/)?.[1],
