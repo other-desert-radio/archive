@@ -69,6 +69,7 @@
 
 .widget-slot {
 	flex: 0 1 30rem;
+	max-width: 30rem;
 	margin-inline-start: auto;
 	min-width: 0;
 }
@@ -178,7 +179,7 @@
 
 	.widget-slot {
 		flex: 1 1 100%;
-		max-width: none;
+		margin-inline: auto;
 	}
 }
 

@@ -43,7 +43,8 @@ decorative divider and the linked show title follow a minimal playlist button,
 then the widget and fullscreen button. The borderless playlist button shows only
 the bookmark icon when unsaved and includes playlist names when saved. Each DJ has its own link; shows without
 DJs omit the divider. Metadata uses a single line with ellipsis; the iframe has
-a maximum width of 40rem.
+a compact maximum width of 30rem (480px at the default font size) to avoid
+Mixcloud’s wider control layout. At phone widths, the capped widget is centered.
 
 The compact controls stay on one row at every width. From above 750px through
 1023px, DJ names and the divider are hidden; the show title keeps its single-line
