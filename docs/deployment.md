@@ -5,6 +5,13 @@ The site is static Astro hosted on GitHub Pages. `astro.config.mjs` owns
 internal and asset URLs; do not introduce a server runtime without a concrete
 requirement.
 
+`BaseLayout.astro` registers `public/background-cache.js` in production. The
+service worker caches successful same-origin GET requests under `/backgrounds/`
+(relative to the site base) by URL, leaving other requests alone. Change the
+filename and its CSS reference when replacing a background: cached URLs are
+reused without revalidation. Browser storage eviction can require a fresh
+download. Development does not register the worker.
+
 `.github/workflows/deploy-pages.yml` is authoritative for deployment: pushes
 to `main` and manual dispatch install with Bun's frozen lockfile, build, validate
 `dist/resources/`, upload `dist/`, then deploy the Pages artifact. Runtime/dependency versions belong in
