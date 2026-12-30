@@ -98,7 +98,17 @@ try {
 			title: back.title, accessible: back.getAttribute('aria-label'), transform: getComputedStyle(show).textTransform};
 	})()`)), {href: `/shows/${show.id}/`, label: `${Array.from(showTitle).slice(0, 19).join("")}…`,
 		title: `Return to ${showTitle}`, accessible: `Return to ${showTitle}`, transform: "none"});
-	assert.equal(await browser("eval", "getComputedStyle(document.querySelector('[data-navigation-path] a[aria-current=page]')).flexShrink"), '"0"', "the current breadcrumb is preserved while intermediate entries shrink");
+	await browser("set", "viewport", "1000", "900");
+	await browser("wait", "--fn", "document.querySelector('[data-navigation-path] a[hidden]') !== null");
+	assert.equal(await browser("eval", `(() => {
+		const content = document.querySelector('.navigation-path-content');
+		const current = content.querySelector('[aria-current=page]');
+		return !content.firstElementChild.hidden && content.firstElementChild.textContent === '/ …'
+			&& !current.hidden && current.getBoundingClientRect().right <= innerWidth;
+	})()`), "true", "older visits collapse before the current page shrinks");
+	await browser("set", "viewport", "8000", "900");
+	await browser("wait", "--fn", "document.querySelector('[data-navigation-path] a[hidden]') === null");
+	assert.equal(await browser("eval", "document.querySelector('.navigation-path-content').firstElementChild.hidden"), "true", "wide layouts restore the full trail");
 	await browser("click", ".leading-box");
 	await browser("wait", "--fn", `location.pathname === ${JSON.stringify(`/shows/${show.id}/`)} && document.querySelectorAll('[data-navigation-path] a').length === 3`);
 	await browser("wait", "--fn", `history.state.index === ${showVisit.index} && Math.abs(scrollY - ${showVisit.y}) < 2`);
@@ -128,13 +138,13 @@ try {
 	await browser("set", "viewport", "750", "900");
 	await browser("hover", "[data-site-header] nav");
 	await browser("eval", `(() => {
-		const link = document.querySelector('[data-navigation-path] a');
+		const link = document.querySelector('[data-navigation-path] a[aria-current=page]');
 		link.querySelector('.navigation-title-start').textContent = 'A very long navigation title '.repeat(6);
 		link.querySelector('.navigation-title-end > span').textContent = 'Ending of the navigation title '.repeat(6);
 	})()`);
 	assert.equal(await browser("eval", "document.documentElement.scrollWidth <= innerWidth"), "true");
 	assert.equal(await browser("eval", `(() => {
-		const link = document.querySelector('[data-navigation-path] a');
+		const link = document.querySelector('[data-navigation-path] a[aria-current=page]');
 		const start = link.querySelector('.navigation-title-start');
 		return start.scrollWidth > start.clientWidth && getComputedStyle(start).textOverflow === 'ellipsis'
 			&& link.getBoundingClientRect().height <= parseFloat(getComputedStyle(link).lineHeight) + 1;

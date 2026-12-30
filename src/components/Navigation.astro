@@ -155,6 +155,12 @@ const returnLink =
       const content = document.createElement("span");
       content.className = "navigation-path-content";
       path.replaceChildren(content);
+      const collapsed = document.createElement("span");
+      collapsed.textContent = "/ …";
+      collapsed.setAttribute("aria-hidden", "true");
+      collapsed.hidden = true;
+      content.append(collapsed);
+      const breadcrumbs: { separator: HTMLElement; link: HTMLAnchorElement }[] = [];
       for (const [index, entry] of navigationStack.stack.entries()) {
         /**
          * the root 4 pages will show up as "ARCHIVE" every time
@@ -196,20 +202,44 @@ const returnLink =
           link.setAttribute("aria-current", "page");
         }
         content.append(separator, link);
+        breadcrumbs.push({ separator, link });
       }
       if (path instanceof HTMLElement) {
+        const strip = header.querySelector<HTMLElement>(".navigation-strip");
+        const nav = path.parentElement;
         const measurePath = () => {
-          // Remeasure without the previous width so resizing can reveal more text.
+          if (!strip || !nav) {
+            return;
+          }
           path.style.removeProperty("--navigation-path-width");
-          path.style.maxWidth = "none";
+          collapsed.hidden = true;
+          for (const { separator, link } of breadcrumbs) {
+            separator.hidden = false;
+            link.hidden = false;
+          }
+          const stripStyle = getComputedStyle(strip);
+          const navStyle = getComputedStyle(nav);
+          const siblings = Array.from(nav.children).filter((child) => child !== path);
+          const available = Math.max(0, strip.clientWidth
+            - parseFloat(stripStyle.paddingLeft) - parseFloat(stripStyle.paddingRight)
+            - parseFloat(navStyle.paddingLeft) - parseFloat(navStyle.paddingRight)
+            - siblings.reduce((width, child) => width + child.getBoundingClientRect().width, 0)
+            - parseFloat(navStyle.columnGap) * siblings.length);
+          // Drop oldest visits before shortening the current page title.
+          for (const { separator, link } of breadcrumbs.slice(0, -1)) {
+            if (content.getBoundingClientRect().width <= available) {
+              break;
+            }
+            collapsed.hidden = false;
+            separator.hidden = true;
+            link.hidden = true;
+          }
           path.style.setProperty(
             "--navigation-path-width",
-            `${path.getBoundingClientRect().width}px`,
+            `${Math.min(content.getBoundingClientRect().width, available)}px`,
           );
-          path.style.removeProperty("max-width");
         };
         measurePath();
-        const strip = header.querySelector(".navigation-strip");
         if (strip) {
           pathResizeObserver = new ResizeObserver(measurePath);
           pathResizeObserver.observe(strip);
@@ -221,6 +251,10 @@ const returnLink =
 
 <style>
   .navigation-path {
+    display: none;
+  }
+
+  .navigation-path :global([hidden]) {
     display: none;
   }
 
@@ -250,7 +284,6 @@ const returnLink =
 
   .navigation-path :global(.navigation-title-end > span),
   .navigation-path :global(.navigation-path-content > span),
-  .navigation-path :global(a[aria-current="page"]),
   .site-title,
   .archive-link,
   .separator {
