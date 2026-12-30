@@ -119,6 +119,11 @@
 }
 
 @media (max-width: 1023px) {
+	.title {
+		gap: var(--space-xs);
+		padding-inline: var(--space-xs);
+	}
+
 	.dj-name,
 	.divider {
 		display: none;

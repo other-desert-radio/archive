@@ -47,7 +47,8 @@ a maximum width of 40rem.
 
 The compact controls stay on one row at every width. From above 750px through
 1023px, DJ names and the divider are hidden; the show title keeps its single-line
-ellipsis. From above 600px through 750px, the show title is hidden too, leaving
+ellipsis. At 1023px and below, compact metadata uses smaller horizontal padding
+and gaps to leave more room for the title. From above 600px through 750px, the show title is hidden too, leaving
 the playlist button, widget and fullscreen button in one row.
 
 At 600px and below, metadata and desktop actions are hidden. A borderless,
