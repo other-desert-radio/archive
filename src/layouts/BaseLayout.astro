@@ -130,6 +130,12 @@ const isExplorePage =
   import { setupScrollRevealBehavior } from "../components/scroll-reveal";
   import { updateStatusBar } from "../utils/status-bar";
 
+  if (import.meta.env.PROD && "serviceWorker" in navigator) {
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}background-cache.js`)
+      .catch((error) => console.warn("Background cache registration failed", error));
+  }
+
   setupScrollRevealBehavior();
   updateStatusBar();
   document.addEventListener("astro:page-load", updateStatusBar);
