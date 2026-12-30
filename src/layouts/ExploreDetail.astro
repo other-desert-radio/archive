@@ -1,5 +1,6 @@
 ---
 import { pathToFileURL } from "node:url";
+import DetailStripHeader from "../components/DetailStripHeader.astro";
 import BaseLayout from "./BaseLayout.astro";
 import LargeExploreHeader from "../components/explore/LargeExploreHeader.astro";
 import HorizontalScroll from "../components/HorizontalScroll.astro";
@@ -26,11 +27,19 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
   returning_page="explore"
   title={`${item.title} | Other Desert Radio`}
 >
-  <div data-explore-header data-scroll-reveal data-scroll-reveal-mask>
-    <div data-scroll-reveal-strip>
-      <LargeExploreHeader {...entry} />
+  {entry.kind === "tag" ? (
+    <DetailStripHeader title={item.title} backgroundColor={entry.item.color} textColor="white">
+      <div data-explore-header>
+        <LargeExploreHeader {...entry} />
+      </div>
+    </DetailStripHeader>
+  ) : (
+    <div data-explore-header data-scroll-reveal data-scroll-reveal-mask>
+      <div data-scroll-reveal-strip>
+        <LargeExploreHeader {...entry} />
+      </div>
     </div>
-  </div>
+  )}
 
   {
     djs.length > 0 && (
@@ -72,6 +81,7 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 </BaseLayout>
 
 <style>
+  [data-explore-header]:not([data-scroll-reveal]),
   [data-explore-header] > [data-scroll-reveal-strip] {
     padding-block: var(--space-md);
   }
@@ -134,7 +144,8 @@ const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 
   @media (max-width: 600px) {
     @supports (-webkit-touch-callout: none) {
-      [data-explore-header] > [data-scroll-reveal-strip] {
+      [data-explore-header]:not([data-scroll-reveal]),
+  [data-explore-header] > [data-scroll-reveal-strip] {
         padding-top: 0;
       }
     }

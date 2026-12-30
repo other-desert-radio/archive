@@ -108,7 +108,15 @@ export function setupScrollRevealBehavior(): void {
 				? [{ header, strip, floating: false, height: strip.offsetHeight }]
 				: [];
 		});
-		if (!entries.length) {
+		const detailHeaders = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-detail-strip-header]"),
+		).flatMap((header) => {
+			const compact = header.querySelector<HTMLElement>(
+				"[data-detail-strip-compact]",
+			);
+			return compact ? [{ header, compact }] : [];
+		});
+		if (!entries.length && !detailHeaders.length) {
 			return;
 		}
 		const followers = Array.from(
@@ -174,7 +182,7 @@ export function setupScrollRevealBehavior(): void {
 					entry.anchor.getBoundingClientRect().top + window.scrollY - topOffset,
 				height: entry.element.offsetHeight,
 			}));
-			const { revealedHeight, floating, docking } = updateHeaders(
+			let { revealedHeight, floating, docking } = updateHeaders(
 				layout,
 				y,
 				revealed,
@@ -182,6 +190,20 @@ export function setupScrollRevealBehavior(): void {
 			);
 			if (!floating) {
 				revealed = false;
+			}
+			for (const { header, compact } of detailHeaders) {
+				// Measure the in-flow header so compact height cannot move its threshold.
+				const bottom =
+					header.getBoundingClientRect().bottom + window.scrollY - topOffset;
+				const collapsed = y >= bottom;
+				header.toggleAttribute("data-collapsed", collapsed);
+				compact.style.setProperty(
+					"--detail-strip-offset",
+					`${revealedHeight}px`,
+				);
+				if (collapsed) {
+					revealedHeight += compact.offsetHeight;
+				}
 			}
 			const followerHeight = updateFollowers(
 				followerLayout,
@@ -232,6 +254,10 @@ export function setupScrollRevealBehavior(): void {
 		for (const { header, strip } of entries) {
 			observer.observe(header);
 			observer.observe(strip);
+		}
+		for (const { header, compact } of detailHeaders) {
+			observer.observe(header);
+			observer.observe(compact);
 		}
 		for (const { element } of followers) {
 			observer.observe(element);
@@ -302,6 +328,10 @@ export function setupScrollRevealBehavior(): void {
 					element.removeAttribute(name);
 				}
 				element.style.removeProperty("--reveal-follow-offset");
+			}
+			for (const { header, compact } of detailHeaders) {
+				header.removeAttribute("data-collapsed");
+				compact.style.removeProperty("--detail-strip-offset");
 			}
 			root.style.removeProperty("--scroll-reveal-height");
 			root.style.removeProperty("--scroll-reveal-follow-height");

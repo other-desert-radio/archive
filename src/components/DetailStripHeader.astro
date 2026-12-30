@@ -8,16 +8,42 @@ type Props = {
 const { title, backgroundColor, textColor } = Astro.props;
 ---
 
-<div data-detail-strip-header data-scroll-reveal data-scroll-reveal-mask>
+<div data-detail-strip-header>
   <div data-scroll-reveal-strip>
     <slot />
   </div>
   <div
     data-detail-strip-compact
     aria-hidden="true"
-    hidden
     style={{ backgroundColor, color: textColor }}
   >
     <div class="page-inset">{title}</div>
   </div>
 </div>
+
+<style>
+  [data-detail-strip-compact] {
+    position: fixed;
+    inset: var(--safari-content-offset, 0px) 0 auto;
+    z-index: 59;
+    visibility: hidden;
+    pointer-events: none;
+    padding-block: var(--space-sm);
+    font-size: var(--font-small-title);
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    transform: translateY(var(--detail-strip-offset, 0px));
+  }
+
+  [data-collapsed] > [data-detail-strip-compact] {
+    visibility: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-collapsed] > [data-detail-strip-compact] {
+      transition: transform var(--scroll-reveal-duration, 240ms)
+        cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+</style>

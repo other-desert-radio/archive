@@ -197,5 +197,24 @@ try {
   assert.equal((await geometry()).firstTop, 8, "revealed navigation stays below tint");
   assert.equal((await geometry()).followerTop, (await geometry()).secondBottom, "sticky follower stays aligned with offset navigation");
  }
+ await browser("open", String(server.url));
+ await evaluate(`(() => {
+  const header = document.querySelector('#second');
+  header.removeAttribute('data-scroll-reveal');
+  header.setAttribute('data-detail-strip-header', '');
+  header.insertAdjacentHTML('beforeend', '<div data-detail-strip-compact style="position:fixed;height:40px">Tag title</div>');
+  document.dispatchEvent(new Event('astro:page-load'));
+  return true;
+ })()`);
+ await scroll(600);
+ assert.equal(await evaluate("document.querySelector('#second').hasAttribute('data-collapsed')"), true);
+ assert.equal((await geometry()).total, 40, "compact height is published while navigation is hidden");
+ await scroll(580);
+ await settled();
+ assert.equal((await geometry()).total, 104, "navigation and compact heights are counted once");
+ await scroll(100);
+ assert.equal(await evaluate("document.querySelector('#second').hasAttribute('data-collapsed')"), false, "expanded title returns as its in-flow bounds enter view");
+ await evaluate("document.dispatchEvent(new Event('astro:before-swap')); true");
+ assert.equal(await evaluate("document.querySelector('#second').hasAttribute('data-collapsed')"), false);
  console.log("Reusable strips stack, preserve flow height, follow focus/resize, dock, opt out of masking and clean up across navigation.");
 } finally { await browser("close"); server.stop(true); }
