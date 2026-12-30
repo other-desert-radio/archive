@@ -5,11 +5,11 @@ import type { Page } from "../types/page";
 
 type Props = {
   page: Page;
-  title: string;
+  navigationTitle?: string | undefined;
   returning_page?: RootPage | undefined;
 };
 
-const { returning_page, page, title } = Astro.props;
+const { returning_page, page, navigationTitle } = Astro.props;
 const base = getBasePath();
 
 const returnLink = returning_page && {
@@ -21,7 +21,7 @@ const returnLink = returning_page && {
 <header
   data-site-header
   data-page-name={page.name}
-  data-page-title={title.replace(/ \| Other Desert Radio$/, "")}
+  data-page-title={navigationTitle}
 >
   {
     returnLink && (
@@ -92,10 +92,11 @@ const returnLink = returning_page && {
     }
     // Astro saves scroll and listing state per browser-history entry, not per URL.
     const historyIndex: unknown = history.state?.index;
+    const navigationTitle = header.dataset["pageTitle"];
     navigationStack.push(
       {
         name: header.dataset["pageName"] as Page["name"],
-        pageTitle: document.title.replace(/ \| Other Desert Radio$/, ""),
+        pageTitle: navigationTitle ?? document.title.replace(/ \| Other Desert Radio$/, ""),
         href: location.pathname + location.search,
         ...(typeof historyIndex === "number" ? { historyIndex } : {}),
       },
@@ -112,7 +113,7 @@ const returnLink = returning_page && {
       }
     };
     const title = document.querySelector("title");
-    if (title) {
+    if (title && navigationTitle === undefined) {
       titleObserver = new MutationObserver(updateTitle);
       titleObserver.observe(title, {
         childList: true,
@@ -273,7 +274,13 @@ const returnLink = returning_page && {
   }
 
   .root-navigation::before {
-    background: white;
+    background: transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .root-navigation:hover::before {
+      background: white;
+    }
   }
 
   .root-navigation a {

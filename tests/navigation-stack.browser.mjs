@@ -55,10 +55,12 @@ try {
 	const before = JSON.parse(await browser("eval", appearance));
 	assert.equal(before.height, before.leadingHeight);
 	assert.equal(before.font, before.leadingFont);
-	assert.equal(before.background, "rgb(255, 255, 255)");
+	assert.equal(before.background, "rgba(0, 0, 0, 0)");
 	assert.equal(before.color, "rgb(0, 0, 0)");
 	await browser("hover", ".root-navigation");
-	assert.deepEqual(JSON.parse(await browser("eval", appearance)), before, "hover leaves the view unchanged");
+	assert.deepEqual(JSON.parse(await browser("eval", appearance)), {
+		...before, background: "rgb(255, 255, 255)",
+	}, "hover changes only the background");
 	for (const [path, root] of [["/", "shows"], ["/djs", "djs"], ["/explore", "explore"], ["/saved", "saved"]]) {
 		await browser("open", new URL(path, server.url).href);
 		await navigate("/tags/61/");

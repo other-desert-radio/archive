@@ -150,10 +150,11 @@ Use neither fixed background attachment nor a negative-z-index pseudo-element.
 Detail navigation fits its contents, with equal `--space-md` top and side insets
 that respect safe areas. The bar uses zero vertical padding via `--nav-padding-block`, a density-scaled
 `--nav-height` minimum height, and `--space-md` horizontal padding and displays Other Desert Radio / ARCHIVE beside the return link. ARCHIVE links to the originating overview, falling back to the detail's category.
-A separate white navigation view at the trailing edge lists EXPLORE, SHOWS, DJs
+A separate navigation view at the trailing edge lists EXPLORE, SHOWS, DJs
 and SAVED in black, with the same height and font size as the black navbar.
 The navigation stack's root is bold; direct detail visits use the return-link
-category fallback. Neither bar changes on hover. No breadcrumb path is rendered.
+category fallback. The trailing view has a transparent background that turns white
+on hover with a fine pointer; the black bar stays unchanged. No breadcrumb path is rendered.
 The trailing navigation is hidden at 600px and below.
 At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned Other Desert Radio.
