@@ -157,7 +157,9 @@ detail visits use their category overview as the ARCHIVE destination.
 The trail is collapsed by default. On devices with hover and a fine pointer,
 hovering or focusing the navbar expands its black background to the right
 over 180ms with `ease`, matching the backend sidebar. It expands to the measured
-breadcrumb width rather than fading in the text. Long paths
+breadcrumb width, then fades in the text over 90ms. On collapse the text fades
+out before the width shrinks. The background also grows 10% above and below,
+keeping the text centered and stationary. The box uses a pointer cursor. Long paths
 wrap within the available width. Reduced motion disables the transition.
 Touch devices keep the trail hidden.
 At 600px and below, the bar spans the viewport with no outer insets;

@@ -28,7 +28,27 @@ try {
 	await browser("open", new URL("tags/61/", server.url).href);
 	await browser("wait", "[data-site-header] nav");
 	assert.equal(await browser("eval", "getComputedStyle(document.querySelector('[data-navigation-path]')).visibility"), '"hidden"');
+	await browser("eval", `(() => {
+		const nav = document.querySelector('[data-site-header] nav');
+		const path = document.querySelector('[data-navigation-path]');
+		window.navigationFrames = [];
+		nav.addEventListener('pointerenter', () => {
+			const start = performance.now();
+			function sample() {
+				const elapsed = performance.now() - start;
+				window.navigationFrames.push({elapsed, width: nav.getBoundingClientRect().width,
+					opacity: Number(getComputedStyle(path).opacity)});
+				if (elapsed < 320) requestAnimationFrame(sample);
+			}
+			requestAnimationFrame(sample);
+		}, {once: true});
+	})()`);
 	await browser("hover", "[data-site-header] nav");
+	await browser("wait", "--fn", "window.navigationFrames.at(-1)?.elapsed >= 320");
+	const frames = JSON.parse(await browser("eval", "window.navigationFrames"));
+	assert.ok(frames.some(frame => frame.width > frames[0].width + 1 && frame.width < frames.at(-1).width - 1), `background width animates through intermediate sizes: ${JSON.stringify(frames)}`);
+	assert.ok(frames.filter(frame => frame.elapsed < 175).every(frame => frame.opacity === 0), "text remains hidden while the background expands");
+	assert.equal(frames.at(-1).opacity, 1, "text fades in after expansion");
 	await browser("wait", "[data-navigation-path] a[aria-current=page]");
 	assert.deepEqual(JSON.parse(await browser("eval", `(() => {
 		const link = document.querySelector('[data-navigation-path] a');

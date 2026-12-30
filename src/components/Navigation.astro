@@ -83,7 +83,9 @@ const returnLink =
 
     const path = header.querySelector("[data-navigation-path]");
     if (path) {
-      path.replaceChildren();
+      const content = document.createElement("span");
+      content.className = "navigation-path-content";
+      path.replaceChildren(content);
       for (const [index, entry] of navigationStack.stack.entries()) {
         /**
          * the root 4 pages will show up as "ARCHIVE" every time
@@ -110,7 +112,7 @@ const returnLink =
         if (index === navigationStack.stack.length - 1) {
           link.setAttribute("aria-current", "page");
         }
-        path.append(separator, link);
+        content.append(separator, link);
       }
       if (path instanceof HTMLElement) {
         path.style.maxWidth = "none";
@@ -138,7 +140,7 @@ const returnLink =
   }
 
   .navigation-path :global(a:not([aria-current="page"])),
-  .navigation-path :global(span) {
+  .navigation-path :global(.navigation-path-content > span) {
     color: #aaa;
   }
 
@@ -157,6 +159,9 @@ const returnLink =
   }
 
   nav {
+    position: relative;
+    isolation: isolate;
+    cursor: pointer;
     pointer-events: auto;
     width: fit-content;
     max-width: 100%;
@@ -170,9 +175,17 @@ const returnLink =
 
     font-size: var(--font-small);
 
-    background: black;
     color: white;
     transition: box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  nav::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: black;
+    transition: inset 180ms ease 90ms;
   }
 
   .archive-link,
@@ -186,7 +199,7 @@ const returnLink =
     display: none;
   }
 
-  nav > span {
+  nav > span:not(.navigation-path) {
     min-width: 0;
     max-width: 100%;
   }
@@ -245,24 +258,40 @@ const returnLink =
   @media (hover: hover) and (pointer: fine) {
     .navigation-path {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-xs) var(--space-sm);
       width: max-content;
       max-width: 0;
       overflow: hidden;
       visibility: hidden;
+      opacity: 0;
       margin-left: calc(-1 * var(--space-sm));
       transition:
-        max-width 180ms ease,
-        margin-left 180ms ease,
-        visibility 180ms;
+        max-width 180ms ease 90ms,
+        margin-left 180ms ease 90ms,
+        opacity 90ms ease,
+        visibility 0s linear 270ms;
+    }
+
+    .navigation-path :global(.navigation-path-content) {
+      display: flex;
+      flex: 0 0 auto;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-sm);
+      width: var(--navigation-path-width, max-content);
     }
 
     nav:is(:hover, :focus-within) .navigation-path {
       max-width: var(--navigation-path-width);
       margin-left: 0;
       visibility: visible;
+      opacity: 1;
+      transition-delay: 0s, 0s, 180ms, 0s;
+    }
+
+    nav:is(:hover, :focus-within)::before {
+      inset-block: -10%;
+      transition-delay: 0s;
     }
 
     nav:hover {
@@ -282,6 +311,7 @@ const returnLink =
   }
   @media (prefers-reduced-motion: reduce) {
     nav,
+    nav::before,
     .navigation-path {
       transition: none;
     }
