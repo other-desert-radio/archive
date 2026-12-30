@@ -1,8 +1,7 @@
-import { isMatching, type P } from "ts-pattern";
+import { isMatching } from "ts-pattern";
 import type { Database } from "../../database/types";
-import { VersionsPattern } from "../../utils/patterns";
+import { type DataVersions, VersionsPattern } from "../../patterns";
 
-type DataVersions = P.infer<typeof VersionsPattern>;
 export type DatasetName = keyof DataVersions;
 
 /** Shares published revisions and locally committed revisions without advancing the local cache. */
@@ -46,7 +45,6 @@ export class VersionsStore {
 		}
 		await this.refreshCached();
 		this.published = data;
-		console.log("[VersionsStore] published revisions loaded", data);
 	}
 
 	getPublished(name: DatasetName): number | undefined {
@@ -59,12 +57,7 @@ export class VersionsStore {
 
 	/** Reload after a dataset and its revision commit together; never persist the remote manifest here. */
 	async refreshCached(): Promise<void> {
-		console.log("[VersionsStore] reading committed revisions from IndexedDB");
 		const records = await this.metadata.getAll();
 		this.cached = new Map(records.map(({ key, revision }) => [key, revision]));
-		console.log(
-			"[VersionsStore] cached revisions loaded",
-			Object.fromEntries(this.cached),
-		);
 	}
 }

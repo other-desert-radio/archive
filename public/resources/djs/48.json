@@ -1,22 +1,48 @@
 {
-	"version": 10,
-	"updatedAt": "2026-11-17T02:27:15.575Z",
-	"data": {
-		"id": 48,
-		"title": "Galecstasy",
-		"bio": null,
-		"shows": [
-			{
-				"id": 297,
-				"title": "Live from Yucca Valley Material Lab",
-				"date": "2021-11-21T00:00:00.000Z",
-				"duration": 2368,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
-				"tagIds": [33, 61, 364, 365],
-				"url": "https://www.mixcloud.com/otherdesertradio/galecstasy-live-from-yucca-valley-material-lab-november-21-2021/"
-			}
-		],
-		"tagIds": [33, 61, 364, 365]
-	}
+  "version": 21,
+  "updatedAt": "2026-12-28T20:16:50.163Z",
+  "data": {
+    "id": 48,
+    "title": "Galecstasy",
+    "image_small": "assets/djs/48_small.webp",
+    "image_large": "assets/djs/48_large.webp",
+    "bio": null,
+    "shows": [
+      {
+        "id": 382,
+        "title": "Leafblower Lounge, Episode 1",
+        "date": "2024-05-27T00:00:00.000Z",
+        "duration": 5363,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/f/0/b/e/3e24-9b5b-4b58-afab-3b09536c0fac",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/f/0/b/e/3e24-9b5b-4b58-afab-3b09536c0fac",
+        "tagIds": [
+          33,
+          64
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/leafblower-lounge-episode-1-may-27-2024/"
+      },
+      {
+        "id": 297,
+        "title": "Live from Yucca Valley Material Lab",
+        "date": "2021-11-21T00:00:00.000Z",
+        "duration": 2368,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "tagIds": [
+          33,
+          61,
+          364,
+          365
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/galecstasy-live-from-yucca-valley-material-lab-november-21-2021/"
+      }
+    ],
+    "tagIds": [
+      33,
+      61,
+      64,
+      364,
+      365
+    ]
+  }
 }

@@ -1,15 +1,3 @@
-@property --tabs-scroll-progress {
-	syntax: "<number>";
-	inherits: false;
-	initial-value: 0;
-}
-
-@property --tabs-progress {
-	syntax: "<number>";
-	inherits: true;
-	initial-value: 0;
-}
-
 /* One rem at full density; 80% on phones and laptops. */
 :root {
 	--density-unit: 0.8rem;
@@ -28,17 +16,16 @@
 	--font-small: calc(var(--density-unit) * 0.875);
 	--font-title: calc(var(--density-unit) * 2.5);
 	--font-small-title: calc(var(--density-unit) * 1.75);
-	--tabs-font-size: var(--space-lg);
-	/* Shared by native scroll animations and the JavaScript fallback. */
-	--tabs-compression-scroll-px: 40;
-	--tabs-ease-out-power: 3;
+	--tabs-font-size: calc(var(--density-unit) * 2.5);
+	--tabs-font-size-small: calc(var(--tabs-font-size) * 0.75);
 	--tag-font-size: calc(var(--density-unit) * 0.85);
 	--tag-large-font-size: calc(var(--density-unit) * 1.2);
 	--border-secondary: calc(var(--density-unit) * 0.125);
 	--border-primary: calc(var(--density-unit) * 0.1875);
 	--border-heavy: calc(var(--density-unit) * 0.375);
 	--miniplayer-background: #121212;
-	--nav-height: calc(var(--density-unit) * 4.4375);
+	--nav-height: calc(var(--density-unit) * 2.34375);
+	--nav-padding-block: 0;
 	--container-grid-padding-bottom: calc(var(--density-unit) * 7.5);
 	--dj-artwork-size: calc(var(--density-unit) * 12.5);
 	--show-artwork-min: calc(var(--density-unit) * 12);
@@ -123,6 +110,34 @@ textarea {
 .page-inset {
 	max-width: var(--page-max-width);
 	margin-inline: auto;
+}
+
+body:has([data-category-tabs], [data-playlist-header]) main {
+	--content-inline-inset: var(--space-xs);
+}
+
+@media (min-width: 1023px) {
+	body:has([data-category-tabs], [data-playlist-header]) main {
+		--content-inline-inset: var(--space-sm);
+	}
+}
+
+body:has([data-category-tabs], [data-playlist-header]) main .page-inset {
+	padding-left: calc(var(--page-inset-left) + var(--content-inline-inset));
+	padding-right: calc(var(--page-inset-right) + var(--content-inline-inset));
+}
+
+body:has([data-category-tabs], [data-playlist-header]) main .gutter-scroll {
+	padding-left: calc(
+		max(0px, (100% - var(--page-max-width)) / 2) +
+		var(--page-inset-left) +
+		var(--content-inline-inset)
+	);
+	padding-right: calc(
+		max(0px, (100% - var(--page-max-width)) / 2) +
+		var(--page-inset-right) +
+		var(--content-inline-inset)
+	);
 }
 
 .tag {

@@ -141,38 +141,30 @@ test("Horizontal scrolling eases, reverses, pauses for interaction and cleans up
 	assert.equal(cancelled, true);
 });
 
-test("sticky rows follow header height, switch background at the anchor and clean up", () => {
+test("sticky rows follow the revealed stack height, switch background at the anchor and clean up", () => {
 	let intersect: (entries: { boundingClientRect: { top: number } }[]) => void =
 		() => {};
-	let resize: () => void = () => {};
 	let height = 80;
 	let offset = "";
 	let stuck = false;
 	let disconnected = 0;
 	const anchor = {};
+	const documentEvents = new EventTarget();
 	const source = readFileSync("src/components/horizontal-scroll.ts", "utf8");
 	const setup = runInNewContext(
 		`${transpileModule(source.replaceAll("export function", "function"), { compilerOptions: {} }).outputText}\nsetupStickyRow`,
 		{
-			document: {
-				querySelector: () => ({ getBoundingClientRect: () => ({ height }) }),
-			},
-			ResizeObserver: class {
-				constructor(callback: () => void) {
-					resize = callback;
-				}
-				observe() {}
-				disconnect() {
-					disconnected++;
-				}
-			},
+			document: Object.assign(documentEvents, {
+				documentElement: { style: { getPropertyValue: () => `${height}px` } },
+			}),
+			getComputedStyle: () => ({ paddingTop: "8px" }),
 			IntersectionObserver: class {
 				constructor(
 					callback: typeof intersect,
 					options: { rootMargin: string },
 				) {
 					intersect = callback;
-					assert.equal(options.rootMargin, `-${height}px 0px 0px 0px`);
+					assert.equal(options.rootMargin, `-${height + 8}px 0px 0px 0px`);
 				}
 				observe(target: unknown) {
 					assert.equal(target, anchor);
@@ -196,14 +188,17 @@ test("sticky rows follow header height, switch background at the anchor and clea
 			},
 		},
 	});
-	assert.equal(offset, "80px");
+	assert.equal(offset, "88px", "sticky row includes the tint offset");
 	intersect([{ boundingClientRect: { top: 79 } }]);
 	assert.equal(stuck, true);
 	intersect([{ boundingClientRect: { top: 100 } }]);
 	assert.equal(stuck, false);
 	height = 120;
-	resize();
-	assert.equal(offset, "120px");
+	documentEvents.dispatchEvent(new Event("scroll-reveal:change"));
+	assert.equal(offset, "128px");
 	cleanup();
-	assert.equal(disconnected, 3);
+	assert.equal(disconnected, 2);
+	height = 0;
+	documentEvents.dispatchEvent(new Event("scroll-reveal:change"));
+	assert.equal(offset, "128px", "cleanup removes the stack subscription");
 });

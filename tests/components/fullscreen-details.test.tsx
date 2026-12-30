@@ -54,13 +54,14 @@ test("fullscreen keeps one accessible title and hides decorative repeats", () =>
 	const html = renderToStaticMarkup(
 		<FullscreenDetails
 			show={{ ...show, title: "Marquee title" }}
-			base="/archive"
+			base=""
 			onNavigate={() => {}}
 		/>,
 	);
 	assert.ok(html.includes('data-has-tracklist="false"'));
 	assert.ok(html.includes('data-playing="false"'));
 	assert.ok(html.includes('aria-label="View Marquee title"'));
+	assert.ok(html.includes(`href="/shows/${show.id}"`));
 	assert.ok(html.includes('aria-hidden="true"'));
 	assert.equal((html.match(/<span>Marquee title<\/span>/g) ?? []).length, 19);
 });
@@ -79,7 +80,7 @@ test("marquee runs only for confirmed playback", () => {
 	const render = () =>
 		renderToStaticMarkup(
 			<StoresProvider stores={{ ...stores, audioStore }}>
-				<FullscreenDetails show={show} base="/archive" onNavigate={() => {}} />
+				<FullscreenDetails show={show} base="" onNavigate={() => {}} />
 			</StoresProvider>,
 		);
 	audioStore.select(track);
@@ -90,4 +91,23 @@ test("marquee runs only for confirmed playback", () => {
 	assert.ok(render().includes('data-playing="true"'));
 	audioStore.confirmPaused(selected.track);
 	assert.ok(render().includes('data-playing="false"'));
+});
+
+test("minimal playlist control hides the unsaved label and keeps saved names", () => {
+	const render = (playlistSaves: { playlistId: string; title: string }[]) =>
+		renderToStaticMarkup(
+			<SaveToPlaylistButton
+				showId={1}
+				playlistSaves={playlistSaves}
+				minimal
+				showNote={false}
+			/>,
+		);
+	const unsaved = render([]);
+	assert.ok(unsaved.includes('aria-label="Save to Playlist"'));
+	assert.ok(unsaved.includes("bookmark.svg#bookmark"));
+	assert.equal(unsaved.includes("<span>Save to Playlist</span>"), false);
+	const saved = render([{ playlistId: "test", title: "Favorites" }]);
+	assert.ok(saved.includes("<span>Favorites</span>"));
+	assert.ok(saved.includes("bookmark-filled.svg#bookmark"));
 });

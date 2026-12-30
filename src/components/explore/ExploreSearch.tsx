@@ -1,27 +1,42 @@
-import { useEffect } from "react";
-import { filterSearch } from "../search/filterSearch";
+import {
+	type ShowCountSort,
+	showCountSortOptions,
+} from "../../utils/sort-by-show-count";
+import SortControl from "../SortControl";
 import SearchBar from "../search/SearchBar";
-import { useSearchQuery } from "../search/useSearchQuery";
+import { useSearchQuery, useSearchSort } from "../search/useSearchQuery";
+import ExplorePane, { type ExploreCatalog } from "./ExplorePane";
 
-/** Search the rendered links without sending the tag catalog again as island props. */
-export default function ExploreSearch() {
+/** Pass the page's tag and special records to the list for filtering before render. */
+export default function ExploreSearch(catalog: ExploreCatalog) {
 	const [query, setQuery] = useSearchQuery("explore");
-	useEffect(() => {
-		const links = Array.from(
-			document.querySelectorAll<HTMLAnchorElement>("[data-explore-tags] a"),
-		);
-		const matches = new Set(
-			filterSearch(links, query, (link) => link.textContent ?? ""),
-		);
-		for (const link of links) {
-			link.hidden = !matches.has(link);
-		}
-		const empty = document.querySelector<HTMLElement>("[data-explore-empty]");
-		if (empty) {
-			empty.hidden = matches.size > 0;
-		}
-	}, [query]);
+	const [sortOverride, setSort] = useSearchSort(
+		"explore",
+		showCountSortOptions,
+	);
+	const searching = query.trim().length > 0;
+	const sort = sortOverride ?? (searching ? "relevance" : "most");
+	function changeQuery(nextQuery: string) {
+		setQuery(nextQuery);
+		setSort(nextQuery.trim() ? "relevance" : "most");
+	}
+	function changeSort(nextSort: ShowCountSort) {
+		setSort(nextSort);
+		window.scrollTo({ top: 0, behavior: "instant" });
+	}
 	return (
-		<SearchBar historyCategory="explore" value={query} onChange={setQuery} />
+		<>
+			<SearchBar historyCategory="explore" value={query} onChange={changeQuery}>
+				<SortControl
+					aria-label="Sort Explore"
+					value={sort}
+					options={showCountSortOptions.filter(
+						({ value }) => value !== "relevance" || searching,
+					)}
+					onChange={changeSort}
+				/>
+			</SearchBar>
+			<ExplorePane {...catalog} query={query} sort={sort} />
+		</>
 	);
 }

@@ -10,8 +10,10 @@
 - Prefer bounded fluid sizes with `clamp()` and percentage widths over fixed
   sizes at every breakpoint. Cap images at their container width; avoid fixed
   flex bases that become heights when a row stacks into a column.
-- Keep wide listing grids aligned with the category tabs; avoid an additional
-  width cap or side inset within the shared page container.
+- Keep wide listing grids within the shared page container without an additional
+  width cap. Category and playlist-detail content uses an extra `--space-xs` inset on both
+  sides, doubled to `--space-sm` from 1023px; tabs and search retain the outer
+  page alignment.
 - `BaseLayout` constrains main width; content owns horizontal spacing through
   `.page-inset`. Horizontal card rows use `.gutter-scroll` for internal padding
   so cards can scroll through both gutters while preserving first/last alignment.
@@ -25,6 +27,16 @@
   `--container-grid-padding-bottom` and the bottom safe-area inset. Listing
   components must not duplicate that padding.
 
+Status bar colors are configured in `src/utils/status-bar.ts`: Shows, DJs and
+Saved use white; Explore uses `#cdc2bb`; all detail pages use black. Fullscreen
+playback overrides the page color with black; dismissal restores the configured
+page color. Scrolling does not change it. `theme-color` and an iOS fixed top-edge
+`.safari-status-bar-tint` share this color. The root canvas and fixed background
+layer retain the white/Explore background beneath Safari's bottom controls.
+The tint has a minimum height of `0.5rem`. The shared `--safari-content-offset`
+reserves its height above page content, floating navigation, sticky rows and
+fullscreen player controls on iOS.
+
 ## Breakpoints
 
 Reuse these viewport widths in CSS media queries. Do not invent new breakpoint
@@ -36,6 +48,7 @@ numbers or convert them to nearby `rem` values.
 | Phone | `600px` |
 | Tablet | `750px` |
 | Small desktop | `1023px` |
+| Detail grid | `1200px` |
 | Large desktop | `1600px` |
 | Extra-large desktop | `1800px` |
 
@@ -58,42 +71,65 @@ in place. DJ detail artwork uses a bounded fluid column at 40% of the available
 width, with a single-column layout at 600px and below. Verify these layouts in the browser, including long names and
 tags, at 320px, 332px, 750px, 1440px, and wide desktop widths.
 
-Category tabs stay on one row, with smaller fluid text and reduced gaps at
-750px and below. Expanded tabs spread across the available width at 600px and
-below; compact tabs form a left-aligned group matching the title navigation.
-`--tabs-compression-scroll-px` in `src/styles/styles.css` controls the document
-scroll distance in CSS pixels from expanded tabs to fully compact (a bare number,
-currently `40`). Increasing it makes compression take more scrolling; decreasing
-it reaches the compact state sooner. Progress clamps at the endpoint and reverses
-when scrolling back up. Beside it, `--tabs-ease-out-power` controls the curve:
-`1` is linear, `2` is a gentle ease-out (75% compressed halfway through the scroll
-distance), and `3` is stronger (87.5% halfway through). Keep it at least `1`.
-Browsers supporting scroll timelines, animation ranges, typed custom properties
-and CSS exponential math use native `animation-timeline: scroll(root block)`.
-Registered progress drives the existing styling without JavaScript scroll
-listeners. Colors follow scroll directly, with no trailing timed transition.
-The JavaScript fallback reads the same distance and curve tokens. Its black
-background follows eased progress with 120ms smoothing.
-`fastScrollPxPerMs` in `CategoryTabs.astro` controls its fling threshold in CSS pixels per
-millisecond. Fast scrolling skips color transitions and snaps to the endpoint
-in the scroll direction inside the compression zone. Hold that endpoint until
-direction reverses or scrolling leaves the zone; upward scrolling farther down
-the page stays compact. Skip unchanged progress after compression finishes.
-The fallback's fully expanded endpoint clears color transitions immediately, and unchanged
-settling frames retain the fast-scroll bypass to avoid a delayed fade on iOS.
-The text and active underline switch to white at 50% opacity so they
-remain fully opaque and readable. Reduced motion shows static compact
-tabs immediately with half the usual reserved clearance beneath the strip. The sticky header reserves the expanded tab height to keep
-document geometry stable and lets clicks through the transparent remainder.
-Compression also reduces title-row bottom padding to leave approximately `1.5rem`
-between the title text and compact tab text when the desktop player row is absent.
-Tune this with `--tabs-title-gap` in `Navigation.astro`.
-Switching categories from a compact strip starts the destination at the
-compression threshold and seeds compact styling before the swap. Reduced-motion
-category navigation starts at the top because its tabs are already static. Short compact
-entries reserve one compression distance beyond the viewport so History can
-retain that state and still scroll back to expanded. Astro history state records
-the compact entry; range reservation runs before reload scroll restoration.
+The page-level controller in `src/components/scroll-reveal.ts` coordinates all
+`data-scroll-reveal` containers in document order. Each container has a direct
+`data-scroll-reveal-strip` child: the container reserves its measured height,
+while the strip scrolls away and returns as part of a fixed stack on upscroll.
+Upscroll starts revealing the stack only once all its strips have left the viewport;
+partially visible titles remain in normal flow.
+Floating strips retain their offsets while hidden and share one travel distance,
+so the stack moves together with the same easing as a single category strip.
+Sticky card-row offsets animate with that easing too; docking and reduced motion
+keep their immediate handoff. Sticky card rows share the search follower layer
+above the background mask and below revealed titles.
+A sticky follower uses `data-scroll-reveal-follow` immediately after an empty
+`data-scroll-reveal-anchor` element; its offset follows the revealed stack.
+A row that already owns its sticky positioning uses `data-scroll-reveal-mask-follow`
+instead to extend the background mask through its height when pinned, without
+changing its movement. It uses the same preceding anchor.
+Movement, focus pinning, inert state, resizing and Astro cleanup belong to the
+controller rather than individual components. The page publishes the visible
+stack height as `--scroll-reveal-height` and emits `scroll-reveal:change` when it
+changes; existing sticky card rows use that notification to update their offset
+and intersection boundary without tracking scroll direction themselves. The
+existing 8px directional threshold and 240ms easing apply to all strips and followers. A component opts
+into the stationary page-background mask with `data-scroll-reveal-mask` on its
+container; movement alone does not create a background mask.
+
+Category tabs and the playlist title/actions use this controller and opt into
+background masking. Search uses the generic follower markers and owns its field
+styling. The playlist header includes its title, rename/delete
+controls and storage notice. Detail navigation uses the same reveal markers on
+every detail page. On playlist details the navbar and title/actions reveal in
+document order, with search below their combined height; neither remains pinned
+while scrolling downward. DJ detail names use the same reveal markers below the
+navbar, with the sticky tag row following their combined height. The DJ tag row
+uses a transparent background over the extended page-background mask while the
+name is revealed, and a white background when pinned on its own. Explore detail tag and special blocks keep their large size: they scroll away
+on downscroll and reveal beneath the navbar on upscroll. Their strip preserves
+`--space-md` spacing above and below the block (no top spacing on iOS at 600px
+and below), with a transparent DJ row over the
+extended background mask. Compact resizing and permanently pinned tag modes are
+not part of this behavior. Detail reveal movement uses 400ms with the same easing as
+category tabs, which retain 240ms.
+Category tabs wrap when needed, with 75% of the large tab font size and reduced
+gaps at 750px and below. Tabs stay left aligned at every viewport width.
+Category pages omit the black detail navbar and place the archive title inside the
+tab strip at the top of the page. The title reveals with the tabs, and search sticks at the viewport top
+without changing width. After the tabs leave the viewport, 8px of upward movement
+reveals them above search; 8px downward hides them. Pointer movement does not reveal the tabs. Mobile overscroll beyond the page edges is ignored. A stationary copy of the page
+background masks content behind the reveal. Tab height is reserved in flow and
+measured on resize; search retains its flow height when floating. Safe-area insets
+apply to both. Hidden tabs are inert, and reduced motion disables the 240ms
+transitions. Returning to the top hands revealed tabs back to normal flow and
+removes the search offset without a trailing animation or background wipe. On devices with a coarse pointer (including touch tablets), tapping the floating search input focuses it
+and reveals the tabs without scrolling the page. Search focus reveals the full tabs view. A touch scroll gesture outside search
+blurs the input, dismisses the keyboard and collapses the tabs to floating search.
+Keyboard-dismissal scroll adjustments keep the tabs collapsed until the next touch gesture. Astro navigation rebinds the controller and clears reveal offsets.
+Search inputs and adjacent sort controls share transparent backgrounds in flow,
+white backgrounds while floating, and the same floating shadow. Explore search
+and sort controls keep white backgrounds in every state. Focus gives only
+the focused control a white background and inset border emphasis.
 Navigation items wrap naturally when
 their combined widths exceed the available space. Keep the return link together, and
 allow the navigation title to wrap within its own line on tiny screens.
@@ -104,14 +140,18 @@ with page content above it. Both the root canvas and background layer use `100lv
 so the image size stays stable as mobile browser controls expand or collapse.
 Content retains `100dvh` minimum sizing.
 Both layers center the background with `cover` sizing and no repetition,
-filling the viewport while preserving the image proportions. Explore and tag detail pages use `backgrounds/background-explore.webp`; all other pages
+filling the viewport while preserving the image proportions. Explore, tag detail and special detail pages use `backgrounds/background-explore.webp`; all other pages
 use `backgrounds/background-white.webp`. At 600px and below, each switches to its
 `-vertical.webp` variant. Explore backgrounds use `rgb(205, 194, 187)`
 while the image loads. `BaseLayout` selects the background on the root element. The root canvas uses
 the same image, and `viewport-fit=cover` allows it to
 extend into safe areas; keep safe-area padding on content, not the image.
 Use neither fixed background attachment nor a negative-z-index pseudo-element.
-Navigation vertical padding belongs to the return link and title text only.
+Detail navigation fits its contents, with equal `--space-md` top and side insets
+that respect safe areas. The bar uses zero vertical padding via `--nav-padding-block`, a density-scaled
+`--nav-height` minimum height, and `--space-md` horizontal padding and displays OTHER DESERT RADIO / ARCHIVE beside the return link. ARCHIVE links to Shows and underlines on hover.
+At 600px and below, the bar spans the viewport with no outer insets;
+safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned OTHER DESERT RADIO.
 
 Player-specific layout and iframe persistence are documented in
 [Miniplayer](miniplayer.md).

@@ -671,6 +671,35 @@ test("switching away or clearing and reselecting resumes the same unfinished lis
 	}
 });
 
+test("a widget pause during resume does not issue another pause command", async () => {
+	const f = fixture();
+	f.playback.set({
+		showId: show.id,
+		inProgress: true,
+		positionInSeconds: 30,
+		history: [],
+	});
+	const seeking = deferred<boolean>();
+	f.widget.seek = () => seeking.promise;
+	const adapter = new MixcloudAdapter(f.store, f.ready.promise, f.playback);
+	f.select("resume");
+	f.ready.resolve(f.widget);
+	await setImmediate();
+	f.calls[0]?.result.resolve();
+	await setImmediate();
+	f.events.play.emit();
+	await setImmediate();
+	f.events.pause.emit();
+	seeking.resolve(true);
+	await setImmediate();
+	assert.deepEqual(f.commands(), ["play"]);
+	f.events.play.emit();
+	f.events.progress.emit(31);
+	assert.equal(f.store.getSnapshot().status, "playing");
+	assert.equal(f.playback.get(show.id)?.positionInSeconds, 31);
+	adapter.dispose();
+});
+
 test("latest pause or selection wins while resume seek is pending", async () => {
 	for (const action of ["pause", "select"] as const) {
 		const f = fixture();

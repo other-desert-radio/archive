@@ -34,8 +34,17 @@
 	overflow-wrap: anywhere;
 }
 
-.trailing-content :global(.tag) {
-	max-width: 100%;
+.counts {
+	margin: 0;
+	font-size: var(--font-small);
+}
+
+.show-title {
+	margin: 0;
+	font-size: var(--font-body);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 .dj-title {

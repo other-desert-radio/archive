@@ -1,27 +1,55 @@
 {
-	"version": 10,
-	"updatedAt": "2026-11-17T02:27:15.575Z",
-	"data": {
-		"id": 23,
-		"title": "Gabriel Valenzuela",
-		"image_small": "assets/djs/23_small.webp",
-		"image_large": "assets/djs/23_large.webp",
-		"bio": "<p>Gabriel Valenzuela grew up in the low desert, now based in Yucca Valley. Drummer + tape enthusiast + Saskia's dad. Promises more mixes are coming.</p>",
-		"socials": "<p>@gabriel_._._._._._._._._._._._</p>",
-		"showTitle": "Waiting Room",
-		"showDescription": "You have now entered the queue, welcome to the waiting room.",
-		"shows": [
-			{
-				"id": 101,
-				"title": "1",
-				"date": "2026-02-09T00:00:00.000Z",
-				"duration": 3214,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/c/3/b/b/3bf1-9293-465e-8b23-ec86be087482",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/c/3/b/b/3bf1-9293-465e-8b23-ec86be087482",
-				"tagIds": [33, 61, 64],
-				"url": "https://www.mixcloud.com/otherdesertradio/gabriel-valenzuela-1-february-9-2026/"
-			}
-		],
-		"tagIds": [33, 61, 64]
-	}
+  "version": 21,
+  "updatedAt": "2026-12-28T20:16:50.163Z",
+  "data": {
+    "id": 23,
+    "title": "Gabriel Valenzuela",
+    "image_small": "assets/djs/23_small.webp",
+    "image_large": "assets/djs/23_large.webp",
+    "bio": "<p>Gabriel Valenzuela grew up in the low desert, now based in Yucca Valley. Drummer + tape enthusiast + Saskia's dad. Promises more mixes are coming.</p>",
+    "socials": "<p>@gabriel_._._._._._._._._._._._</p>",
+    "showTitle": "Waiting Room",
+    "showDescription": "You have now entered the queue, welcome to the waiting room.",
+    "shows": [
+      {
+        "id": 378,
+        "title": "ODR LIVE from UP ON THE SUN RECORDS",
+        "date": "2026-09-13T00:00:00.000Z",
+        "duration": 10824,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/4/a/c/1/8c16-42fe-484b-ad3c-7cc8eae5c4fb",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/4/a/c/1/8c16-42fe-484b-ad3c-7cc8eae5c4fb",
+        "tagIds": [
+          21,
+          22,
+          33,
+          158,
+          440
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/odr-live-from-up-on-the-sun-records-september-13-2026/"
+      },
+      {
+        "id": 101,
+        "title": "1",
+        "date": "2026-02-09T00:00:00.000Z",
+        "duration": 3214,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/c/3/b/b/3bf1-9293-465e-8b23-ec86be087482",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/c/3/b/b/3bf1-9293-465e-8b23-ec86be087482",
+        "tagIds": [
+          33,
+          61,
+          64
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/gabriel-valenzuela-1-february-9-2026/"
+      }
+    ],
+    "tagIds": [
+      21,
+      22,
+      33,
+      61,
+      64,
+      158,
+      440
+    ]
+  }
 }

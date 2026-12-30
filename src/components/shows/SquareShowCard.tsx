@@ -1,8 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
+import type { Show, Tag } from "../../patterns";
 import { useAudioState, useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
-import type { Show } from "../../utils/fetch-shows";
-import type { Tag } from "../../utils/fetch-tags";
 import { getBasePath } from "../../utils/get-base-path";
 import styles from "./SquareShowCard.module.css";
 import {
@@ -15,53 +14,38 @@ type DetailsShow = Pick<Show, "id" | "title" | "duration" | "image_large">;
 
 type Props = {
 	record?: Pick<PlaybackRecord, "positionInSeconds" | "inProgress"> | undefined;
-	base: string;
 	loading?: "lazy" | "eager";
 	border?: "primary" | "secondary";
 	alwaysShowProgress?: boolean;
 } & (
-	| { mode: "playback"; show: Show; fromTag?: never }
+	| { mode: "playback"; show: Show }
 	| {
 			mode: "details";
 			show: DetailsShow;
 			tags: Tag[];
-			fromTag?: number | undefined;
 	  }
 );
 
 // Hydrate related-show grids once rather than creating an island per card.
 export function SquareShowCards({
 	shows,
-	base,
-	fromTag,
 }: {
 	shows: (DetailsShow & { tags: Tag[] })[];
-	base: string;
-	fromTag?: number;
 }) {
 	return shows.map((show) => (
-		<SquareShowCard
-			key={show.id}
-			mode="details"
-			show={show}
-			tags={show.tags}
-			base={base}
-			fromTag={fromTag}
-		/>
+		<SquareShowCard key={show.id} mode="details" show={show} tags={show.tags} />
 	));
 }
 
 export default function SquareShowCard(props: Props) {
 	const {
 		show,
-		fromTag,
 		record,
-		base,
 		loading = "lazy",
 		border = "primary",
 		alwaysShowProgress = false,
 	} = props;
-	const detailBase = getBasePath(base);
+	const detailBase = getBasePath();
 	const { playbackStore } = useStores();
 	const subscribe = useCallback(
 		(notify: () => void) =>
@@ -109,7 +93,7 @@ export default function SquareShowCard(props: Props) {
 			) : (
 				<a
 					className={styles["details-link"]}
-					href={`${detailBase}/shows/${show.id}${fromTag === undefined ? "" : `?fromTag=${fromTag}`}`}
+					href={`${detailBase}/shows/${show.id}`}
 					aria-label={`View ${show.title}`}
 				>
 					<span className={`${styles["overlay"]} image-border-${border}`}>

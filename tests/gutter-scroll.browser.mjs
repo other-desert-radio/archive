@@ -1,10 +1,10 @@
-// Run against Astro dev or preview: ARCHIVE_PREVIEW_URL=http://localhost:4321/archive bun tests/gutter-scroll.browser.mjs
+// Run against Astro dev or preview: ARCHIVE_PREVIEW_URL=http://localhost:4321 bun tests/gutter-scroll.browser.mjs
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import console from "node:console";
 import process from "node:process";
 
-const base = process.env["ARCHIVE_PREVIEW_URL"] ?? "http://localhost:4321/archive";
+const base = process.env["ARCHIVE_PREVIEW_URL"] ?? "http://localhost:4321";
 function browser(...args) {
 	return execFileSync("agent-browser", ["--session", "gutter-analysis", ...args], {
 		encoding: "utf8",
@@ -66,7 +66,7 @@ function verifyStickyRow(selector) {
 		window.scrollTo(0, row.getBoundingClientRect().top + scrollY + 200);
 		await new Promise(resolve => setTimeout(resolve, 350));
 		return {top:row.getBoundingClientRect().top,
-			header:document.querySelector('[data-site-header]').getBoundingClientRect().bottom,
+			header:parseFloat(document.documentElement.style.getPropertyValue('--scroll-reveal-height')) || 0,
 			background:getComputedStyle(row).backgroundColor};
 	})()`);
 	near(layout.top, layout.header, "row sticks below navigation");
@@ -75,7 +75,7 @@ function verifyStickyRow(selector) {
 }
 
 try {
-	browser("open", `${base}/history`);
+	browser("open", `${base}/saved`);
 	browser("wait", '[aria-label="View playlist Liked Shows"]');
 	// Only this dedicated browser session's storage is populated.
 	evaluate(`(async () => {

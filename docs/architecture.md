@@ -110,15 +110,15 @@ and runs in PR checks.
 and body transition animations disabled and an immediate swap fallback.
 Internal archive links use client routing to preserve playback.
 The site still builds to static HTML; initial visits load a full document.
-Tag pages return to Explore. Their show and DJ links carry `fromTag`; shared
-navigation embeds tag IDs and titles during the build and resolves the query
-against that snapshot in the browser on initial load and
-`astro:page-load`, returning to the tag instead of the default listing.
-Missing or invalid IDs retain the default SHOWS or DJs return destination.
-Return-link resolution makes no catalog requests and does not depend on browser
-stores or IndexedDB.
+Tag and special pages share `layouts/ExploreDetail.astro` and return to Explore.
+Special routes preserve their published show-ID order, omit unavailable shows,
+and derive their DJ row from those shows. Detail return links are static: tag and
+special details return to Explore, shows to Shows, DJs to DJs, and playlists to
+Saved (`/saved`). Show and DJ links carry no return-context query parameters.
+The navbar needs no client JavaScript or catalog metadata to choose a destination.
 
-The shared header mounts a persisted React miniplayer backed by the audio store.
+`BaseLayout` mounts a persisted React miniplayer in `PlayerBar.astro`, separate
+from the navigation header and backed by the audio store.
 Show selections carry the full Show and a validated playback source. The widget
 stays attached across category and detail navigation to avoid interrupting playback;
 full reloads and navigation outside the archive end playback. See
@@ -151,6 +151,8 @@ case-insensitive substrings in caller-selected text, and preserves result order
 and object references. Empty queries return all input items. Shows filters the
 complete initialized catalog in listing order before pagination and saves its
 query in history snapshots. DJs hydrate their build-time props and search names.
+Both listings search DJ alternate names from the brief DJ catalog. The Shows
+listing looks up alternate names by billed DJ ID.
 Explore keeps its tag links static; a small search island filters their rendered
 text without serializing the catalog again. Playlist search filters
 resolved entries by show title or user note, keeping playback metadata attached;
@@ -168,9 +170,15 @@ so category navigation starts a fresh search. Shows history snapshots still
 restore their own query and pagination on Back/Forward. A full reload clears the
 query cache. Touch search inputs use at least 16px text to avoid iOS focus zoom.
 
+The companion useSearchSort hook keeps each listing's latest selected sort in
+module memory for detail Back and return links. Category tabs and full reloads
+reset it along with queries. Explicit Shows visit snapshots take precedence
+over the latest cached sort. Query edits still select Relevance, and clearing
+search selects the view's default order.
+
 The archive listings use `src/pages/index.astro` for SHOWS and
 `src/pages/djs.astro` for DJs. Both use `CategoryTabs.astro` to select the
-active category. `src/pages/explore.astro` and `src/pages/history.astro`
+active category. `src/pages/explore.astro` and `src/pages/saved.astro`
 provide page shells for the remaining tabs, using the shared layout and their
 respective active category. Visible category tabs prefetch destination HTML
 using Astro's viewport strategy so touch navigation can reuse the HTTP cache
@@ -199,8 +207,9 @@ Shared density tokens and layout standards live in [CSS](css.md).
 Development commands live in [Workflow](development-workflow.md), verification
 in [Testing](testing.md), and hosting/base-path behavior in [Deployment](deployment.md).
 
-Archive JSON is read from `public/resources/` during builds and validated in
-`src/utils/`. The site has no database connection. Change contracts at these
+Archive JSON is read from `public/resources/` during builds by `src/utils/`.
+Shared validation schemas and their inferred types live in `src/patterns/`;
+fetch utilities also re-export their public result types. The site has no database connection. Change contracts at these
 boundaries rather than introducing backend-only database conventions.
 
 Archive payload files use `{ version, updatedAt, data }` envelopes. Readers
@@ -215,7 +224,9 @@ Schema v5 adds `search_shows`, `search_explore`, and `search_djs`, keyed by
 `query`, with `{ query, date }` records and millisecond timestamps. History loads
 independently of catalog refresh; serialized writes publish only after commit.
 Schema v6 adds `show_details` keyed by `id`, preserving all existing stores and
-records. Dataset revisions remain independent of the IndexedDB schema version.
+records. Schema v7 adds `specials` keyed by `id`. SpecialStore initializes with
+the catalog and atomically refreshes specials and their revision when published
+versions differ; failed refreshes preserve the cached data. Dataset revisions remain independent of the IndexedDB schema version.
 PlaybackStore provides independent local initialization, memory subscriptions,
 and serialized retryable saves. A listen counts when the Mixcloud widget emits
 `ended`, regardless of the starting position. Its history entry receives

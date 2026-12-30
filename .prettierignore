@@ -1,4 +1,5 @@
 .astro
 dist
 node_modules
+public/resources
 .git

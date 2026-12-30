@@ -4,12 +4,12 @@ export type Page =
 				| "explore"
 				| "shows"
 				| "djs"
-				| "history"
+				| "saved"
 				| "dj_page"
 				| "show_page"
 				| "playlist_page";
 	  }
 	| {
-			name: "tag_page";
+			name: "tag_page" | "special_page";
 			color: string;
 	  };

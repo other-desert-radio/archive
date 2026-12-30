@@ -10,9 +10,10 @@ import "../../components/ConfirmationModal.module.css";
 ---
 
 <BaseLayout
-  title="Playlist | Other Desert Radio"
+  title="Playlists | Other Desert Radio"
+  description="Your local playlists on the Other Desert Radio archive."
   page={{ name: "playlist_page" }}
-  returning_page="history"
+  returning_page="saved"
 >
   <div class="page-inset">
     <PlaylistPage client:load />

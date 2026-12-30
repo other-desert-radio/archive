@@ -7,6 +7,8 @@ import { pathToFileURL } from "node:url";
 import { fetchDJ } from "../src/utils/fetch-dj";
 import { fetchDJs } from "../src/utils/fetch-djs";
 import { fetchShows } from "../src/utils/fetch-shows";
+import { fetchSpecials } from "../src/utils/fetch-specials";
+import { fetchTags } from "../src/utils/fetch-tags";
 
 const escapeAttribute = (value: string) =>
 	value
@@ -39,6 +41,12 @@ test("built show and DJ detail pages render large artwork with alt text and page
 				`dist/${category}/${record.id}/index.html`,
 				"utf8",
 			);
+			if (category === "djs") {
+				assert.match(
+					html,
+					/data-dj-header[^>]*data-scroll-reveal[^>]*data-scroll-reveal-mask/,
+				);
+			}
 			const tagClass = "tag tag-large";
 			const tags =
 				html.match(new RegExp(`<a\\b[^>]*class="${tagClass}"[^>]*>`, "g")) ??
@@ -55,7 +63,7 @@ test("built show and DJ detail pages render large artwork with alt text and page
 			const imageLarge = record.image_large;
 			const image = (html.match(/<img\b[^>]*>/g) ?? []).find((tag) =>
 				tag.includes(
-					`src="${category === "djs" ? "/archive/" : ""}${escapeAttribute(imageLarge)}"`,
+					`src="${category === "djs" ? "/" : ""}${escapeAttribute(imageLarge)}"`,
 				),
 			);
 			assert.ok(image, `${category}/${record.id} should render large artwork`);
@@ -69,4 +77,47 @@ test("built show and DJ detail pages render large artwork with alt text and page
 			);
 		}
 	}
+	const specials = await fetchSpecials(
+		pathToFileURL("public/resources/specials.json"),
+	);
+	for (const special of specials) {
+		const html = await readFile(
+			`dist/specials/${special.id}/index.html`,
+			"utf8",
+		);
+		assert.ok(
+			html.includes(
+				`<title>${escapeAttribute(special.title)} | Other Desert Radio</title>`,
+			),
+		);
+		assert.match(html, /data-background="explore"/);
+		assert.match(html, /data-kind="special"/);
+		assert.match(
+			html,
+			/data-explore-header[^>]*data-scroll-reveal[^>]*data-scroll-reveal-mask/,
+		);
+		assert.doesNotMatch(html, /data-scroll-reveal-sticky/);
+		assert.match(html, />special<\/span>/);
+		assert.match(html, /aria-label="Return to EXPLORE"/);
+		const related = special.showIds.filter((id) =>
+			shows.some((show) => show.id === id),
+		);
+		const links = [...html.matchAll(/href="[^"?]*\/shows\/(\d+)"/g)];
+		assert.deepEqual(
+			links.map((match) => Number(match[1])),
+			related,
+		);
+		assert.doesNotMatch(html, /fromTag=|fromSpecial=/);
+	}
+	const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
+	const tag = tags.values().next().value;
+	assert.ok(tag);
+	const tagHtml = await readFile(`dist/tags/${tag.id}/index.html`, "utf8");
+	assert.match(tagHtml, /data-kind="tag"/);
+	assert.match(
+		tagHtml,
+		/data-explore-header[^>]*data-scroll-reveal[^>]*data-scroll-reveal-mask/,
+	);
+	assert.doesNotMatch(tagHtml, /data-scroll-reveal-sticky/);
+	assert.doesNotMatch(tagHtml, />special<\/span>|fromSpecial=/);
 });

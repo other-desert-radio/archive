@@ -1,0 +1,12 @@
+{
+	"version": 1,
+	"updatedAt": "2026-05-25",
+	"data": [
+		{
+			"id": 1,
+			"title": "Test Special",
+			"createdAt": "2026-05-25",
+			"showIds": ["2"]
+		}
+	]
+}

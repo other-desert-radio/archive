@@ -4,7 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import process from "node:process";
 import test from "node:test";
 
-test("every built page hosts one hydrated, persisted miniplayer below its navigation", {
+test("every built page hosts one hydrated, persisted miniplayer outside its header", {
 	timeout: 30_000,
 }, async () => {
 	execFileSync("bun", ["run", "build"], {
@@ -34,10 +34,14 @@ test("every built page hosts one hydrated, persisted miniplayer below its naviga
 			`${page}: player must be outside navigation`,
 		);
 		assert.ok(
-			/<\/nav>\s*<div[^>]*data-miniplayer-bar/.test(header),
-			`${page}: missing player bar below navigation`,
+			!header.includes("data-miniplayer-bar"),
+			`${page}: player must be outside header`,
 		);
-		const islands = header.match(/<astro-island\b[^>]*>/g) ?? [];
+		assert.ok(
+			html.includes("data-miniplayer-bar"),
+			`${page}: missing player bar`,
+		);
+		const islands = html.match(/<astro-island\b[^>]*>/g) ?? [];
 		const players = islands.filter((island) =>
 			island.includes('data-astro-transition-persist="miniplayer"'),
 		);
@@ -47,7 +51,7 @@ test("every built page hosts one hydrated, persisted miniplayer below its naviga
 			`${page}: missing hydration`,
 		);
 		assert.ok(
-			!header.includes('data-miniplayer="'),
+			!html.includes('data-miniplayer="'),
 			`${page}: idle player should have no visible container`,
 		);
 	}

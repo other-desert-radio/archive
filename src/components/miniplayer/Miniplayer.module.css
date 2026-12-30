@@ -28,6 +28,9 @@
 }
 
 .title {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
 	flex: 1;
 	min-width: 0;
 	box-sizing: border-box;
@@ -35,6 +38,7 @@
 }
 
 .desktop-title {
+	min-width: 0;
 	display: block;
 	overflow: hidden;
 	white-space: nowrap;
@@ -82,9 +86,14 @@
 	padding-inline-end: var(--space-sm);
 }
 
-.bookmark-icon {
-	width: 0.6em;
-	height: 0.6em;
+.compact-save {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 50%;
+}
+
+.compact-save > div {
+	margin: 0;
 }
 
 .desktop-actions button {
@@ -110,6 +119,7 @@
 
 	.title {
 		flex: 0 0 100%;
+		padding-inline: 0;
 	}
 
 	.desktop-title {
@@ -166,7 +176,7 @@
 	z-index: 1;
 	height: 100vh;
 	box-sizing: border-box;
-	padding-top: env(safe-area-inset-top);
+	padding-top: max(env(safe-area-inset-top), var(--safari-content-offset));
 	padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 	padding-left: env(safe-area-inset-left);
 	padding-right: env(safe-area-inset-right);
@@ -270,7 +280,7 @@
 	align-self: center;
 }
 
-.fullscreen-save button {
+.fullscreen-save > button {
 	display: flex;
 	color: inherit;
 	background: transparent;
@@ -282,14 +292,14 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.fullscreen-save button:hover {
+	.fullscreen-save > button:hover:not(:disabled) {
 		border: var(--border-secondary) solid white;
 		background: transparent;
 		padding: var(--space-xs);
 	}
 }
 
-.fullscreen-save span {
+.fullscreen-save > :where(button) span {
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
@@ -418,6 +428,10 @@
 }
 
 .expand-handle[hidden] {
+	display: none;
+}
+
+:global(body:has(dialog:modal)) .expand-handle {
 	display: none;
 }
 

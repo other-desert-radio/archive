@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import PlaylistCard from "../../../src/components/playlists/PlaylistCard";
+import type { Show } from "../../../src/patterns";
 import type { Playlist } from "../../../src/stores";
-import type { Show } from "../../../src/utils/fetch-shows";
 
 const shows: Show[] = [1, 2, 3, 4, 5].map((id) => ({
 	id,

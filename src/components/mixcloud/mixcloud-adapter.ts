@@ -198,7 +198,8 @@ export class MixcloudAdapter {
 				.finally(() => {
 					if (this.loadedTrack === track) {
 						this.seeking = false;
-						if (this.store.getSnapshot().status === "paused") {
+						// A widget pause during seeking is not a new pause request.
+						if (this.store.getRequestSnapshot()?.action === "pause") {
 							void this.pauseGently(widget);
 						}
 					}

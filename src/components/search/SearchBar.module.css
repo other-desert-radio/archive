@@ -1,6 +1,15 @@
 .search {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-xs);
 	position: relative;
 	margin-bottom: var(--space-md);
+}
+
+.field {
+	position: relative;
+	flex: 1;
+	min-width: 0;
 }
 
 .search input {
@@ -29,10 +38,9 @@
 	}
 }
 
-.search input:focus {
-	padding: calc(var(--space-xs) - 2px) calc(2.75rem - 2px)
-		calc(var(--space-xs) - 2px) calc(var(--space-sm) - 2px);
-	border-width: 4px;
+.search :is(input, select):focus {
+	/* Thicken the border inward without changing the input's size or text position. */
+	box-shadow: inset 0 0 0 1px black;
 	outline: none;
 }
 
@@ -62,7 +70,7 @@
 	stroke-width: 3;
 }
 
-.search:focus-within input,
+.field:focus-within input,
 .search:has(.history) input {
 	background: white;
 }
@@ -143,4 +151,39 @@
 	.search input::placeholder {
 		font-size: 0.875em;
 	}
+}
+
+:global(body:has([data-scroll-reveal])) .search {
+	width: calc(100% + var(--content-inline-inset) * 2);
+	margin-inline: calc(-1 * var(--content-inline-inset));
+	/* Keep the same flow height when search starts floating. */
+	padding-block: var(--space-xs);
+}
+
+:global(body:has([data-scroll-reveal])) .search :is(input, select) {
+	background: transparent;
+}
+
+:global(body:has([data-scroll-reveal]))
+	.search[data-search-category="explore"]
+	:is(input, select),
+:global(body:has([data-scroll-reveal])) .search[data-stuck] :is(input, select),
+:global(body:has([data-scroll-reveal])) .search select:focus,
+:global(body:has([data-scroll-reveal])) .field:focus-within input,
+:global(body:has([data-scroll-reveal])) .search:has(.history) input {
+	background: white;
+}
+
+:global(body:has([data-scroll-reveal]))
+	.search[data-stuck]:not([data-revealed])
+	:is(input, select) {
+	box-shadow: 0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
+}
+
+:global(body:has([data-scroll-reveal]))
+	.search[data-stuck]:not([data-revealed])
+	:is(input, select):focus {
+	box-shadow:
+		inset 0 0 0 1px black,
+		0 0.5rem 1rem -0.25rem rgb(0 0 0 / 25%);
 }

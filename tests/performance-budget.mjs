@@ -59,7 +59,7 @@ try {
 		["", 20.2 * KiB],
 		["djs", 16 * KiB],
 		["explore", 14 * KiB],
-		["history", 7 * KiB],
+		["saved", 7 * KiB],
 	]) {
 		budget(
 			`${route || "root"} HTML`,

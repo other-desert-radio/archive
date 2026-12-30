@@ -4,11 +4,13 @@ import { pathToFileURL } from "node:url";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import HorizontalScroll from "../../components/HorizontalScroll.astro";
 import TagView from "../../components/TagView.astro";
-import { fetchDJ, type HydratedDJ } from "../../utils/fetch-dj";
+import type { HydratedDJ } from "../../patterns";
+import { fetchDJ } from "../../utils/fetch-dj";
 import { fetchDJs } from "../../utils/fetch-djs";
 import { fetchTags } from "../../utils/fetch-tags";
 import { hydrateTags } from "../../utils/hydrate-tags";
-import { fetchShows, type Show } from "../../utils/fetch-shows";
+import type { Show } from "../../patterns";
+import { fetchShows } from "../../utils/fetch-shows";
 import { SquareShowCards } from "../../components/shows/SquareShowCard";
 
 const base = getBasePath();
@@ -45,9 +47,15 @@ const hydratedTags = hydrateTags(dj, tags);
   page={{ name: "dj_page" }}
   returning_page="djs"
   title={`${dj.title} | Other Desert Radio`}
+  description={dj.bio}
+  image={dj.image_large}
 >
-  <div class="page-inset">
-    <h1 class="dj-header">{dj.title}</h1>
+  <div data-dj-header data-scroll-reveal data-scroll-reveal-mask>
+    <div data-scroll-reveal-strip>
+      <div class="page-inset">
+        <h1 class="dj-header">{dj.title}</h1>
+      </div>
+    </div>
   </div>
   <HorizontalScroll class="gutter-scroll dj-tags" label="DJ tags">
     {hydratedTags.map((tag) => <TagView tag={tag} size="large" />)}
@@ -86,7 +94,6 @@ const hydratedTags = hydrateTags(dj, tags);
                 image_large: show.image_large,
                 tags: hydrateTags(show, tags),
               }))}
-              base={import.meta.env.BASE_URL}
               client:load
             />
           </div>
@@ -140,6 +147,10 @@ const hydratedTags = hydrateTags(dj, tags);
     margin-bottom: var(--space-md);
   }
 
+  :global([data-dj-header][data-revealed]) ~ .dj-tags {
+    background-color: transparent;
+  }
+
   @media (max-width: 750px) {
     .dj-grid {
       column-gap: var(--space-sm);
@@ -179,13 +190,13 @@ const hydratedTags = hydrateTags(dj, tags);
     width: 100%;
   }
 
-  @media (max-width: 1600px) {
+  @media (max-width: 1200px) {
     .shows-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 750px) {
     .shows-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -194,6 +205,12 @@ const hydratedTags = hydrateTags(dj, tags);
   @media (max-width: 600px) {
     .shows-grid {
       gap: var(--space-sm);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .shows-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

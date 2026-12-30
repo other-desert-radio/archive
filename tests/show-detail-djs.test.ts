@@ -5,7 +5,7 @@ import process from "node:process";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
 import { isMatching } from "ts-pattern";
-import { ShowDetailsExportPattern } from "../src/stores/show-details/types";
+import { ShowDetailsExportPattern } from "../src/patterns";
 import { fetchDJ } from "../src/utils/fetch-dj";
 import { fetchShows } from "../src/utils/fetch-shows";
 
@@ -65,10 +65,12 @@ test("show details include each associated DJ's profile and biography", {
 		assert.ok(html.includes('role="status" aria-label="Loading playlists"'));
 		assert.ok(!html.includes('aria-label="Save to Playlist"'));
 		assert.ok(!html.includes('aria-label="Playlist"'));
-		assert.ok(
-			html.indexOf('aria-label="Loading playlists"') <
-				html.indexOf('class="dj-name"'),
-		);
+		if (show.djs.length > 0) {
+			assert.ok(
+				html.indexOf('aria-label="Loading playlists"') <
+					html.indexOf('class="dj-name"'),
+			);
+		}
 		assert.equal(
 			(html.match(/class="show-dj"/g) ?? []).length,
 			show.djs.length,
@@ -78,9 +80,9 @@ test("show details include each associated DJ's profile and biography", {
 				pathToFileURL(`public/resources/djs/${id}.json`),
 			);
 			assert.ok(html.includes(`aria-labelledby="dj-${id}"`));
-			assert.ok(html.includes(`href="/archive/djs/${id}"`));
+			assert.ok(html.includes(`href="/djs/${id}"`));
 			if (dj.image_large) {
-				assert.ok(html.includes(`src="/archive/${dj.image_large}"`));
+				assert.ok(html.includes(`src="/${dj.image_large}"`));
 			}
 			if (dj.bio) {
 				assert.ok(html.includes(dj.bio));

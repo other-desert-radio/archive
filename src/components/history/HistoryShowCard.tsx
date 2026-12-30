@@ -1,5 +1,5 @@
+import type { Show } from "../../patterns";
 import type { PlaybackRecord } from "../../stores/playback/types";
-import type { Show } from "../../utils/fetch-shows";
 import { getBasePath } from "../../utils/get-base-path";
 import SquareShowCard from "../shows/SquareShowCard";
 import styles from "./HistoryShowCard.module.css";
@@ -17,7 +17,6 @@ export default function HistoryShowCard({ show, record }: Props) {
 				mode="playback"
 				show={show}
 				record={record}
-				base={base}
 				alwaysShowProgress
 			/>
 			<a

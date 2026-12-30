@@ -4,8 +4,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import TagView from "../../components/TagView.astro";
 import SquareShowCard from "../../components/shows/SquareShowCard";
 import SaveToPlaylist from "../../components/playlists/SaveToPlaylist";
-import { fetchShows, type Show } from "../../utils/fetch-shows";
-import { fetchDJ, type HydratedDJ } from "../../utils/fetch-dj";
+import type { Show } from "../../patterns";
+import { fetchShows } from "../../utils/fetch-shows";
+import type { HydratedDJ } from "../../patterns";
+import { fetchDJ } from "../../utils/fetch-dj";
 import { fetchTags } from "../../utils/fetch-tags";
 import { formatDate } from "../../utils/format-date";
 import { hydrateTags } from "../../utils/hydrate-tags";
@@ -15,7 +17,7 @@ import { isMatching } from "ts-pattern";
 import {
   type ShowDetail,
   ShowDetailsExportPattern,
-} from "../../stores/show-details/types";
+} from "../../patterns";
 
 type Props = {
   show: Show;
@@ -65,7 +67,9 @@ const hydratedTags = hydrateTags(show, tags);
 <BaseLayout
   page={{ name: "show_page" }}
   returning_page="shows"
-  title={`${show.title} | Other Desert Radio`}
+  title={`${show.title}${djs.length ? ` - ${djs.map((dj) => dj.title).join(", ")}` : ""} | Other Desert Radio`}
+  description={description}
+  image={show.image_large}
 >
   <div class="page-inset">
     <div class="show-info">
@@ -87,7 +91,6 @@ const hydratedTags = hydrateTags(show, tags);
         <SquareShowCard
           mode="playback"
           show={show}
-          base={import.meta.env.BASE_URL}
           loading="eager"
           border="secondary"
           client:load
@@ -299,6 +302,12 @@ const hydratedTags = hydrateTags(show, tags);
 
   .show-date {
     margin: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .show-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 750px) {

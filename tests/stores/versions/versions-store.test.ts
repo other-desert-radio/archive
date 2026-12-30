@@ -5,6 +5,7 @@ import { createIndexedDB } from "../../../src/database/indexed-db";
 import { VersionsStore } from "../../../src/stores/versions/versions-store";
 
 const manifest = {
+	specials: { id: 7, updatedAt: "2026-11-02T19:09:00.560Z" },
 	show_details: { id: 7, updatedAt: "2026-11-02T19:09:00.560Z" },
 	shows: { id: 13, updatedAt: "2026-11-02T19:09:00.560Z" },
 	djs: { id: 5, updatedAt: "2026-11-02T19:09:00.560Z" },

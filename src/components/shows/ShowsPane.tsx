@@ -9,26 +9,30 @@ import {
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { useInitialization } from "../../hooks/useInitialization";
+import type { Show, ShowDetail, TagMap } from "../../patterns";
 import { useStores } from "../../stores";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistSave } from "../../stores/playlists/types";
-import type { Show } from "../../utils/fetch-shows";
-import type { TagMap } from "../../utils/fetch-tags";
 import LoadingState from "../LoadingState";
 import { usePlaylists } from "../playlists/usePlaylists";
-import { filterSearch } from "../search/filterSearch";
+import SortControl from "../SortControl";
+import { matchSearch } from "../search/matchSearch";
 import SearchBar from "../search/SearchBar";
-import { useSearchQuery } from "../search/useSearchQuery";
+import { useSearchQuery, useSearchSort } from "../search/useSearchQuery";
 import ShowCard from "./ShowCard";
 import styles from "./ShowsPane.module.css";
 import { getPlaylistSavesByShowId } from "./utils/getPlaylistSavesByShowId";
+import { showRanking, showSearchFields } from "./utils/show-search-fields";
+import { getShowComparator, type ShowSort } from "./utils/sort-shows";
 
 type Props = {
 	shows: Show[];
 	showIds: number[];
 	tags: TagMap;
+	djAltTitles?: ReadonlyMap<number, string>;
 	initialOffset?: number;
 	initialQuery?: string;
+	initialSort?: ShowSort;
 };
 
 /**
@@ -39,8 +43,17 @@ type Props = {
  * Astro owns the saved scroll coordinates, which are not stored here.
  */
 const visits = new Map<number, Props>();
+const sortOptions = [
+	{ value: "relevance", label: "Relevance" },
+	{ value: "az", label: "A–Z" },
+	{ value: "za", label: "Z–A" },
+	{ value: "newest", label: "Newest" },
+	{ value: "oldest", label: "Oldest" },
+] as const;
 const emptyRecords: readonly PlaybackRecord[] = [];
 const emptyPlaylistSaves: readonly PlaylistSave[] = [];
+const emptyDJAltTitles: ReadonlyMap<number, string> = new Map();
+const emptyDetails: ReadonlyMap<number, ShowDetail> = new Map();
 
 if (typeof document !== "undefined") {
 	document.addEventListener("astro:before-swap", (event) => {
@@ -75,11 +88,19 @@ export default function ShowsPane({
 	shows,
 	showIds,
 	tags,
+	djAltTitles = emptyDJAltTitles,
 	initialOffset = shows.length,
 	initialQuery,
+	initialSort,
 }: Props) {
 	const stores = useStores();
+	const [sortOverride, setSort] = useSearchSort(
+		"shows",
+		sortOptions,
+		initialSort,
+	);
 	const [query, setQuery] = useSearchQuery("shows", initialQuery);
+	const sort = sortOverride ?? (query.trim() ? "relevance" : "newest");
 	const { playlists, status: playlistStatus } = usePlaylists();
 	const playlistSavesByShowId = useMemo(
 		() => getPlaylistSavesByShowId(playlistStatus === "ready" ? playlists : []),
@@ -104,20 +125,85 @@ export default function ShowsPane({
 	const [visibleTags, setVisibleTags] = useState(tags);
 	const [offset, setOffset] = useState(initialOffset);
 	const { status, retry: retryLoading } = useInitialization(stores);
+	const details = useSyncExternalStore(
+		stores.showDetailStore.subscribe,
+		stores.showDetailStore.getSnapshot,
+		() => emptyDetails,
+	);
+	const descriptions = useMemo(() => {
+		// Cache searchable plain text by show ID until the details snapshot changes.
+		const text = new Map<number, string>();
+		// Server rendering has no DOMParser; descriptions become searchable after hydration.
+		if (typeof DOMParser === "undefined") return text;
+		const parser = new DOMParser();
+		for (const [id, detail] of details) {
+			if (detail.description) {
+				// Parsing decodes HTML entities and exposes the description's text nodes.
+				const document = parser.parseFromString(
+					detail.description,
+					"text/html",
+				);
+				// Exclude embedded code and CSS from the searchable text.
+				document.querySelectorAll("script, style").forEach((node) => {
+					node.remove();
+				});
+				// Preserve word boundaries between paragraphs and line breaks.
+				document.querySelectorAll("br, p, div, li").forEach((node) => {
+					node.append(document.createTextNode(" "));
+				});
+				// Collapse HTML formatting whitespace into readable text for matching and snippets.
+				text.set(
+					id,
+					(document.body.textContent ?? "").replace(/\s+/g, " ").trim(),
+				);
+			}
+		}
+		return text;
+	}, [details]);
 
 	const matchingShows = useMemo(() => {
 		if (status !== "ready") {
-			return query === (initialQuery ?? "") ? shows : [];
+			return query === (initialQuery ?? "")
+				? shows.map((item) => ({ item, matches: [] }))
+				: [];
 		}
 		const allShows = stores.showStore.getPage(showIds, 0, showIds.length);
 
-		return filterSearch(allShows, query, (show) => {
-			return `${show.title} ${show.djs.map((dj) => dj.title)} ${show.date}`;
-		});
-	}, [stores, showIds, query, status, initialQuery, shows]);
+		return matchSearch(
+			allShows,
+			query,
+			(show) =>
+				showSearchFields(
+					show,
+					stores.tagStore.getMap(),
+					details.get(show.id),
+					descriptions.get(show.id),
+					djAltTitles,
+				),
+			showRanking,
+		);
+	}, [
+		stores,
+		showIds,
+		query,
+		status,
+		initialQuery,
+		shows,
+		details,
+		descriptions,
+		djAltTitles,
+	]);
 
+	const sortedShows = useMemo(() => {
+		// Saved visit cards already have the right order before catalog initialization.
+		if (status !== "ready" || sort === "relevance") {
+			return matchingShows;
+		}
+		const compare = getShowComparator(sort);
+		return [...matchingShows].sort((a, b) => compare(a.item, b.item));
+	}, [matchingShows, sort, status]);
 	const searching = query.trim().length > 0;
-	const visible = matchingShows.slice(0, offset);
+	const visible = sortedShows.slice(0, offset);
 	const needsCatalog = searching || showIds.length > shows.length;
 	const loading = needsCatalog && status === "loading";
 	const failed = needsCatalog && status === "error";
@@ -127,7 +213,13 @@ export default function ShowsPane({
 	const hasMore = offset < resultCount;
 	function changeQuery(nextQuery: string) {
 		setQuery(nextQuery);
+		setSort(nextQuery.trim() ? "relevance" : "newest");
 		setOffset(20);
+	}
+	function changeSort(nextSort: ShowSort) {
+		setSort(nextSort);
+		setOffset(20);
+		window.scrollTo({ top: 0, behavior: "instant" });
 	}
 	useEffect(() => {
 		// Capture this mount's entry: Back changes history.state before before-swap fires.
@@ -136,16 +228,18 @@ export default function ShowsPane({
 		const saveVisit = () => {
 			visits.set(entry, {
 				showIds,
-				shows: visible,
+				shows: visible.map(({ item }) => item),
 				tags: visibleTags,
+				djAltTitles,
 				initialOffset: offset,
 				initialQuery: query,
+				initialSort: sort,
 			});
 		};
 		// Save the outgoing history entry before the router unmounts this listing.
 		document.addEventListener("astro:before-swap", saveVisit);
 		return () => document.removeEventListener("astro:before-swap", saveVisit);
-	}, [showIds, visible, visibleTags, offset, query]);
+	}, [showIds, visible, visibleTags, djAltTitles, offset, query, sort]);
 
 	useEffect(() => {
 		if (needsCatalog && status === "ready") {
@@ -181,13 +275,24 @@ export default function ShowsPane({
 
 	return (
 		<>
-			<SearchBar historyCategory="shows" value={query} onChange={changeQuery} />
+			<SearchBar historyCategory="shows" value={query} onChange={changeQuery}>
+				<SortControl
+					aria-label="Sort shows"
+					value={sort}
+					options={sortOptions.filter(
+						({ value }) => value !== "relevance" || searching,
+					)}
+					disabled={status !== "ready"}
+					onChange={changeSort}
+				/>
+			</SearchBar>
 			{!loading && !failed && resultCount === 0 && <p>No shows found.</p>}
 			<div className={styles["show-container-grid"]}>
-				{visible.map((show) => (
+				{visible.map(({ item: show, matches }) => (
 					<ShowCard
 						key={show.id}
 						show={show}
+						matches={matches}
 						tags={visibleTags}
 						playlistSaves={
 							playlistSavesByShowId.get(show.id) ?? emptyPlaylistSaves

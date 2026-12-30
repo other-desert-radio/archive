@@ -1,20 +1,18 @@
 ---
 import { getBasePath } from "../../utils/get-base-path";
-import type { HydratedDJ } from "../../utils/fetch-dj";
+import type { HydratedDJ } from "../../patterns";
 
 type Props = {
   dj: HydratedDJ;
-  fromTag?: number;
 };
 
-const { dj, fromTag } = Astro.props;
+const { dj } = Astro.props;
 const base = getBasePath();
-const query = fromTag === undefined ? "" : `?fromTag=${fromTag}`;
 ---
 
 <a
   class="dj-explore-card"
-  href={`${base}/djs/${dj.id}${query}`}
+  href={`${base}/djs/${dj.id}`}
   aria-label={`View ${dj.title}`}
 >
   <span class="artwork">

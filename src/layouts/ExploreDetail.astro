@@ -1,0 +1,146 @@
+---
+import { pathToFileURL } from "node:url";
+import BaseLayout from "./BaseLayout.astro";
+import LargeExploreHeader from "../components/explore/LargeExploreHeader.astro";
+import HorizontalScroll from "../components/HorizontalScroll.astro";
+import DJExploreCard from "../components/explore/DJExploreCard.astro";
+import { SquareShowCards } from "../components/shows/SquareShowCard";
+import type { Tag, Special, Show, HydratedDJ } from "../patterns";
+import { fetchTags } from "../utils/fetch-tags";
+import { hydrateTags } from "../utils/hydrate-tags";
+
+type Props = (
+  { kind: "tag"; item: Tag } | { kind: "special"; item: Special }
+) & {
+  shows: Show[];
+  djs: HydratedDJ[];
+};
+const entry = Astro.props;
+const { kind, item, shows, djs } = entry;
+const color = entry.kind === "tag" ? entry.item.color : "#000000";
+const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
+---
+
+<BaseLayout
+  page={{ name: kind === "tag" ? "tag_page" : "special_page", color }}
+  returning_page="explore"
+  title={`${item.title} | Other Desert Radio`}
+>
+  <div data-explore-header data-scroll-reveal data-scroll-reveal-mask>
+    <div data-scroll-reveal-strip>
+      <LargeExploreHeader {...entry} />
+    </div>
+  </div>
+
+  {
+    djs.length > 0 && (
+      <>
+        <HorizontalScroll
+          class="gutter-scroll dj-row"
+          label="DJs"
+          gap="calc(var(--space-lg) * 2)"
+        >
+          {djs.map((dj) => (
+            <DJExploreCard dj={dj} />
+          ))}
+        </HorizontalScroll>
+      </>
+    )
+  }
+
+  {
+    shows.length > 0 && (
+      <section class="page-inset" aria-labelledby="tag-shows-heading">
+        <div class="shows-heading-row">
+          <h2 id="tag-shows-heading">SHOWS</h2>
+        </div>
+        <div class="shows-grid">
+          <SquareShowCards
+            shows={shows.map((show) => ({
+              id: show.id,
+              title: show.title,
+              duration: show.duration,
+              image_large: show.image_large,
+              tags: hydrateTags(show, tags),
+            }))}
+            client:load
+          />
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  [data-explore-header] > [data-scroll-reveal-strip] {
+    padding-block: var(--space-md);
+  }
+
+  section,
+  .dj-heading {
+    margin-top: var(--space-lg);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-md);
+    font-size: var(--font-title);
+    font-weight: 400;
+  }
+
+  .dj-row {
+    min-height: var(--space-lg);
+  }
+
+  :global([data-explore-header][data-revealed]) ~ .dj-row {
+    background-color: transparent;
+  }
+
+  .shows-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .shows-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .shows-heading-row h2 {
+    margin: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .shows-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 750px) {
+    .shows-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 400px) {
+    .shows-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    @supports (-webkit-touch-callout: none) {
+      [data-explore-header] > [data-scroll-reveal-strip] {
+        padding-top: 0;
+      }
+    }
+
+    .shows-grid {
+      gap: var(--space-sm);
+    }
+  }
+</style>

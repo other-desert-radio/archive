@@ -1,47 +1,122 @@
 {
-	"version": 10,
-	"updatedAt": "2026-11-17T02:27:15.575Z",
-	"data": {
-		"id": 30,
-		"title": "DJ PUBLIC ROAD",
-		"image_small": "assets/djs/30_small.webp",
-		"image_large": "assets/djs/30_large.webp",
-		"bio": "<p>I, now thirty-seven years old in perfect health begin, Hoping to cease not till death.<br />Creeds and schools in abeyance,<br /><br />Retiring back a while sufficed at what they are, but never forgotten, I harbor for good or bad, I permit to speak at every hazard, Nature without check with original energy.</p>",
-		"socials": "<p>@public.road</p>",
-		"showTitle": "Genius Tapes",
-		"showDescription": "to make Swiss cheese,you take a hole and put some cheese around it",
-		"shows": [
-			{
-				"id": 306,
-				"title": "From the Vault 4 - Sounds from 6th and Market, 2012",
-				"date": "2020-10-28T00:00:00.000Z",
-				"duration": 1690,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/d/5/5/7/f342-d8e4-40df-8a5f-964e0ba365e7",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/d/5/5/7/f342-d8e4-40df-8a5f-964e0ba365e7",
-				"tagIds": [330, 337, 373, 374],
-				"url": "https://www.mixcloud.com/otherdesertradio/andrew-storrs-from-the-vault-4-sounds-from-6th-and-market-2012/"
-			},
-			{
-				"id": 307,
-				"title": "From the Vault 3 - Brody's JT Demo, 2017",
-				"date": "2020-10-20T00:00:00.000Z",
-				"duration": 1983,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/c/d/f/6/718b-0c10-4904-8680-d91fd5be9bf7",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/c/d/f/6/718b-0c10-4904-8680-d91fd5be9bf7",
-				"tagIds": [373, 375],
-				"url": "https://www.mixcloud.com/otherdesertradio/andrew-storrs-from-the-vault-3-brodys-jt-demo-2017/"
-			},
-			{
-				"id": 308,
-				"title": "From the Vault 2 - The Savage Young Tater Bug, Live, 2012",
-				"date": "2020-10-13T00:00:00.000Z",
-				"duration": 1833,
-				"image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/5/0/8/2/68fd-18d7-4431-a925-422d74450459",
-				"image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/5/0/8/2/68fd-18d7-4431-a925-422d74450459",
-				"tagIds": [330, 335, 337, 376],
-				"url": "https://www.mixcloud.com/otherdesertradio/andrew-storrs-from-the-vault-the-savage-young-tater-bug-live-2012/"
-			}
-		],
-		"tagIds": [330, 335, 337, 373, 374, 375, 376]
-	}
+  "version": 21,
+  "updatedAt": "2026-12-28T20:16:50.163Z",
+  "data": {
+    "id": 30,
+    "title": "DJ PUBLIC ROAD",
+    "alt_title": "NATIONWIDEONYRSIDE",
+    "image_small": "assets/djs/30_small.webp",
+    "image_large": "assets/djs/30_large.webp",
+    "bio": "<p>I, now thirty-seven years old in perfect health begin, Hoping to cease not till death.<br />Creeds and schools in abeyance,<br /><br />Retiring back a while sufficed at what they are, but never forgotten, I harbor for good or bad, I permit to speak at every hazard, Nature without check with original energy.</p>",
+    "socials": "<p>@public.road</p>",
+    "showTitle": "Genius Tapes",
+    "showDescription": "to make Swiss cheese,you take a hole and put some cheese around it",
+    "shows": [
+      {
+        "id": 306,
+        "title": "From the Vault 4 - Sounds from 6th and Market, 2012",
+        "date": "2020-10-28T00:00:00.000Z",
+        "duration": 1690,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/d/5/5/7/f342-d8e4-40df-8a5f-964e0ba365e7",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/d/5/5/7/f342-d8e4-40df-8a5f-964e0ba365e7",
+        "tagIds": [
+          330,
+          337,
+          373,
+          374
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/andrew-storrs-from-the-vault-4-sounds-from-6th-and-market-2012/"
+      },
+      {
+        "id": 307,
+        "title": "From the Vault 3 - Brody's JT Demo, 2017",
+        "date": "2020-10-20T00:00:00.000Z",
+        "duration": 1983,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/c/d/f/6/718b-0c10-4904-8680-d91fd5be9bf7",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/c/d/f/6/718b-0c10-4904-8680-d91fd5be9bf7",
+        "tagIds": [
+          373,
+          375
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/andrew-storrs-from-the-vault-3-brodys-jt-demo-2017/"
+      },
+      {
+        "id": 308,
+        "title": "From the Vault 2 - The Savage Young Tater Bug, Live, 2012",
+        "date": "2020-10-13T00:00:00.000Z",
+        "duration": 1833,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/extaudio/5/0/8/2/68fd-18d7-4431-a925-422d74450459",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/5/0/8/2/68fd-18d7-4431-a925-422d74450459",
+        "tagIds": [
+          330,
+          335,
+          337,
+          376
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/andrew-storrs-from-the-vault-the-savage-young-tater-bug-live-2012/"
+      },
+      {
+        "id": 377,
+        "title": "100.100 The Genius Questions",
+        "date": "2020-04-06T00:00:00.000Z",
+        "duration": 12209,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "tagIds": [],
+        "url": "https://www.mixcloud.com/otherdesertradio/andy-100100-the-genius-questions/"
+      },
+      {
+        "id": 373,
+        "title": "Tight Joints Cousin - Side B",
+        "date": "2019-12-01T00:00:00.000Z",
+        "duration": 1870,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "tagIds": [],
+        "url": "https://www.mixcloud.com/otherdesertradio/apstorrs-tight-joints-cousin-side-b-2019/"
+      },
+      {
+        "id": 374,
+        "title": "Tight Joints Cousin - Side A",
+        "date": "2019-12-01T00:00:00.000Z",
+        "duration": 1873,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "tagIds": [],
+        "url": "https://www.mixcloud.com/otherdesertradio/apstorrs-tight-joints-cousin-side-a-2019/"
+      },
+      {
+        "id": 375,
+        "title": "Live at Lander's Brew - Side B",
+        "date": "2019-12-01T00:00:00.000Z",
+        "duration": 2716,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "tagIds": [],
+        "url": "https://www.mixcloud.com/otherdesertradio/apstorrs-live-at-landers-brew-side-b-2019/"
+      },
+      {
+        "id": 376,
+        "title": "Live at Lander's Brew - Side A",
+        "date": "2019-12-01T00:00:00.000Z",
+        "duration": 2741,
+        "image_small": "https://thumbnailer.mixcloud.com/unsafe/300x300/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "image_large": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/profile/d/d/c/7/1673-4d90-448d-a5e8-9ea9903c68d4",
+        "tagIds": [
+          439
+        ],
+        "url": "https://www.mixcloud.com/otherdesertradio/apstorrs-live-at-landers-brew-side-a/"
+      }
+    ],
+    "tagIds": [
+      330,
+      335,
+      337,
+      373,
+      374,
+      375,
+      376,
+      439
+    ]
+  }
 }

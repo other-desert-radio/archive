@@ -7,7 +7,7 @@ import process from "node:process";
 import { URL } from "node:url";
 
 const session = "archive-density";
-const base = process.env["ARCHIVE_PREVIEW_URL"] ?? "http://127.0.0.1:4321/archive";
+const base = process.env["ARCHIVE_PREVIEW_URL"] ?? "http://127.0.0.1:4321";
 function browser(...args) {
 	return execFileSync("agent-browser", ["--session", session, ...args], {
 		encoding: "utf8",
@@ -54,7 +54,7 @@ function verifyPlayerLayout(width) {
 
 browser("open", `${base}/`);
 browser("wait", "button[aria-label^='Play ']");
-const basePath = new URL(base).pathname;
+const basePath = new URL(base).pathname.replace(/\/$/, "");
 const catalog = JSON.parse(readFileSync("public/resources/shows.json", "utf8"));
 const showWithDetails = catalog.data.slice(0, 20).find((show) => show.tagIds.length > 0 && show.djs.length > 0);
 assert.ok(showWithDetails, "Fullscreen fixture needs a visible show with tags and DJs");
@@ -100,6 +100,7 @@ evaluate(`(() => {
 	Object.defineProperty(document.documentElement, 'moveBefore', {
 		value: undefined, configurable: true
 	});
+	window.playerBar = document.querySelector('[data-miniplayer-bar]');
 	window.playerHeader = document.querySelector('[data-site-header]');
 	window.lastPlayerPageLoad = location.pathname;
 	document.addEventListener('astro:page-load', () => {
@@ -121,12 +122,14 @@ function verifyPlayer(path) {
 	const result = evaluate(String.raw`({
 		path: location.pathname.replace(/\/$/, ''),
 		sameHeader: window.playerHeader === document.querySelector('[data-site-header]'),
+		samePlayer: window.playerBar === document.querySelector('[data-miniplayer-bar]'),
 		connected: window.playerProbe.isConnected,
 		loads: window.playerProbeLoads,
 		position: window.playerProbe.contentWindow.playbackPosition
 	})`);
 	assert.equal(result.path, path);
-	assert.equal(result.sameHeader, true);
+	assert.equal(result.sameHeader, false);
+	assert.equal(result.samePlayer, true);
 	assert.equal(result.connected, true);
 	assert.equal(result.loads, 1);
 	assert.equal(result.position, 123);
@@ -140,12 +143,12 @@ browser("wait", "a[aria-label^='View ']");
 verifyPlayer(`${basePath}/djs`);
 browser("click", `a[href='${basePath}/explore']`);
 verifyPlayer(`${basePath}/explore`);
-browser("click", `a[href='${basePath}/history']`);
-verifyPlayer(`${basePath}/history`);
+browser("click", `a[href='${basePath}/saved']`);
+verifyPlayer(`${basePath}/saved`);
 browser("back");
 verifyPlayer(`${basePath}/explore`);
 browser("forward");
-verifyPlayer(`${basePath}/history`);
+verifyPlayer(`${basePath}/saved`);
 browser("click", `a[href='${basePath}/']`);
 browser("wait", "button[aria-label^='Play ']");
 verifyPlayer(basePath);
@@ -176,7 +179,7 @@ for (const [width, height] of [[320, 800], [332, 600], [600, 800], [601, 800], [
 	})()`);
 	assert.equal(layout.overflow, false, `${width}px horizontal overflow`);
 	assert.equal(layout.position, "fixed");
-	assert.ok(Math.abs(layout.headerTop) < 1, `${width}px header must remain sticky after scrolling`);
+	assert.ok(layout.headerTop < 0, `${width}px category header scrolls away`);
 	assert.equal(layout.top, 0);
 	assert.ok(layout.bottom >= layout.viewportHeight);
 	assert.equal(layout.attachment, "scroll");
@@ -252,6 +255,15 @@ browser("mouse", "move", "400", String(compactBounds.top + 1));
 browser("wait", "250");
 const largeMoundHeight = evaluate("document.querySelector('[data-miniplayer] button[class*=\"expand-handle\"]').getBoundingClientRect().height");
 assert.ok(largeMoundHeight > smallMoundHeight * 2, "Mound grows as the pointer approaches its crest");
+evaluate(`(() => {
+	window.moundDialog = document.createElement('dialog');
+	document.querySelector('[data-miniplayer]').append(window.moundDialog);
+	window.moundDialog.showModal();
+	return true;
+})()`);
+assert.equal(evaluate("getComputedStyle(document.querySelector('[data-miniplayer] button[class*=\"expand-handle\"]')).display"), "none", "Modal dialogs hide the player grabber");
+evaluate("window.moundDialog.close(); window.moundDialog.remove(); true");
+assert.notEqual(evaluate("getComputedStyle(document.querySelector('[data-miniplayer] button[class*=\"expand-handle\"]')).display"), "none", "Closing the modal restores the player grabber");
 for (const [distance, expected] of [[60, "compact"], [500, "fullscreen"]]) {
 	browser("mouse", "move", "400", "820");
 	browser("wait", "250");
@@ -357,6 +369,11 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
 	assert.equal(evaluate("window.scrollY"), savedScrollY, "Opening must preserve the background scroll timeline");
 	assert.equal(evaluate("document.querySelector('[data-site-header] nav').getBoundingClientRect().top"), savedNavTop);
 	assert.equal(evaluate("document.querySelector('[data-category-tabs]').getBoundingClientRect().top"), savedTabsTop);
+	assert.equal(evaluate(`(() => {
+		const tabs = document.querySelector('[data-category-tabs]').getBoundingClientRect();
+		const y = Math.max(0, Math.min(innerHeight - 1, tabs.top + tabs.height / 2));
+		return !!document.elementFromPoint(innerWidth / 2, y)?.closest('[data-miniplayer]');
+	})()`), true, "Fullscreen player covers the category tabs");
 	const lockedTop = evaluate("document.body.getBoundingClientRect().top");
 	browser("scroll", "down", "400");
 	assert.equal(evaluate("document.body.getBoundingClientRect().top"), lockedTop);
@@ -383,7 +400,7 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
 			bookmarkHidden: getComputedStyle(player.querySelector('[class*="desktop-actions"]')).display === 'none',
 			fullscreenBookmarkVisible: bookmark.getBoundingClientRect().width > 0,
 			djsVisible: djLinks.length > 0 && djLinks.every(link => link.getBoundingClientRect().width > 0),
-			djDestinations: djLinks.every(link => link.getAttribute('href').startsWith('/archive/djs/')),
+			djDestinations: djLinks.every(link => link.getAttribute('href').startsWith('/djs/')),
 			closeVisible: player.querySelector('[aria-label="Close player"]').getBoundingClientRect().width > 0,
 			artworkVisible: artwork.getBoundingClientRect().width > 0 && artwork.getBoundingClientRect().height > 0,
 			artworkWidth: artwork.getBoundingClientRect().width,
@@ -393,9 +410,9 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
             titleBottom: title.getBoundingClientRect().bottom,
 			titleFits: title.querySelector('[class*="fullscreen-title-text"]').getBoundingClientRect().width <= title.clientWidth + 1,
 			matchingTitle: artwork.alt === title.querySelector('[class*="fullscreen-title-text"]').textContent && artwork.alt.length > 0,
-			showLink: title.getAttribute('href').startsWith('/archive/shows/'),
+			showLink: title.getAttribute('href').startsWith('${basePath}/shows/'),
 			tagsVisible: tagLinks.length > 0 && tagLinks.every(link => link.getBoundingClientRect().height > 0),
-			tagDestinations: tagLinks.every(link => link.getAttribute('href').startsWith('/archive/tags/')),
+			tagDestinations: tagLinks.every(link => link.getAttribute('href').startsWith('${basePath}/tags/')),
 			overflow: document.documentElement.scrollWidth > innerWidth
 		};
 	})()`);
@@ -481,7 +498,7 @@ for (const [width, height] of [[320, 844], [332, 844], [390, 844], [600, 844], [
 }
 console.log("Fullscreen expand/close, scroll restoration and iframe identity pass on mobile and desktop widths.");
 
-// Detail entry and exit preserve the document, including tag-context returns.
+// Detail entry and exit preserve the document with fixed category returns.
 function markDocument() {
 	evaluate("window.navigationDocumentMarker = true; window.navigationFrame = document.querySelector('[data-miniplayer] iframe'); true");
 }
@@ -515,14 +532,18 @@ browser("open", `${base}/explore`);
 browser("wait", `a[href^='${basePath}/tags/']`);
 const tagPath = followLink(`a[href='${basePath}/tags/30']`);
 for (const kind of ["shows", "djs"]) {
-	const selector = `a[href^='${basePath}/${kind}/'][href*='fromTag=']`;
+	const selector = `main a[href^='${basePath}/${kind}/']`;
 	browser("wait", selector);
 	followLink(selector);
-	browser("wait", "--fn", `document.querySelector('[data-tag-return]').pathname === ${JSON.stringify(tagPath)}`);
-	followLink("[data-tag-return]");
-	assert.equal(evaluate("location.pathname"), tagPath);
+	const destination = kind === "shows" ? `${basePath}/` : `${basePath}/djs`;
+	browser("wait", "--fn", `document.querySelector('nav a.leading-box').pathname === ${JSON.stringify(destination)}`);
+	followLink("nav a.leading-box");
+	assert.equal(evaluate("location.pathname"), destination);
+	browser("back");
+	browser("back");
+	browser("wait", "--fn", `location.pathname === ${JSON.stringify(tagPath)}`);
 }
-console.log("Show, DJ and tag details preserve the document on entry and return, including fromTag context.");
+console.log("Show, DJ and tag details preserve the document and return to their fixed categories.");
 
 // Fullscreen archive links preserve playback and release scroll lock.
 for (const width of [390, 1440]) {

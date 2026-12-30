@@ -1,8 +1,7 @@
 import type { ReactElement } from "react";
+import type { Show, TagMap } from "../../patterns";
 import type { PlaybackRecord } from "../../stores/playback/types";
 import type { PlaylistEntry } from "../../stores/playlists/types";
-import type { Show } from "../../utils/fetch-shows";
-import type { TagMap } from "../../utils/fetch-tags";
 import { formatDateTime } from "../../utils/format-date";
 import { getBasePath } from "../../utils/get-base-path";
 import SquareShowCard from "../shows/SquareShowCard";
@@ -30,12 +29,7 @@ export default function PlaylistShowCard({
 	const hasNote = entry.note !== undefined && entry.note !== "";
 	return (
 		<div className={styles["card"]}>
-			<SquareShowCard
-				mode="playback"
-				show={show}
-				record={record}
-				base={getBasePath()}
-			/>
+			<SquareShowCard mode="playback" show={show} record={record} />
 			<div className={styles["chin"]} data-has-note={hasNote}>
 				<a
 					className={styles["title"]}

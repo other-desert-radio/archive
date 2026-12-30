@@ -1,15 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryTabs from "../components/CategoryTabs.astro";
-import ExplorePane from "../components/explore/ExplorePane";
 import ExploreSearch from "../components/explore/ExploreSearch";
 import "../components/search/SearchBar.module.css";
+import "../components/SortControl.module.css";
 import { fetchTags } from "../utils/fetch-tags";
 import { fetchShows } from "../utils/fetch-shows";
+import { fetchSpecials } from "../utils/fetch-specials";
 import { pathToFileURL } from "node:url";
 
 const tags = await fetchTags(pathToFileURL("public/resources/tags.json"));
 const shows = await fetchShows(pathToFileURL("public/resources/shows.json"));
+const specials = await fetchSpecials(
+  pathToFileURL("public/resources/specials.json"),
+);
 const showCounts = new Map<number, number>();
 
 for (const show of shows) {
@@ -17,25 +21,20 @@ for (const show of shows) {
     showCounts.set(tagId, (showCounts.get(tagId) ?? 0) + 1);
   }
 }
-
-// TODO: implement user sorting, maybe update tag structure to include show count
-const sortedTags = new Map(
-  [...tags.entries()].sort(
-    ([idA, tagA], [idB, tagB]) =>
-      (showCounts.get(idB) ?? 0) - (showCounts.get(idA) ?? 0) ||
-      tagA.title.localeCompare(tagB.title),
-  ),
-);
 ---
 
 <BaseLayout
   title="Explore | Other Desert Radio"
+  description="Find Other Desert Radio shows based on genres or specials they're a part of."
   page={{ name: "explore" }}
-  returning_page="home"
 >
   <CategoryTabs slot="category-tabs" active="explore" />
   <div class="page-inset">
-    <ExploreSearch client:load />
-    <ExplorePane tags={sortedTags} />
+    <ExploreSearch
+      client:load
+      tags={[...tags.values()]}
+      specials={specials}
+      showCounts={showCounts}
+    />
   </div>
 </BaseLayout>
