@@ -164,6 +164,8 @@ wrap within the available width. Reduced motion disables the transition.
 Touch devices keep the trail hidden.
 At 600px and below, the bar spans the viewport with no outer insets;
 safe-area padding moves inside the bar. The return arrow and page title are followed by a bold ARCHIVE link and right-aligned OTHER DESERT RADIO.
+The back label shrinks with an ellipsis when space is tight, keeping its arrow,
+ARCHIVE and the site title visible.
 
 Player-specific layout and iframe persistence are documented in
 [Miniplayer](miniplayer.md).

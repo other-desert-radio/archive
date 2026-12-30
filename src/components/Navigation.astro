@@ -237,6 +237,26 @@ const returnLink =
   }
 
   @media (max-width: 600px) {
+    .leading-box {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .back-label {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .back-label > span {
+      flex-shrink: 0;
+    }
+
+    .back-label b {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
     .navigation-strip {
       padding: 0;
     }
@@ -246,11 +266,13 @@ const returnLink =
     }
 
     .archive-link {
+      flex-shrink: 0;
       order: 1;
       font-weight: bold;
     }
 
     .site-title {
+      flex-shrink: 0;
       order: 2;
       margin-left: auto;
       text-align: right;
