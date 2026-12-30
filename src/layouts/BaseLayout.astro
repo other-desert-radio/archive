@@ -1,4 +1,5 @@
 ---
+import type { RootPage } from "../types/root-page";
 import { statusBarColors } from "../utils/status-bar";
 import { metadataText } from "../utils/metadata-text";
 import { getBasePath } from "../utils/get-base-path";
@@ -10,7 +11,7 @@ type Props = {
   description?: string | undefined;
   image?: string | undefined;
   page: Page;
-  returning_page?: "shows" | "djs" | "explore" | "saved" | undefined;
+  returning_page?: RootPage | undefined;
 };
 
 const {

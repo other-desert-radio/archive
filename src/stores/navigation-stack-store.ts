@@ -1,4 +1,5 @@
 import type { Page } from "../types/page";
+import { isRootPage } from "../types/root-page";
 
 export type NavigationPage = {
 	name: Page["name"];
@@ -18,12 +19,7 @@ export class NavigationStackStore {
 		/**
 		 * reset the stack if you go back to root
 		 */
-		if (
-			page.name === "shows" ||
-			page.name === "explore" ||
-			page.name === "djs" ||
-			page.name === "saved"
-		) {
+		if (isRootPage(page.name)) {
 			this.pages.length = 0;
 		}
 		/*
